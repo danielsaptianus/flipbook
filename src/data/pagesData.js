@@ -440,7 +440,8 @@ export const pagesData = [
     assets: {
       background: '/pages/page-12/background.png',
       hamparan: '/pages/page-12/hamparan.png',
-      tree: '/pages/page-12/pohon.png',
+      treeLeft: '/pages/page-12/pohon-kiri.png',
+      treeRight: '/pages/page-12/pohon-kanan.png',
       sekolah: '/pages/page-12/sekolah.png',
       buntingSmall: '/pages/page-12/warna-warni-kecil.png',
       stand: '/pages/page-12/stand.png',

@@ -405,37 +405,37 @@ export const canvaLayouts = {
     treeLeft: { x: -0.5, y: 3.44, w: 2.2, h: 2.2, rotate: 0, zIndex: 4 },
 
     // 3 Bendera Warna-warni Kiri (warna-warni.png)
-    buntingLeft1: { x: -0.40, y: 3.30, w: 2.62, h: 0.57, rotate: 0, zIndex: 5 },
-    buntingLeft2: { x: -0.36, y: 3.75, w: 2.62, h: 0.57, rotate: 0, zIndex: 5 },
-    buntingLeft3: { x: -0.09, y: 4.55, w: 2.62, h: 0.57, rotate: 0, zIndex: 5 },
+    buntingLeft1: { x: -0.24, y: 3.59, w: 2.6, h: 0.56, rotate: 0, zIndex: 5 },
+    buntingLeft2: { x: -0.34, y: 3.7, w: 2.6, h: 0.56, rotate: 0, zIndex: 5 },
+    buntingLeft3: { x: -0.24, y: 4.27, w: 2.6, h: 0.56, rotate: 0, zIndex: 5 },
 
     // Rumah Honai Kiri (honai.png)
-    honai: { x: -0.20, y: 4.70, w: 2.39, h: 1.90, rotate: 0, zIndex: 6 },
+    honai: { x: -0.24, y: 4.8, w: 2.39, h: 1.90, rotate: 0, zIndex: 6 },
 
     // Rumah Gadang Tengah (rumah-gadang.png)
-    rumahGadang: { x: 2.34, y: 3.84, w: 2.80, h: 1.92, rotate: 0, zIndex: 5 },
+    rumahGadang: { x: 2.34, y: 3.84, w: 2.79, h: 1.91, rotate: 0, zIndex: 5 },
 
     // Rumah Julang Ngapak Kanan (julang-ngapak.png)
-    julangNgapak: { x: 5.17, y: 3.28, w: 2.46, h: 1.97, rotate: 0, zIndex: 4 },
+    julangNgapak: { x: 5.17, y: 3.28, w: 2.45, h: 1.96, rotate: 0, zIndex: 4 },
 
     // Pohon Kanan dengan Ayunan (pohon-kanan.png)
-    treeRight: { x: 6.00, y: 3.60, w: 2.89, h: 2.59, rotate: 0, zIndex: 5 },
+    treeRight: { x: 5.97, y: 3.53, w: 2.89, h: 2.59, rotate: 0, zIndex: 5 },
 
     // Ranting dengan Burung Berkicau (ranting.png)
-    ranting: { x: 5.32, y: 4.10, w: 2.08, h: 1.32, rotate: 0, zIndex: 6 },
+    ranting: { x: 5.32, y: 4.09, w: 2.08, h: 1.32, rotate: 0, zIndex: 6 },
 
     // 2 Bendera Warna-warni Kanan (warna-warni.png)
-    buntingRight1: { x: 5.00, y: 3.31, w: 2.62, h: 0.57, rotate: 0, zIndex: 7 },
-    buntingRight2: { x: 4.25, y: 4.15, w: 2.62, h: 0.57, rotate: 0, zIndex: 7 },
+    buntingRight1: { x: 6.19, y: 3.16, w: 2.6, h: 0.56, rotate: 0, zIndex: 7 },
+    buntingRight2: { x: 5.09, y: 3.53, w: 2.62, h: 0.56, rotate: 0, zIndex: 7 },
 
     // 3 Karakter Anak (Naya, Rafi, Danu)
-    charNaya: { x: 3.65, y: 5.30, w: 1.44, h: 2.87, rotate: 0, zIndex: 10 },
-    charRafi: { x: 4.88, y: 5.25, w: 1.22, h: 2.83, rotate: 0, zIndex: 10 },
-    charDanu: { x: 5.80, y: 5.00, w: 1.16, h: 3.16, rotate: 0, zIndex: 10 },
+    charNaya: { x: 3.65, y: 5.32, w: 1.44, h: 2.87, rotate: 0, zIndex: 10 },
+    charRafi: { x: 4.78, y: 5.32, w: 1.21, h: 2.83, rotate: 0, zIndex: 10 },
+    charDanu: { x: 5.78, y: 5.04, w: 1.15, h: 3.15, rotate: 0, zIndex: 10 },
 
     // Semak & Bunga Bawah Kiri & Kanan
-    rumputLeft:  { x: -0.30, y: 6.80, w: 3.83, h: 2.12, rotate: 0, zIndex: 12 },
-    rumputRight: { x: 6.60, y: 7.20, w: 2.00, h: 1.15, rotate: 0, flipH: true, zIndex: 12 },
+    rumputLeft:  { x: -0, y: 6.12, w: 3.83, h: 2.12, rotate: 0, zIndex: 12 },
+    rumputRight: { x: 3.65, y: 5.75, w: 4.74, h: 2.63, rotate: 0, flipH: true, zIndex: 9 },
   },
 
   // ==========================================================
@@ -443,18 +443,17 @@ export const canvaLayouts = {
   // ==========================================================
   page12: {
     // Teks Narasi Cerita (teks-cerita.png dari Canva)
-    storyText: { x: 1.04, y: 2.30, w: 4.72, h: 1.42, rotate: 0, zIndex: 15 },
+    storyText: { x: 1.15, y: 1.9 , w: 5.59, h: 1.67, rotate: 0, zIndex: 15 },
 
     // Bendera Hias Atas (warna-warni.png)
-    buntingTop: { x: 0.00, y: 0.00, w: 8.00, h: 2.16, rotate: 0, zIndex: 14 },
+    buntingTop: { x: 0.00, y: -0.12, w: 8.16, h: 2.2, rotate: 0, zIndex: 14 },
 
     // Hamparan Rumput Hijau (hamparan.png)
-    hamparan: { x: -0.20, y: 5.00, w: 8.40, h: 3.20, rotate: 0, zIndex: 2 },
+    hamparan: { x: -0.35, y: 5.13, w: 9.09, h: 3.05, rotate: 0, zIndex: 2 },
 
-    // Pohon Latar (Kiri, Tengah, Kanan)
-    treeLeft:   { x: 0.37, y: 4.28, w: 1.28, h: 1.28, rotate: 0, zIndex: 3 },
-    treeCenter: { x: 4.76, y: 4.01, w: 1.28, h: 1.28, rotate: 0, zIndex: 3 },
-    treeRight:  { x: 6.96, y: 4.55, w: 1.28, h: 1.28, rotate: 0, zIndex: 3 },
+    // Pohon Latar (Kiri dan Kanan)
+    treeLeft:  { x: -0.30, y: 4.10, w: 3.13, h: 2.48, rotate: 0, zIndex: 5 },
+    treeRight: { x: 4.65, y: 3.90, w: 3.72, h: 2.14, rotate: 0, zIndex: 5 },
 
     // Gedung Sekolah & Bendera Merah Putih
     sekolah: { x: 2.10, y: 3.75, w: 4.20, h: 1.67, rotate: 0, zIndex: 4 },

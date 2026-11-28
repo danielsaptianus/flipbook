@@ -816,10 +816,9 @@ function renderPage12(data) {
       <!-- Layer 2: Hamparan Padang Rumput Hijau -->
       <img src="${assets.hamparan}" alt="" class="layer layer-p12-story-hamparan" style="${getCanvaStyle('page12', 'hamparan')}" draggable="false" />
 
-      <!-- Layer 3: Pohon Latar (Kiri, Tengah, Kanan) -->
-      <img src="${assets.tree}" alt="" class="layer layer-p12-story-tree" style="${getCanvaStyle('page12', 'treeLeft')}" draggable="false" />
-      <img src="${assets.tree}" alt="" class="layer layer-p12-story-tree" style="${getCanvaStyle('page12', 'treeCenter')}" draggable="false" />
-      <img src="${assets.tree}" alt="" class="layer layer-p12-story-tree" style="${getCanvaStyle('page12', 'treeRight')}" draggable="false" />
+      <!-- Layer 3: Pohon Latar (Kiri dan Kanan) -->
+      <img src="${assets.treeLeft}" alt="Pohon Kiri" class="layer layer-p12-story-tree layer-p12-story-tree-left" style="${getCanvaStyle('page12', 'treeLeft')}" draggable="false" />
+      <img src="${assets.treeRight}" alt="Pohon Kanan" class="layer layer-p12-story-tree layer-p12-story-tree-right" style="${getCanvaStyle('page12', 'treeRight')}" draggable="false" />
 
       <!-- Layer 4: Gedung Sekolah & Bendera Merah Putih -->
       <img src="${assets.sekolah}" alt="Gedung Sekolah" class="layer layer-p12-story-school" style="${getCanvaStyle('page12', 'sekolah')}" draggable="false" />
