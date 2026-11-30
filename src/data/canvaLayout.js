@@ -490,15 +490,15 @@ export const canvaLayouts = {
   // ==========================================================
   page13: {
     // Hamparan Rumput Hijau Bawah (rumput-bawah.png)
-    rumput: { x: -0.28, y: 3.52, w: 8.54, h: 3.08, rotate: 0, zIndex: 2 },
+    rumput: { x: -0.53, y: 4.88, w: 8.53, h: 3.27, rotate: 0, zIndex: 2 },
 
     // Kartu Soal Kuis (teks-kuis.png)
-    teksKuis: { x: 1.17, y: 0.32, w: 6.38, h: 7.34, rotate: 0, zIndex: 5 },
+    teksKuis: { x: 1.17, y: 0.32, w: 5.68, h: 7.34, rotate: 0, zIndex: 5 },
 
-    // Tombol Interaktif Pilihan Jawaban (Overlay presisi di atas kartu)
-    optionA: { x: 1.80, y: 3.32, w: 5.00, h: 0.68, rotate: 0, zIndex: 10 },
-    optionB: { x: 1.80, y: 4.06, w: 5.00, h: 0.72, rotate: 0, zIndex: 10 },
-    optionC: { x: 1.80, y: 4.82, w: 5.00, h: 0.78, rotate: 0, zIndex: 10 },
+    // Pilihan Jawaban Gambar PNG (option-A.png, option-B.png, option-C.png)
+    optionA: { x: 1.81, y: 3.39, w: 4.30, h: 0.79, rotate: 0, zIndex: 10 },
+    optionB: { x: 1.80, y: 4.15, w: 4.30, h: 0.79, rotate: 0, zIndex: 10 },
+    optionC: { x: 1.81, y: 4.90, w: 4.30, h: 0.79, rotate: 0, zIndex: 10 },
   },
 
   // ==========================================================

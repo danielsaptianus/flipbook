@@ -167,17 +167,6 @@ function setupInteractions() {
   // Interactive Quiz Option Buttons on Page 13 (Kuis Cerita 1)
   const p13QuizOptionBtns = stage.querySelectorAll('.p13-quiz-option-btn');
   if (p13QuizOptionBtns.length > 0) {
-    // Preload pop-up feedback images agar instan saat ditekan
-    const preloadImg = (src) => {
-      if (!src) return;
-      const img = new Image();
-      img.src = src;
-      if (img.decode) img.decode().catch(() => {});
-    };
-    preloadImg('/mission/misi-01/feedback/right/pop-up-jawaban-benar.png');
-    preloadImg('/mission/misi-01/feedback/wrong/pop-up-jawaban-salah.png');
-
-    const feedbackLayer = stage.querySelector('#p13-feedback-layer');
     p13QuizOptionBtns.forEach((btn) => {
       btn.addEventListener('click', (e) => {
         e.stopPropagation();
@@ -190,59 +179,13 @@ function setupInteractions() {
 
         if (isCorrect) {
           quizService.submitAnswer(13, key, 'C');
-          showTemporaryNotice('🎉 Luar biasa! Jawabanmu benar!');
-
-          setTimeout(() => {
-            if (feedbackLayer) {
-              feedbackLayer.innerHTML = renderFeedbackRightHTML({
-                assets: {
-                  feedbackRight: {
-                    popupFull: '/mission/misi-01/feedback/right/pop-up-jawaban-benar.png',
-                    btnContinue: '/mission/misi-01/feedback/right/lanjut-cerita.png'
-                  }
-                }
-              });
-              feedbackLayer.classList.add('is-active');
-
-              const continueBtn = feedbackLayer.querySelector('#btn-feedback-continue');
-              continueBtn?.addEventListener('click', (ev) => {
-                ev.stopPropagation();
-                feedbackLayer.classList.remove('is-active');
-                feedbackLayer.innerHTML = '';
-                showTemporaryNotice('🎉 Selamat! Kamu telah menyelesaikan Kuis Cerita 1!');
-                if (currentPageIndex + 1 < pagesData.length) {
-                  goToPage(currentPageIndex + 2, 'forward');
-                } else {
-                  showTemporaryNotice('🎉 Kuis Cerita 1 selesai! Halaman berikutnya segera hadir.');
-                }
-              });
-            }
-          }, 550);
+          showTemporaryNotice('🎉 Luar biasa! Jawabanmu benar (Pilihan C)!');
         } else {
           quizService.submitAnswer(13, key, 'C');
-          showTemporaryNotice('Coba pikirkan lagi ya!');
-
+          showTemporaryNotice('Belum tepat, coba pikirkan lagi ya!');
           setTimeout(() => {
-            if (feedbackLayer) {
-              feedbackLayer.innerHTML = renderFeedbackWrongHTML({
-                assets: {
-                  feedbackWrong: {
-                    popupFull: '/mission/misi-01/feedback/wrong/pop-up-jawaban-salah.png',
-                    btnRetry: '/mission/misi-01/feedback/wrong/coba-lagi.png'
-                  }
-                }
-              });
-              feedbackLayer.classList.add('is-active');
-
-              const retryBtn = feedbackLayer.querySelector('#btn-feedback-retry');
-              retryBtn?.addEventListener('click', (ev) => {
-                ev.stopPropagation();
-                feedbackLayer.classList.remove('is-active');
-                feedbackLayer.innerHTML = '';
-                p13QuizOptionBtns.forEach((b) => b.classList.remove('is-correct', 'is-wrong'));
-              });
-            }
-          }, 550);
+            btn.classList.remove('is-wrong');
+          }, 1500);
         }
       });
     });

@@ -888,17 +888,17 @@ function renderPage13(data) {
       <!-- Layer 3: Kartu Template Soal & Pilihan Kuis -->
       <img src="${assets.teksKuis}" alt="${title} - ${question}" class="layer layer-p13-quiz-card" style="${getCanvaStyle('page13', 'teksKuis')}" draggable="false" />
 
-      <!-- Layer 4: Tombol Interaktif Pilihan Jawaban A, B, C -->
+      <!-- Layer 4: Tombol Interaktif Pilihan Jawaban A, B, C (Aset Gambar PNG) -->
       <div class="p13-quiz-options-container">
         <button
           type="button"
           class="p13-quiz-option-btn p13-quiz-option-btn--a"
           data-key="A"
           style="${getCanvaStyle('page13', 'optionA')}"
-          aria-label="Pilihan A: ${options[0]?.text || 'Mengabaikan budaya teman'}"
+          aria-label="Pilihan A"
           title="Pilih Jawaban A"
         >
-          <span class="sr-only">Pilihan A</span>
+          <img src="${assets.optionA}" alt="Pilihan A" class="p13-quiz-option-img" draggable="false" />
         </button>
 
         <button
@@ -906,10 +906,10 @@ function renderPage13(data) {
           class="p13-quiz-option-btn p13-quiz-option-btn--b"
           data-key="B"
           style="${getCanvaStyle('page13', 'optionB')}"
-          aria-label="Pilihan B: ${options[1]?.text || 'Memilih budaya yang dianggap paling baik'}"
+          aria-label="Pilihan B"
           title="Pilih Jawaban B"
         >
-          <span class="sr-only">Pilihan B</span>
+          <img src="${assets.optionB}" alt="Pilihan B" class="p13-quiz-option-img" draggable="false" />
         </button>
 
         <button
@@ -917,10 +917,10 @@ function renderPage13(data) {
           class="p13-quiz-option-btn p13-quiz-option-btn--c"
           data-key="C"
           style="${getCanvaStyle('page13', 'optionC')}"
-          aria-label="Pilihan C: ${options[2]?.text || 'Saling menghargai dan mengenalkan budaya masing-masing'}"
+          aria-label="Pilihan C"
           title="Pilih Jawaban C"
         >
-          <span class="sr-only">Pilihan C</span>
+          <img src="${assets.optionC}" alt="Pilihan C" class="p13-quiz-option-img" draggable="false" />
         </button>
       </div>
 
