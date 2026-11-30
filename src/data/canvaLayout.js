@@ -667,6 +667,50 @@ export const canvaLayouts = {
   },
 
   // ==========================================================
+  // HALAMAN 17 (CERITA 2: MENYIAPKAN PERTUNJUKAN BUDAYA)
+  // ==========================================================
+  page17: {
+    // Matahari Atas Kanan
+    matahari: { x: 5.77, y: 0.00, w: 2.19, h: 1.58, rotate: 0, zIndex: 2 },
+
+    // Awan Lembut Atas Kanan
+    awan: { x: 3.94, y: -0.80, w: 4.71, h: 3.21, rotate: 0, zIndex: 3 },
+
+    // Teks Cerita Utama (Gambar dari Canva)
+    teksCerita: { x: 0.80, y: 1.32, w: 6.49, h: 2.50, rotate: 0, zIndex: 4 },
+
+    // Gedung Sekolah Kanan
+    sekolah: { x: 5.12, y: 3.40, w: 3.30, h: 2.12, rotate: 0, zIndex: 5 },
+
+    // Rumah-rumah Adat Belakang
+    rumahKanan: { x: 4.38, y: 5.86, w: 1.51, h: 1.23, rotate: 0, zIndex: 6 },
+    rumahTengah: { x: 4.36, y: 6.06, w: 1.45, h: 1.05, rotate: 0, zIndex: 6 },
+    rumahKiri: { x: 0.05, y: 5.36, w: 1.28, h: 1.12, rotate: 0, zIndex: 6 },
+
+    // Bendera Warna-warni Gantung
+    warnaWarni: { x: 2.15, y: 4.61, w: 1.90, h: 0.67, rotate: 0, zIndex: 7 },
+
+    // Pohon Rindang Kiri
+    pohon: { x: -0.32, y: 3.81, w: 3.02, h: 3.06, rotate: 0, zIndex: 8 },
+
+    // Jalan Setapak Melengkung
+    jalan: { x: -0.20, y: 4.57, w: 8.45, h: 3.64, rotate: 0, zIndex: 9 },
+
+    // Hamparan Rerumputan Samping Jalan
+    rumput: { x: 3.63, y: 4.99, w: 3.05, h: 1.20, rotate: 0, zIndex: 10 },
+
+    // Semak Hias Bunga & Kupu-kupu
+    bungaKupu: { x: 6.42, y: 5.31, w: 0.55, h: 0.41, rotate: 0, zIndex: 11 },
+
+    // Anak-anak (Sinta, Naya, Danu Menggambar Bersama)
+    anakAnak: { x: 1.38, y: 4.76, w: 2.46, h: 2.26, rotate: 0, zIndex: 15 },
+
+    // Rangkaian Bunga Sudut Kiri & Kanan Bawah
+    bungaKiri: { x: -0.32, y: 6.54, w: 1.66, h: 1.66, rotate: 0, zIndex: 18 },
+    bungaKanan: { x: 6.60, y: 6.54, w: 1.66, h: 1.66, rotate: 0, zIndex: 18 },
+  },
+
+  // ==========================================================
   // MISI 01 / POP-UP MODAL (MISI 1: PEMECAHAN MASALAH)
   // ==========================================================
   mission01: {

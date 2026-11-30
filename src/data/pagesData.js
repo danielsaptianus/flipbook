@@ -631,5 +631,45 @@ export const pagesData = [
       { id: 'btn-back', action: 'back', icon: '/icons/back.svg', label: 'Halaman Sebelumnya' },
       { id: 'btn-next', action: 'next', icon: '/icons/next.svg', label: 'Halaman Berikutnya' }
     ]
+  },
+  {
+    id: 17,
+    pageNumber: 17,
+    type: 'content-page-17',
+    title: 'Cerita 2: Menyiapkan Pertunjukan Budaya',
+    bodyParagraphs: [
+      'Sekolah akan mengadakan pertunjukan budaya. Sinta, Naya, dan Danu satu kelompok. Mereka harus membuat panggung kecil.',
+      'Sinta mengenalkan Jawa Tengah dengan gambar Rumah Joglo dan nasi tumpeng. Naya menyiapkan gambar budaya Jawa Barat. Danu menyiapkan gambar Rumah Honai.',
+      'Awalnya mereka mengira tugas ini mudah. Ternyata banyak yang harus disiapkan.'
+    ],
+    characters: [
+      { name: 'Sinta', role: 'Siswi (Jawa Tengah)' },
+      { name: 'Naya', role: 'Siswi (Jawa Barat)' },
+      { name: 'Danu', role: 'Siswa (Papua)' }
+    ],
+    assets: {
+      background: '/pages/page-17/background.png',
+      matahari: '/pages/page-17/matahari.png',
+      awan: '/pages/page-17/awan-gelap.png',
+      teksCerita: '/pages/page-17/teks-cerita.png',
+      sekolah: '/pages/page-17/sekolah.png',
+      rumahKiri: '/pages/page-17/rumah-kiri.png',
+      rumahTengah: '/pages/page-17/rumah-tengah.png',
+      rumahKanan: '/pages/page-17/rumah-kanan.png',
+      warnaWarni: '/pages/page-17/warna-warni.png',
+      pohon: '/pages/page-17/pohon.png',
+      jalan: '/pages/page-17/jalan.png',
+      rumput: '/pages/page-17/rumput.png',
+      bungaKupu: '/pages/page-17/bunga-kupu.png',
+      anakAnak: '/pages/page-17/anak-anak.png',
+      bungaKiri: '/pages/page-17/bunga.png',
+      bungaKanan: '/pages/page-17/bunga.png'
+    },
+    controls: [
+      { id: 'btn-audio', action: 'audio', icon: '/icons/audio.svg', label: 'Audio' },
+      { id: 'btn-home', action: 'home', icon: '/icons/home.svg', label: 'Beranda' },
+      { id: 'btn-back', action: 'back', icon: '/icons/back.svg', label: 'Halaman Sebelumnya' },
+      { id: 'btn-next', action: 'next', icon: '/icons/next.svg', label: 'Halaman Berikutnya' }
+    ]
   }
 ];

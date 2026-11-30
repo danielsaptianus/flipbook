@@ -457,6 +457,10 @@ function toggleAudioNarration(audioBtn) {
     textToRead = `Saatnya lanjut! Yuk, lanjut petualangan ke cerita berikutnya dan temukan keindahan alat musik tradisional Indonesia bersama sahabat nusantara! Ketuk buku peta atau tombol lanjut untuk memulai Cerita dua.`;
   } else if (currentPage.type === 'content-page-16') {
     textToRead = `Cerita 2. Satu Panggung, Banyak Budaya. Nilai: Kerja Sama. Bersama para sahabat nusantara: Sinta dari Jawa Tengah, Naya dari Jawa Barat, dan Danu dari Papua. Mari kita dengarkan dan mainkan alunan musik tradisional Indonesia bersama-sama!`;
+  } else if (currentPage.type === 'content-page-17') {
+    textToRead = currentPage.bodyParagraphs && currentPage.bodyParagraphs.length > 0
+      ? currentPage.bodyParagraphs.join(' ')
+      : `Sekolah akan mengadakan pertunjukan budaya. Sinta, Naya, dan Danu satu kelompok. Mereka harus membuat panggung kecil. Sinta mengenalkan Jawa Tengah dengan gambar Rumah Joglo dan nasi tumpeng. Naya menyiapkan gambar budaya Jawa Barat. Danu menyiapkan gambar Rumah Honai. Awalnya mereka mengira tugas ini mudah. Ternyata banyak yang harus disiapkan.`;
   }
 
   isAudioSpeaking = true;
