@@ -455,6 +455,8 @@ function toggleAudioNarration(audioBtn) {
     textToRead = `Kuis Cerita 1. Soal dua. Di Jawa Barat, kue bulat berisi gula merah disebut klepon. Di Sumatera Barat, namanya onde-onde. Hal ini menunjukkan bahwa ... Pilihan A: Satu hal bisa punya nama berbeda. Itu keragaman budaya yang patut disyukuri. Pilihan B: Salah satu daerah salah dalam menyebut nama kue. Pilihan C: Kue klepon pasti lebih enak daripada onde-onde. Tekan salah satu pilihan jawabanmu.`;
   } else if (currentPage.type === 'content-page-15') {
     textToRead = `Saatnya lanjut! Yuk, lanjut petualangan ke cerita berikutnya dan temukan keindahan alat musik tradisional Indonesia bersama sahabat nusantara! Ketuk buku peta atau tombol lanjut untuk memulai Cerita dua.`;
+  } else if (currentPage.type === 'content-page-16') {
+    textToRead = `Cerita 2. Satu Panggung, Banyak Budaya. Nilai: Kerja Sama. Bersama para sahabat nusantara: Sinta dari Jawa Tengah, Naya dari Jawa Barat, dan Danu dari Papua. Mari kita dengarkan dan mainkan alunan musik tradisional Indonesia bersama-sama!`;
   }
 
   isAudioSpeaking = true;

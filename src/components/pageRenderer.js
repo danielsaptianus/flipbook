@@ -46,6 +46,9 @@ export function renderPageHTML(pageData) {
   if (pageData.type === 'content-page-15') {
     return renderPage15(pageData);
   }
+  if (pageData.type === 'content-page-16') {
+    return renderPage16(pageData);
+  }
   return `<div class="page-canvas"><p>Halaman tidak ditemukan</p></div>`;
 }
 
@@ -1242,6 +1245,80 @@ function renderPage15(data) {
       </nav>
 
       <!-- Layer 16: Lingkaran Nomor Halaman (Kanan Bawah) -->
+      <div class="page-number-badge" aria-label="Halaman ${data.pageNumber}">
+        <span>${data.pageNumber}</span>
+      </div>
+    </article>
+  `;
+}
+
+function renderPage16(data) {
+  const { assets, controls, title, subtitle, characters } = data;
+  const controlsHTML = renderControlsHTML(controls);
+
+  return `
+    <article class="page-16-canvas page-canvas" data-page="${data.pageNumber}" aria-label="Halaman ${data.pageNumber}: ${title} - ${subtitle}">
+      <!-- Layer 1: Background Langit Cerah Lembut -->
+      <img src="${assets.background}" alt="" class="layer layer-p16-bg" draggable="false" />
+
+      <!-- Layer 2: Awan-awan Cakrawala -->
+      <img src="${assets.awan}" alt="" class="layer layer-p16-clouds" style="${getCanvaStyle('page16', 'clouds')}" draggable="false" />
+
+      <!-- Layer 3: Burung-burung Terbang -->
+      <img src="${assets.burung}" alt="" class="layer layer-p16-birds" style="${getCanvaStyle('page16', 'birds')}" draggable="false" />
+
+      <!-- Layer 4: Pohon Rindang Kanan -->
+      <img src="${assets.treeRight}" alt="Pohon Rindang Kanan" class="layer layer-p16-tree layer-p16-tree-right" style="${getCanvaStyle('page16', 'treeRight')}" draggable="false" />
+
+      <!-- Layer 5: Hamparan Bukit Belakang -->
+      <img src="${assets.hamparan}" alt="" class="layer layer-p16-hamparan" style="${getCanvaStyle('page16', 'hamparan')}" draggable="false" />
+
+      <!-- Layer 6: Rumah Adat Belakang & Honai -->
+      <img src="${assets.honai}" alt="Rumah Honai (Papua)" class="layer layer-p16-honai" style="${getCanvaStyle('page16', 'honai')}" draggable="false" />
+      <img src="${assets.houseCenter}" alt="Rumah Adat Tengah" class="layer layer-p16-house layer-p16-house-center" style="${getCanvaStyle('page16', 'houseCenter')}" draggable="false" />
+      <img src="${assets.houseRight}" alt="Rumah Adat Kanan" class="layer layer-p16-house layer-p16-house-right" style="${getCanvaStyle('page16', 'houseRight')}" draggable="false" />
+
+      <!-- Layer 7: Pohon Kiri -->
+      <img src="${assets.treeLeft}" alt="Pohon Rindang Kiri" class="layer layer-p16-tree layer-p16-tree-left" style="${getCanvaStyle('page16', 'treeLeft')}" draggable="false" />
+
+      <!-- Layer 8: Hamparan Bawah Depan -->
+      <img src="${assets.hamparanBawah}" alt="" class="layer layer-p16-hamparan-bawah" style="${getCanvaStyle('page16', 'hamparanBawah')}" draggable="false" />
+
+      <!-- Layer 9: Bebatuan Kiri Bawah -->
+      <img src="${assets.batu}" alt="" class="layer layer-p16-batu" style="${getCanvaStyle('page16', 'batu')}" draggable="false" />
+
+      <!-- Layer 10: Alat Musik Seruling Kanan -->
+      <img src="${assets.seruling}" alt="Seruling Tradisional" class="layer layer-p16-seruling" style="${getCanvaStyle('page16', 'seruling')}" draggable="false" />
+
+      <!-- Layer 11: 3 Karakter Sahabat Nusantara (Sinta, Naya, Danu) -->
+      <img src="${assets.charSinta}" alt="${characters[0].name} (${characters[0].origin})" class="layer layer-p16-char layer-p16-char-sinta" style="${getCanvaStyle('page16', 'charSinta')}" draggable="false" />
+      <img src="${assets.charNaya}" alt="${characters[1].name} (${characters[1].origin})" class="layer layer-p16-char layer-p16-char-naya" style="${getCanvaStyle('page16', 'charNaya')}" draggable="false" />
+      <img src="${assets.charDanu}" alt="${characters[2].name} (${characters[2].origin})" class="layer layer-p16-char layer-p16-char-danu" style="${getCanvaStyle('page16', 'charDanu')}" draggable="false" />
+
+      <!-- Layer 12: Hamparan Rumput Bawah Depan -->
+      <img src="${assets.rumputBawah}" alt="" class="layer layer-p16-rumput-bawah" style="${getCanvaStyle('page16', 'rumputBawah')}" draggable="false" />
+
+      <!-- Layer 13: Rerumputan Kecil Kiri Bawah -->
+      <img src="${assets.rumputKecil}" alt="" class="layer layer-p16-rumput-kecil" style="${getCanvaStyle('page16', 'rumputKecil')}" draggable="false" />
+
+      <!-- Layer 14: Ilustrasi Koleksi Alat Musik Tradisional -->
+      <img src="${assets.alatMusik}" alt="Koleksi Alat Musik Tradisional" class="layer layer-p16-alat-musik" style="${getCanvaStyle('page16', 'alatMusik')}" draggable="false" />
+
+      <!-- Layer 15: Kupu-kupu Hias -->
+      <img src="${assets.butterflyLeft}" alt="" class="layer layer-p16-butterfly layer-p16-butterfly-left" style="${getCanvaStyle('page16', 'butterflyLeft')}" draggable="false" />
+      <img src="${assets.butterflyRightTop}" alt="" class="layer layer-p16-butterfly layer-p16-butterfly-right-top" style="${getCanvaStyle('page16', 'butterflyRightTop')}" draggable="false" />
+      <img src="${assets.butterflyRightBottom}" alt="" class="layer layer-p16-butterfly layer-p16-butterfly-right-bottom" style="${getCanvaStyle('page16', 'butterflyRightBottom')}" draggable="false" />
+
+      <!-- Layer 16: Judul Utama Cerita 2 (Satu Panggung, Banyak Budaya - Kerja Sama) -->
+      <img src="${assets.title}" alt="${title} (${subtitle})" class="layer layer-p16-title" style="${getCanvaStyle('page16', 'title')}" draggable="false" />
+      <h1 class="sr-only">${title} (${subtitle})</h1>
+
+      <!-- Layer 17: Tombol Navigasi Floating (Audio, Home, Back, Next) -->
+      <nav class="floating-nav-dock floating-nav-dock--p16" id="floating-nav-dock" aria-label="Navigasi Halaman">
+        ${controlsHTML}
+      </nav>
+
+      <!-- Layer 18: Lingkaran Nomor Halaman (Kanan Bawah) -->
       <div class="page-number-badge" aria-label="Halaman ${data.pageNumber}">
         <span>${data.pageNumber}</span>
       </div>

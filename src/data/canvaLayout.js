@@ -611,6 +611,62 @@ export const canvaLayouts = {
   },
 
   // ==========================================================
+  // HALAMAN 16 (CERITA 2: SATU PANGGUNG, BANYAK BUDAYA - KERJA SAMA)
+  // ==========================================================
+  page16: {
+    // Judul Utama (Cerita 2: Satu Panggung, Banyak Budaya)
+    title: { x: 1.68, y: 0.07, w: 4.66, h: 3.10, rotate: 0, zIndex: 16 },
+
+    // Awan-awan Atas
+    clouds: { x: 0.02, y: 0.00, w: 6.41, h: 3.07, rotate: 0, zIndex: 3 },
+
+    // Burung-burung Terbang
+    birds: { x: 0.75, y: 1.00, w: 2.98, h: 1.95, rotate: 0, zIndex: 4 },
+
+    // Pohon Rindang Kanan
+    treeRight: { x: 6.36, y: 2.32, w: 3.32, h: 3.51, rotate: 0, zIndex: 5 },
+
+    // Hamparan Perbukitan Belakang
+    hamparan: { x: -0.20, y: 2.80, w: 8.38, h: 3.51, rotate: 0, zIndex: 6 },
+
+    // Rumah Adat Tengah, Kanan, dan Honai
+    houseCenter: { x: 2.16, y: 3.92, w: 2.09, h: 1.83, rotate: 0, zIndex: 7 },
+    houseRight: { x: 5.68, y: 4.32, w: 2.56, h: 2.07, rotate: 0, zIndex: 7 },
+    honai: { x: 0.88, y: 4.40, w: 1.45, h: 1.05, rotate: 0, zIndex: 7 },
+
+    // Pohon Kiri
+    treeLeft: { x: -0.40, y: 3.92, w: 2.24, h: 3.18, rotate: 0, zIndex: 8 },
+
+    // Hamparan Bawah Depan
+    hamparanBawah: { x: -0.90, y: 5.10, w: 8.99, h: 4.72, rotate: 0, zIndex: 9 },
+
+    // Bebatuan Kiri Bawah
+    batu: { x: 0.56, y: 4.80, w: 0.69, h: 0.38, rotate: 0, zIndex: 10 },
+
+    // Seruling Kanan
+    seruling: { x: 7.00, y: 4.80, w: 1.04, h: 1.04, rotate: 0, zIndex: 11 },
+
+    // 3 Karakter Cerita 2 (Sinta, Naya, Danu)
+    charSinta: { x: 1.58, y: 4.39, w: 1.64, h: 3.34, rotate: 0, zIndex: 15 },
+    charNaya: { x: 3.28, y: 4.34, w: 1.51, h: 3.34, rotate: 0, zIndex: 15 },
+    charDanu: { x: 4.84, y: 3.85, w: 1.70, h: 3.97, rotate: 0, zIndex: 15 },
+
+    // Rumput Hamparan Depan Bawah
+    rumputBawah: { x: 0.00, y: 6.30, w: 9.78, h: 3.03, rotate: 0, zIndex: 18 },
+
+    // Rerumputan Kecil Kiri
+    rumputKecil: { x: -0.90, y: 7.00, w: 3.21, h: 0.86, rotate: 0, zIndex: 19 },
+
+    // Ilustrasi Alat Musik Tradisional Kiri Bawah
+    alatMusik: { x: 0.49, y: 6.66, w: 1.68, h: 1.00, rotate: 0, zIndex: 20 },
+
+    // Kupu-kupu Hias (Kiri, Kanan Atas, Kanan Bawah)
+    butterflyLeft: { x: 0.11, y: 6.88, w: 0.31, h: 0.46, rotate: 0, zIndex: 21 },
+    butterflyRightTop: { x: 7.36, y: 7.40, w: 0.36, h: 0.43, rotate: 0, zIndex: 21 },
+    butterflyRightBottom: { x: 3.74, y: 7.16, w: 0.25, h: 0.41, rotate: 0, zIndex: 21 },
+  },
+
+  // ==========================================================
   // MISI 01 / POP-UP MODAL (MISI 1: PEMECAHAN MASALAH)
   // ==========================================================
   mission01: {

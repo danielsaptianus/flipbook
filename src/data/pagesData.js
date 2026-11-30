@@ -588,5 +588,48 @@ export const pagesData = [
       { id: 'btn-back', action: 'back', icon: '/icons/back.svg', label: 'Halaman Sebelumnya' },
       { id: 'btn-next', action: 'next', icon: '/icons/next.svg', label: 'Halaman Berikutnya' }
     ]
+  },
+  {
+    id: 16,
+    pageNumber: 16,
+    type: 'content-page-16',
+    title: 'Cerita 2: Satu Panggung, Banyak Budaya',
+    subtitle: 'Kerja Sama',
+    value: 'Kerja Sama',
+    characters: [
+      { name: 'Sinta', origin: 'Jawa Tengah' },
+      { name: 'Naya', origin: 'Jawa Barat' },
+      { name: 'Danu', origin: 'Papua' }
+    ],
+    assets: {
+      background: '/pages/page-16/background.png',
+      awan: '/pages/page-16/awan.png',
+      burung: '/pages/page-16/burung.png',
+      treeRight: '/pages/page-16/pohon-kanan.png',
+      hamparan: '/pages/page-16/hamparan.png',
+      houseCenter: '/pages/page-16/rumah-tengah.png',
+      houseRight: '/pages/page-16/rumah-kanan.png',
+      honai: '/pages/page-16/honai.png',
+      treeLeft: '/pages/page-16/pohon-kiri.png',
+      hamparanBawah: '/pages/page-16/hamparan-bawah.png',
+      batu: '/pages/page-16/batu.png',
+      seruling: '/pages/page-16/seruling.png',
+      charSinta: '/pages/page-16/sinta.png',
+      charNaya: '/pages/page-16/naya.png',
+      charDanu: '/pages/page-16/danu.png',
+      rumputBawah: '/pages/page-16/rumput-bawah.png',
+      rumputKecil: '/pages/page-16/rumput-kecil.png',
+      alatMusik: '/pages/page-16/alat-musik.png',
+      butterflyLeft: '/pages/page-16/kupu-kiri.png',
+      butterflyRightTop: '/pages/page-16/kupu-kanan-atas.png',
+      butterflyRightBottom: '/pages/page-16/kupu-kanan-bawah.png',
+      title: '/pages/page-16/cerita2.png'
+    },
+    controls: [
+      { id: 'btn-audio', action: 'audio', icon: '/icons/audio.svg', label: 'Audio' },
+      { id: 'btn-home', action: 'home', icon: '/icons/home.svg', label: 'Beranda' },
+      { id: 'btn-back', action: 'back', icon: '/icons/back.svg', label: 'Halaman Sebelumnya' },
+      { id: 'btn-next', action: 'next', icon: '/icons/next.svg', label: 'Halaman Berikutnya' }
+    ]
   }
 ];
