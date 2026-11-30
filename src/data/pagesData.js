@@ -509,5 +509,51 @@ export const pagesData = [
       { id: 'btn-back', action: 'back', icon: '/icons/back.svg', label: 'Halaman Sebelumnya' },
       { id: 'btn-next', action: 'next', icon: '/icons/next.svg', label: 'Halaman Berikutnya' }
     ]
+  },
+  {
+    id: 14,
+    pageNumber: 14,
+    type: 'content-page-14',
+    title: 'Kuis Cerita 1',
+    subtitle: 'Soal 2',
+    question: 'Di Jawa Barat, kue bulat berisi gula merah disebut klepon. Di Sumatera Barat, namanya onde-onde. Hal ini menunjukkan bahwa ...',
+    options: [
+      { key: 'A', text: 'Satu hal bisa punya nama berbeda. Itu keragaman budaya yang patut disyukuri.', isCorrect: true },
+      { key: 'B', text: 'Salah satu daerah salah dalam menyebut nama kue.', isCorrect: false },
+      { key: 'C', text: 'Kue klepon pasti lebih enak daripada onde-onde.', isCorrect: false }
+    ],
+    correctAnswer: 'A',
+    assets: {
+      background: '/pages/page-14/backgorund.png',
+      rumput: '/pages/page-14/rumput-bawah.png',
+      kartuKuis: '/pages/page-14/kartu-kuis.png',
+      optionA: '/pages/page-14/option-A.png',
+      optionB: '/pages/page-14/option-B.png',
+      optionC: '/pages/page-14/option-C.png',
+      feedbackRight: {
+        popupFull: '/pages/page-14/feedback/page-pop-up-benar.png',
+        background: '/pages/page-14/feedback/background.png',
+        bungaAtas: '/pages/page-14/feedback/bunga-atas.png',
+        hasilKuis: '/pages/page-14/feedback/hasil-kuis-2.png',
+        jawabanBenar: '/pages/page-14/feedback/jawaban-benar.png',
+        outputBenar: '/pages/page-14/feedback/output-benar.png',
+        rumput: '/pages/page-14/feedback/rumput-bawah.png'
+      },
+      feedbackWrong: {
+        popupFull: '/pages/page-14/feedback/page-pop-up-salah.png',
+        background: '/pages/page-14/feedback/background.png',
+        bungaAtas: '/pages/page-14/feedback/bunga-atas.png',
+        hasilKuis: '/pages/page-14/feedback/hasil-kuis-2.png',
+        jawabanSalah: '/pages/page-14/feedback/jawaban-salah.png',
+        outputSalah: '/pages/page-14/feedback/output-salah.png',
+        rumput: '/pages/page-14/feedback/rumput-bawah.png'
+      }
+    },
+    controls: [
+      { id: 'btn-audio', action: 'audio', icon: '/icons/audio.svg', label: 'Audio' },
+      { id: 'btn-home', action: 'home', icon: '/icons/home.svg', label: 'Beranda' },
+      { id: 'btn-back', action: 'back', icon: '/icons/back.svg', label: 'Halaman Sebelumnya' },
+      { id: 'btn-next', action: 'next', icon: '/icons/next.svg', label: 'Halaman Berikutnya' }
+    ]
   }
 ];

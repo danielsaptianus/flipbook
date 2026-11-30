@@ -526,6 +526,46 @@ export const canvaLayouts = {
   },
 
   // ==========================================================
+  // HALAMAN 14: KUIS CERITA 1 (SOAL 2)
+  // ==========================================================
+  page14: {
+    // Hamparan Rumput Hijau Bawah (rumput-bawah.png)
+    rumput: { x: -0.54, y: 4.98, w: 8.54, h: 3.17, rotate: 0, zIndex: 2 },
+
+    // Kartu Soal Kuis (kartu-kuis.png)
+    kartuKuis: { x: 1.17, y: 0.32, w: 6.38, h: 7.34, rotate: 0, zIndex: 5 },
+
+    // Pilihan Jawaban Gambar PNG (option-A.png, option-B.png, option-C.png)
+    optionA: { x: 1.90, y: 3.59, w: 4.38, h: 0.79, rotate: 0, zIndex: 10 },
+    optionB: { x: 1.90, y: 4.21, w: 4.24, h: 0.79, rotate: 0, zIndex: 10 },
+    optionC: { x: 1.90, y: 4.91, w: 4.21, h: 0.79, rotate: 0, zIndex: 10 },
+  },
+
+  // ==========================================================
+  // FEEDBACK KUIS 2: JAWABAN BENAR
+  // ==========================================================
+  p14FeedbackRight: {
+    popupFull:    { x: 0.00, y: 0.00, w: 8.00, h: 8.00, rotate: 0, zIndex: 1 },
+    bungaAtas:    { x: 0.35, y: 0.00, w: 2.73, h: 2.80, rotate: 0, zIndex: 3 },
+    hasilKuis:    { x: 2.06, y: 0.02, w: 3.81, h: 1.05, rotate: 0, zIndex: 4 },
+    jawabanBenar: { x: 2.36, y: 1.92, w: 3.21, h: 0.94, rotate: 0, zIndex: 5 },
+    outputBenar:  { x: 0.97, y: 2.96, w: 6.24, h: 3.73, rotate: 0, zIndex: 6 },
+    rumput:       { x: -0.40, y: 3.53, w: 8.80, h: 3.27, rotate: 0, zIndex: 2 },
+  },
+
+  // ==========================================================
+  // FEEDBACK KUIS 2: JAWABAN SALAH
+  // ==========================================================
+  p14FeedbackWrong: {
+    popupFull:    { x: 0.00, y: 0.00, w: 8.00, h: 8.00, rotate: 0, zIndex: 1 },
+    bungaAtas:    { x: 0.35, y: 0.00, w: 2.73, h: 2.80, rotate: 0, zIndex: 3 },
+    hasilKuis:    { x: 2.06, y: 0.02, w: 3.81, h: 1.05, rotate: 0, zIndex: 4 },
+    jawabanSalah: { x: 2.22, y: 1.53, w: 3.21, h: 0.94, rotate: 0, zIndex: 5 },
+    outputSalah:  { x: 0.89, y: 2.60, w: 6.24, h: 3.68, rotate: 0, zIndex: 6 },
+    rumput:       { x: -0.40, y: 3.24, w: 8.80, h: 3.27, rotate: 0, zIndex: 2 },
+  },
+
+  // ==========================================================
   // MISI 01 / POP-UP MODAL (MISI 1: PEMECAHAN MASALAH)
   // ==========================================================
   mission01: {

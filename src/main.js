@@ -1,5 +1,5 @@
 import { pagesData } from './data/pagesData.js';
-import { renderPageHTML, renderP13FeedbackRightHTML, renderP13FeedbackWrongHTML } from './components/pageRenderer.js';
+import { renderPageHTML, renderP13FeedbackRightHTML, renderP13FeedbackWrongHTML, renderP14FeedbackRightHTML, renderP14FeedbackWrongHTML } from './components/pageRenderer.js';
 import { audioService } from './services/audioService.js';
 import { quizService } from './services/quizService.js';
 import { getMissionById } from './data/missionsData.js';
@@ -264,6 +264,106 @@ function setupInteractions() {
     });
   }
 
+  // Interactive Quiz Option Buttons on Page 14 (Kuis Cerita 1 Soal 2)
+  const p14QuizOptionBtns = stage.querySelectorAll('.p14-quiz-option-btn');
+  if (p14QuizOptionBtns.length > 0) {
+    // Preload gambar pop-up feedback agar instan saat ditampilkan
+    const preloadImg = (src) => {
+      if (!src) return;
+      const img = new Image();
+      img.src = src;
+      if (img.decode) img.decode().catch(() => {});
+    };
+    preloadImg(currentPage.assets?.feedbackRight?.popupFull || '/pages/page-14/feedback/page-pop-up-benar.png');
+    preloadImg(currentPage.assets?.feedbackWrong?.popupFull || '/pages/page-14/feedback/page-pop-up-salah.png');
+
+    const feedbackLayer = stage.querySelector('#p14-feedback-layer');
+
+    p14QuizOptionBtns.forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const key = btn.dataset.key;
+        const isCorrect = (key === 'A');
+
+        // Reset visual status
+        p14QuizOptionBtns.forEach((b) => b.classList.remove('is-correct', 'is-wrong'));
+        btn.classList.add(isCorrect ? 'is-correct' : 'is-wrong');
+
+        if (isCorrect) {
+          quizService.submitAnswer(14, key, 'A');
+          showTemporaryNotice('🎉 Luar biasa! Jawabanmu benar!');
+
+          setTimeout(() => {
+            if (feedbackLayer) {
+              feedbackLayer.innerHTML = renderP14FeedbackRightHTML(currentPage.assets);
+              feedbackLayer.classList.add('is-active');
+
+              // Narasi audio penjelasan benar
+              audioService.speak('Jawaban benar! Perbedaan nama klepon dan onde-onde adalah salah satu contoh keragaman budaya. Mengenalnya membantu kita memahami bahwa Indonesia memiliki banyak budaya yang berbeda.');
+
+              // Tombol Lanjut Cerita
+              const continueBtn = feedbackLayer.querySelector('#btn-p14-feedback-continue');
+              continueBtn?.addEventListener('click', (ev) => {
+                ev.stopPropagation();
+                audioService.stop();
+                feedbackLayer.classList.remove('is-active');
+                feedbackLayer.innerHTML = '';
+                showTemporaryNotice('🎉 Selamat! Kamu telah menyelesaikan Kuis Cerita 1 Soal 2!');
+                if (currentPageIndex + 1 < pagesData.length) {
+                  goToPage(currentPageIndex + 2, 'forward');
+                } else {
+                  showTemporaryNotice('🎉 Kuis Cerita 1 selesai! Halaman berikutnya segera hadir.');
+                }
+              });
+
+              // Tombol Tutup (X)
+              const closeBtn = feedbackLayer.querySelector('#btn-p14-feedback-close');
+              closeBtn?.addEventListener('click', (ev) => {
+                ev.stopPropagation();
+                audioService.stop();
+                feedbackLayer.classList.remove('is-active');
+                feedbackLayer.innerHTML = '';
+              });
+            }
+          }, 450);
+        } else {
+          quizService.submitAnswer(14, key, 'A');
+          showTemporaryNotice('Belum tepat, yuk coba lagi!');
+
+          setTimeout(() => {
+            if (feedbackLayer) {
+              feedbackLayer.innerHTML = renderP14FeedbackWrongHTML(currentPage.assets);
+              feedbackLayer.classList.add('is-active');
+
+              // Narasi audio penjelasan salah
+              audioService.speak('Jawaban belum tepat, coba lagi ya! Tidak ada nama yang salah, dan tidak ada yang lebih baik. Setiap daerah memiliki sebutan sendiri, dan itu adalah bagian dari keragaman budaya.');
+
+              // Tombol Coba Lagi
+              const retryBtn = feedbackLayer.querySelector('#btn-p14-feedback-retry');
+              retryBtn?.addEventListener('click', (ev) => {
+                ev.stopPropagation();
+                audioService.stop();
+                feedbackLayer.classList.remove('is-active');
+                feedbackLayer.innerHTML = '';
+                p14QuizOptionBtns.forEach((b) => b.classList.remove('is-correct', 'is-wrong'));
+              });
+
+              // Tombol Tutup (X)
+              const closeBtn = feedbackLayer.querySelector('#btn-p14-feedback-close');
+              closeBtn?.addEventListener('click', (ev) => {
+                ev.stopPropagation();
+                audioService.stop();
+                feedbackLayer.classList.remove('is-active');
+                feedbackLayer.innerHTML = '';
+                p14QuizOptionBtns.forEach((b) => b.classList.remove('is-correct', 'is-wrong'));
+              });
+            }
+          }, 450);
+        }
+      });
+    });
+  }
+
   // Interactive Button Cards on Page 4 (Kenali Tombol)
   const introBtns = stage.querySelectorAll('.p4-circle-btn');
   introBtns.forEach((btn) => {
@@ -336,6 +436,8 @@ function toggleAudioNarration(audioBtn) {
       : `Festival berlangsung meriah. Teman-teman tertarik pada rumah adat dari tiga daerah. Naya, Rafi, dan Danu merasa bangga. Mereka belajar menghargai budaya teman. Teman diberi kesempatan mengenalkan budayanya. Perbedaan membuat Indonesia indah dan unik.`;
   } else if (currentPage.type === 'content-page-13') {
     textToRead = `Kuis Cerita 1. Soal satu. Naya, Rafi, dan Danu memiliki budaya berbeda. Sikap mereka adalah ... Pilihan A: Mengabaikan budaya teman. Pilihan B: Memilih budaya yang dianggap paling baik. Pilihan C: Saling menghargai dan mengenalkan budaya masing-masing. Tekan salah satu pilihan jawabanmu.`;
+  } else if (currentPage.type === 'content-page-14') {
+    textToRead = `Kuis Cerita 1. Soal dua. Di Jawa Barat, kue bulat berisi gula merah disebut klepon. Di Sumatera Barat, namanya onde-onde. Hal ini menunjukkan bahwa ... Pilihan A: Satu hal bisa punya nama berbeda. Itu keragaman budaya yang patut disyukuri. Pilihan B: Salah satu daerah salah dalam menyebut nama kue. Pilihan C: Kue klepon pasti lebih enak daripada onde-onde. Tekan salah satu pilihan jawabanmu.`;
   }
 
   isAudioSpeaking = true;

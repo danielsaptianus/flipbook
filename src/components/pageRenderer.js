@@ -40,6 +40,9 @@ export function renderPageHTML(pageData) {
   if (pageData.type === 'content-page-13') {
     return renderPage13(pageData);
   }
+  if (pageData.type === 'content-page-14') {
+    return renderPage14(pageData);
+  }
   return `<div class="page-canvas"><p>Halaman tidak ditemukan</p></div>`;
 }
 
@@ -1013,6 +1016,156 @@ export function renderP13FeedbackWrongHTML(assets) {
           type="button"
           class="p13-feedback-close-btn"
           id="btn-p13-feedback-close"
+          aria-label="Tutup Pop-up"
+          title="Tutup"
+        >
+          ✕
+        </button>
+      </div>
+    </div>
+  `;
+}
+
+function renderPage14(data) {
+  const { assets, controls, title, question, options = [] } = data;
+  const controlsHTML = renderControlsHTML(controls);
+
+  return `
+    <article class="page-14-canvas page-canvas" data-page="${data.pageNumber}" aria-label="Halaman ${data.pageNumber}: ${title}">
+      <!-- Layer 1: Background Langit Lembut / Tekstur Kertas -->
+      <img src="${assets.background}" alt="" class="layer layer-p14-quiz-bg" draggable="false" />
+
+      <!-- Layer 2: Hamparan Padang Rumput Hijau Bawah -->
+      <img src="${assets.rumput}" alt="" class="layer layer-p14-quiz-rumput" style="${getCanvaStyle('page14', 'rumput')}" draggable="false" />
+
+      <!-- Layer 3: Kartu Template Soal & Pilihan Kuis -->
+      <img src="${assets.kartuKuis}" alt="${title} - ${question}" class="layer layer-p14-quiz-card" style="${getCanvaStyle('page14', 'kartuKuis')}" draggable="false" />
+
+      <!-- Layer 4: Tombol Interaktif Pilihan Jawaban A, B, C (Aset Gambar PNG) -->
+      <div class="p14-quiz-options-container">
+        <button
+          type="button"
+          class="p14-quiz-option-btn p14-quiz-option-btn--a"
+          data-key="A"
+          style="${getCanvaStyle('page14', 'optionA')}"
+          aria-label="Pilihan A"
+          title="Pilih Jawaban A"
+        >
+          <img src="${assets.optionA}" alt="Pilihan A" class="p14-quiz-option-img" draggable="false" />
+        </button>
+
+        <button
+          type="button"
+          class="p14-quiz-option-btn p14-quiz-option-btn--b"
+          data-key="B"
+          style="${getCanvaStyle('page14', 'optionB')}"
+          aria-label="Pilihan B"
+          title="Pilih Jawaban B"
+        >
+          <img src="${assets.optionB}" alt="Pilihan B" class="p14-quiz-option-img" draggable="false" />
+        </button>
+
+        <button
+          type="button"
+          class="p14-quiz-option-btn p14-quiz-option-btn--c"
+          data-key="C"
+          style="${getCanvaStyle('page14', 'optionC')}"
+          aria-label="Pilihan C"
+          title="Pilih Jawaban C"
+        >
+          <img src="${assets.optionC}" alt="Pilihan C" class="p14-quiz-option-img" draggable="false" />
+        </button>
+      </div>
+
+      <!-- Layer 5: Layer Pop-up Feedback (Jawaban Benar / Salah) -->
+      <div id="p14-feedback-layer" class="p14-feedback-layer" aria-live="polite"></div>
+
+      <!-- Layer 6: Tombol Navigasi Floating (Audio, Home, Back, Next) -->
+      <nav class="floating-nav-dock floating-nav-dock--p14" id="floating-nav-dock" aria-label="Navigasi Halaman">
+        ${controlsHTML}
+      </nav>
+
+      <!-- Layer 7: Lingkaran Nomor Halaman (Kanan Bawah) -->
+      <div class="page-number-badge" aria-label="Halaman ${data.pageNumber}">
+        <span>${data.pageNumber}</span>
+      </div>
+    </article>
+  `;
+}
+
+export function renderP14FeedbackRightHTML(assets) {
+  const popupImg = assets?.feedbackRight?.popupFull || '/pages/page-14/feedback/page-pop-up-benar.png';
+  return `
+    <div class="p14-feedback-modal-view p14-feedback-modal-view--right" id="p14-feedback-right-view">
+      <div class="p14-feedback-canvas">
+        <img
+          src="${popupImg}"
+          alt="Jawaban Benar! Hasil Kuis 2"
+          class="p14-feedback-bg-img"
+          draggable="false"
+        />
+
+        <!-- Tombol Lanjut Cerita -->
+        <button
+          type="button"
+          class="p14-feedback-btn p14-feedback-btn--continue"
+          id="btn-p14-feedback-continue"
+          aria-label="Lanjut Cerita"
+          title="Lanjut Cerita"
+        >
+          <span>Lanjut Cerita</span>
+          <svg class="p14-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </button>
+
+        <!-- Tombol Tutup (X) -->
+        <button
+          type="button"
+          class="p14-feedback-close-btn"
+          id="btn-p14-feedback-close"
+          aria-label="Tutup Pop-up"
+          title="Tutup"
+        >
+          ✕
+        </button>
+      </div>
+    </div>
+  `;
+}
+
+export function renderP14FeedbackWrongHTML(assets) {
+  const popupImg = assets?.feedbackWrong?.popupFull || '/pages/page-14/feedback/page-pop-up-salah.png';
+  return `
+    <div class="p14-feedback-modal-view p14-feedback-modal-view--wrong" id="p14-feedback-wrong-view">
+      <div class="p14-feedback-canvas">
+        <img
+          src="${popupImg}"
+          alt="Jawaban Belum Tepat! Coba lagi ya!"
+          class="p14-feedback-bg-img"
+          draggable="false"
+        />
+
+        <!-- Tombol Coba Lagi -->
+        <button
+          type="button"
+          class="p14-feedback-btn p14-feedback-btn--retry"
+          id="btn-p14-feedback-retry"
+          aria-label="Coba Lagi"
+          title="Coba Lagi"
+        >
+          <svg class="p14-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="1 4 1 10 7 10"></polyline>
+            <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+          </svg>
+          <span>Coba Lagi</span>
+        </button>
+
+        <!-- Tombol Tutup (X) -->
+        <button
+          type="button"
+          class="p14-feedback-close-btn"
+          id="btn-p14-feedback-close"
           aria-label="Tutup Pop-up"
           title="Tutup"
         >
