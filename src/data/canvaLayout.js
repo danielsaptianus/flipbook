@@ -502,6 +502,30 @@ export const canvaLayouts = {
   },
 
   // ==========================================================
+  // FEEDBACK KUIS 1: JAWABAN BENAR
+  // ==========================================================
+  p13FeedbackRight: {
+    popupFull:    { x: 0.00, y: 0.00, w: 8.00, h: 8.00, rotate: 0, zIndex: 1 },
+    bungaAtas:    { x: 0.00, y: 0.06, w: 2.73, h: 2.80, rotate: 0, zIndex: 3 },
+    hasilKuis:    { x: 2.05, y: 0.02, w: 3.71, h: 1.04, rotate: 0, zIndex: 4 },
+    jawabanBenar: { x: 2.56, y: 1.96, w: 3.21, h: 0.94, rotate: 0, zIndex: 5 },
+    outputBenar:  { x: 0.97, y: 2.98, w: 6.24, h: 3.72, rotate: 0, zIndex: 6 },
+    rumput:       { x: -0.40, y: 3.53, w: 8.80, h: 3.27, rotate: 0, zIndex: 2 },
+  },
+
+  // ==========================================================
+  // FEEDBACK KUIS 1: JAWABAN SALAH
+  // ==========================================================
+  p13FeedbackWrong: {
+    popupFull:    { x: 0.00, y: 0.00, w: 8.00, h: 8.00, rotate: 0, zIndex: 1 },
+    bungaAtas:    { x: 0.37, y: 0.33, w: 2.73, h: 2.80, rotate: 0, zIndex: 3 },
+    hasilKuis:    { x: 1.99, y: 0.01, w: 3.71, h: 1.04, rotate: 0, zIndex: 4 },
+    jawabanSalah: { x: 2.22, y: 1.53, w: 3.21, h: 0.94, rotate: 0, zIndex: 5 },
+    outputSalah:  { x: 0.89, y: 2.60, w: 6.24, h: 3.68, rotate: 0, zIndex: 6 },
+    rumput:       { x: -0.40, y: 3.24, w: 8.80, h: 3.27, rotate: 0, zIndex: 2 },
+  },
+
+  // ==========================================================
   // MISI 01 / POP-UP MODAL (MISI 1: PEMECAHAN MASALAH)
   // ==========================================================
   mission01: {

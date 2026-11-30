@@ -483,7 +483,25 @@ export const pagesData = [
       teksKuis: '/pages/page-13/teks-kuis.png',
       optionA: '/pages/page-13/option-A.png',
       optionB: '/pages/page-13/option-B.png',
-      optionC: '/pages/page-13/option-C.png'
+      optionC: '/pages/page-13/option-C.png',
+      feedbackRight: {
+        popupFull: '/pages/page-13/feedback/page-benar.png',
+        background: '/pages/page-13/feedback/background.png',
+        bungaAtas: '/pages/page-13/feedback/bunga-atas.png',
+        hasilKuis: '/pages/page-13/feedback/hasil-kuis-1.png',
+        jawabanBenar: '/pages/page-13/feedback/jawaban-benar.png',
+        outputBenar: '/pages/page-13/feedback/output-benar.png',
+        rumput: '/pages/page-13/feedback/rumput.png'
+      },
+      feedbackWrong: {
+        popupFull: '/pages/page-13/feedback/page-salah.png',
+        background: '/pages/page-13/feedback/background.png',
+        bungaAtas: '/pages/page-13/feedback/bunga-atas.png',
+        hasilKuis: '/pages/page-13/feedback/hasil-kuis-1.png',
+        jawabanSalah: '/pages/page-13/feedback/jawaban-salah.png',
+        outputSalah: '/pages/page-13/feedback/output-salah.png',
+        rumput: '/pages/page-13/feedback/rumput.png'
+      }
     },
     controls: [
       { id: 'btn-audio', action: 'audio', icon: '/icons/audio.svg', label: 'Audio' },

@@ -939,3 +939,86 @@ function renderPage13(data) {
     </article>
   `;
 }
+
+export function renderP13FeedbackRightHTML(assets) {
+  const popupImg = assets?.feedbackRight?.popupFull || '/pages/page-13/feedback/page-benar.png';
+  return `
+    <div class="p13-feedback-modal-view p13-feedback-modal-view--right" id="p13-feedback-right-view">
+      <div class="p13-feedback-canvas">
+        <img
+          src="${popupImg}"
+          alt="Jawaban Benar! Hasil Kuis 1"
+          class="p13-feedback-bg-img"
+          draggable="false"
+        />
+
+        <!-- Tombol Lanjut Cerita -->
+        <button
+          type="button"
+          class="p13-feedback-btn p13-feedback-btn--continue"
+          id="btn-p13-feedback-continue"
+          aria-label="Lanjut Cerita"
+          title="Lanjut Cerita"
+        >
+          <span>Lanjut Cerita</span>
+          <svg class="p13-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </button>
+
+        <!-- Tombol Tutup (X) -->
+        <button
+          type="button"
+          class="p13-feedback-close-btn"
+          id="btn-p13-feedback-close"
+          aria-label="Tutup Pop-up"
+          title="Tutup"
+        >
+          ✕
+        </button>
+      </div>
+    </div>
+  `;
+}
+
+export function renderP13FeedbackWrongHTML(assets) {
+  const popupImg = assets?.feedbackWrong?.popupFull || '/pages/page-13/feedback/page-salah.png';
+  return `
+    <div class="p13-feedback-modal-view p13-feedback-modal-view--wrong" id="p13-feedback-wrong-view">
+      <div class="p13-feedback-canvas">
+        <img
+          src="${popupImg}"
+          alt="Jawaban Belum Tepat! Coba lagi ya!"
+          class="p13-feedback-bg-img"
+          draggable="false"
+        />
+
+        <!-- Tombol Coba Lagi -->
+        <button
+          type="button"
+          class="p13-feedback-btn p13-feedback-btn--retry"
+          id="btn-p13-feedback-retry"
+          aria-label="Coba Lagi"
+          title="Coba Lagi"
+        >
+          <svg class="p13-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="1 4 1 10 7 10"></polyline>
+            <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+          </svg>
+          <span>Coba Lagi</span>
+        </button>
+
+        <!-- Tombol Tutup (X) -->
+        <button
+          type="button"
+          class="p13-feedback-close-btn"
+          id="btn-p13-feedback-close"
+          aria-label="Tutup Pop-up"
+          title="Tutup"
+        >
+          ✕
+        </button>
+      </div>
+    </div>
+  `;
+}

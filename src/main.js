@@ -1,5 +1,5 @@
 import { pagesData } from './data/pagesData.js';
-import { renderPageHTML } from './components/pageRenderer.js';
+import { renderPageHTML, renderP13FeedbackRightHTML, renderP13FeedbackWrongHTML } from './components/pageRenderer.js';
 import { audioService } from './services/audioService.js';
 import { quizService } from './services/quizService.js';
 import { getMissionById } from './data/missionsData.js';
@@ -167,6 +167,18 @@ function setupInteractions() {
   // Interactive Quiz Option Buttons on Page 13 (Kuis Cerita 1)
   const p13QuizOptionBtns = stage.querySelectorAll('.p13-quiz-option-btn');
   if (p13QuizOptionBtns.length > 0) {
+    // Preload gambar pop-up feedback agar instan saat ditampilkan
+    const preloadImg = (src) => {
+      if (!src) return;
+      const img = new Image();
+      img.src = src;
+      if (img.decode) img.decode().catch(() => {});
+    };
+    preloadImg(currentPage.assets?.feedbackRight?.popupFull || '/pages/page-13/feedback/page-benar.png');
+    preloadImg(currentPage.assets?.feedbackWrong?.popupFull || '/pages/page-13/feedback/page-salah.png');
+
+    const feedbackLayer = stage.querySelector('#p13-feedback-layer');
+
     p13QuizOptionBtns.forEach((btn) => {
       btn.addEventListener('click', (e) => {
         e.stopPropagation();
@@ -179,13 +191,74 @@ function setupInteractions() {
 
         if (isCorrect) {
           quizService.submitAnswer(13, key, 'C');
-          showTemporaryNotice('🎉 Luar biasa! Jawabanmu benar (Pilihan C)!');
+          showTemporaryNotice('🎉 Luar biasa! Jawabanmu benar!');
+
+          setTimeout(() => {
+            if (feedbackLayer) {
+              feedbackLayer.innerHTML = renderP13FeedbackRightHTML(currentPage.assets);
+              feedbackLayer.classList.add('is-active');
+
+              // Narasi audio penjelasan benar
+              audioService.speak('Jawaban benar! Naya, Rafi, dan Danu bersikap toleran. Mereka mau mendengarkan dan menghargai budaya teman. Toleransi berarti menghargai perbedaan.');
+
+              // Tombol Lanjut Cerita
+              const continueBtn = feedbackLayer.querySelector('#btn-p13-feedback-continue');
+              continueBtn?.addEventListener('click', (ev) => {
+                ev.stopPropagation();
+                audioService.stop();
+                feedbackLayer.classList.remove('is-active');
+                feedbackLayer.innerHTML = '';
+                showTemporaryNotice('🎉 Selamat! Kamu telah menyelesaikan Kuis Cerita 1!');
+                if (currentPageIndex + 1 < pagesData.length) {
+                  goToPage(currentPageIndex + 2, 'forward');
+                } else {
+                  showTemporaryNotice('🎉 Kuis Cerita 1 selesai! Halaman berikutnya segera hadir.');
+                }
+              });
+
+              // Tombol Tutup (X)
+              const closeBtn = feedbackLayer.querySelector('#btn-p13-feedback-close');
+              closeBtn?.addEventListener('click', (ev) => {
+                ev.stopPropagation();
+                audioService.stop();
+                feedbackLayer.classList.remove('is-active');
+                feedbackLayer.innerHTML = '';
+              });
+            }
+          }, 450);
         } else {
           quizService.submitAnswer(13, key, 'C');
-          showTemporaryNotice('Belum tepat, coba pikirkan lagi ya!');
+          showTemporaryNotice('Belum tepat, yuk coba lagi!');
+
           setTimeout(() => {
-            btn.classList.remove('is-wrong');
-          }, 1500);
+            if (feedbackLayer) {
+              feedbackLayer.innerHTML = renderP13FeedbackWrongHTML(currentPage.assets);
+              feedbackLayer.classList.add('is-active');
+
+              // Narasi audio penjelasan salah
+              audioService.speak('Jawaban belum tepat, coba lagi ya! Ingat cerita Naya, Rafi, dan Danu. Mereka tidak memilih budaya terbaik. Mereka saling menghargai dan memberi kesempatan mengenalkan budaya.');
+
+              // Tombol Coba Lagi
+              const retryBtn = feedbackLayer.querySelector('#btn-p13-feedback-retry');
+              retryBtn?.addEventListener('click', (ev) => {
+                ev.stopPropagation();
+                audioService.stop();
+                feedbackLayer.classList.remove('is-active');
+                feedbackLayer.innerHTML = '';
+                p13QuizOptionBtns.forEach((b) => b.classList.remove('is-correct', 'is-wrong'));
+              });
+
+              // Tombol Tutup (X)
+              const closeBtn = feedbackLayer.querySelector('#btn-p13-feedback-close');
+              closeBtn?.addEventListener('click', (ev) => {
+                ev.stopPropagation();
+                audioService.stop();
+                feedbackLayer.classList.remove('is-active');
+                feedbackLayer.innerHTML = '';
+                p13QuizOptionBtns.forEach((b) => b.classList.remove('is-correct', 'is-wrong'));
+              });
+            }
+          }, 450);
         }
       });
     });
