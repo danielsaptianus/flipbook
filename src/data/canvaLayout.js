@@ -566,6 +566,51 @@ export const canvaLayouts = {
   },
 
   // ==========================================================
+  // HALAMAN 15 (TRANSISI: SAATNYA LANJUT KE CERITA 2)
+  // ==========================================================
+  page15: {
+    // Efek Cahaya / Sinar Mentari Lembut
+    matahari: { x: 0.77, y: 0.88, w: 6.03, h: 6.03, rotate: 0, zIndex: 2 },
+
+    // Awan-awan Kiri & Kanan
+    cloudsLeft: { x: 0.00, y: 0.00, w: 4.48, h: 1.71, rotate: 0, zIndex: 3 },
+    cloudsRight: { x: 3.52, y: 0.00, w: 4.48, h: 1.71, rotate: 0, flipH: true, zIndex: 3 },
+
+    // Burung Terbang di Cakrawala Kiri
+    burung: { x: 0.94, y: 4.12, w: 0.84, h: 0.83, rotate: 0, zIndex: 4 },
+
+    // Dahan Pohon Rindang & Ayunan Kanan Atas
+    rantingAyunan: { x: 5.98, y: 1.06, w: 2.25, h: 2.32, rotate: 0, zIndex: 5 },
+
+    // Pohon Rindang Kiri
+    pohon: { x: 0.00, y: 2.03, w: 2.73, h: 2.77, rotate: 0, zIndex: 5 },
+
+    // Rumah Adat di Perbukitan
+    rumahAdat: { x: 4.18, y: 2.54, w: 2.38, h: 2.08, rotate: 0, zIndex: 6 },
+
+    // Hamparan Perbukitan Rumput Hijau
+    hamparan: { x: -0.48, y: 4.36, w: 11.00, h: 5.67, rotate: 0, zIndex: 7 },
+
+    // Bebatuan Kiri
+    batu: { x: 0.36, y: 6.12, w: 0.96, h: 0.54, rotate: 0, zIndex: 8 },
+
+    // Rangkaian Bunga & Dedaunan Bawah
+    bungaDaun: { x: -0.68, y: 6.81, w: 3.80, h: 1.20, rotate: 0, zIndex: 9 },
+
+    // Rerumputan Kecil Bawah
+    rumputKecil: { x: 0.90, y: 7.71, w: 2.02, h: 0.38, rotate: 0, zIndex: 10 },
+
+    // Buku Peta Nusantara (Pusat Perhatian Visual)
+    bukuPeta: { x: 1.82, y: 4.00, w: 4.57, h: 3.73, rotate: 0, zIndex: 12 },
+
+    // Judul Banner: Saatnya Lanjut
+    saatnyaLanjut: { x: 2.04, y: 0.42, w: 4.12, h: 0.75, rotate: 0, zIndex: 15 },
+
+    // Subtitle Banner: Yuk Lanjut
+    yukLanjut: { x: 1.46, y: 1.37, w: 5.30, h: 0.58, rotate: 0, zIndex: 15 },
+  },
+
+  // ==========================================================
   // MISI 01 / POP-UP MODAL (MISI 1: PEMECAHAN MASALAH)
   // ==========================================================
   mission01: {

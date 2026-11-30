@@ -364,6 +364,21 @@ function setupInteractions() {
     });
   }
 
+  // Interactive Book Illustration on Page 15 (Saatnya Lanjut)
+  const p15BukuPeta = stage.querySelector('#btn-p15-buku-peta');
+  if (p15BukuPeta) {
+    p15BukuPeta.addEventListener('click', (e) => {
+      e.stopPropagation();
+      audioService.playClickSound();
+      showTemporaryNotice('✨ Membuka lembaran Cerita 2...');
+      if (currentPageIndex + 1 < pagesData.length) {
+        goToPage(currentPageIndex + 2, 'forward');
+      } else {
+        showTemporaryNotice('🎉 Halaman 16 (Cerita 2) segera hadir!');
+      }
+    });
+  }
+
   // Interactive Button Cards on Page 4 (Kenali Tombol)
   const introBtns = stage.querySelectorAll('.p4-circle-btn');
   introBtns.forEach((btn) => {
@@ -438,6 +453,8 @@ function toggleAudioNarration(audioBtn) {
     textToRead = `Kuis Cerita 1. Soal satu. Naya, Rafi, dan Danu memiliki budaya berbeda. Sikap mereka adalah ... Pilihan A: Mengabaikan budaya teman. Pilihan B: Memilih budaya yang dianggap paling baik. Pilihan C: Saling menghargai dan mengenalkan budaya masing-masing. Tekan salah satu pilihan jawabanmu.`;
   } else if (currentPage.type === 'content-page-14') {
     textToRead = `Kuis Cerita 1. Soal dua. Di Jawa Barat, kue bulat berisi gula merah disebut klepon. Di Sumatera Barat, namanya onde-onde. Hal ini menunjukkan bahwa ... Pilihan A: Satu hal bisa punya nama berbeda. Itu keragaman budaya yang patut disyukuri. Pilihan B: Salah satu daerah salah dalam menyebut nama kue. Pilihan C: Kue klepon pasti lebih enak daripada onde-onde. Tekan salah satu pilihan jawabanmu.`;
+  } else if (currentPage.type === 'content-page-15') {
+    textToRead = `Saatnya lanjut! Yuk, lanjut petualangan ke cerita berikutnya dan temukan keindahan alat musik tradisional Indonesia bersama sahabat nusantara! Ketuk buku peta atau tombol lanjut untuk memulai Cerita dua.`;
   }
 
   isAudioSpeaking = true;

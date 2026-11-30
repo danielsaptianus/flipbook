@@ -555,5 +555,38 @@ export const pagesData = [
       { id: 'btn-back', action: 'back', icon: '/icons/back.svg', label: 'Halaman Sebelumnya' },
       { id: 'btn-next', action: 'next', icon: '/icons/next.svg', label: 'Halaman Berikutnya' }
     ]
+  },
+  {
+    id: 15,
+    pageNumber: 15,
+    type: 'content-page-15',
+    title: 'Saatnya Lanjut',
+    subtitle: 'Yuk, Lanjut Petualangan!',
+    bodyParagraphs: [
+      'Kamu telah menyelesaikan Cerita 1 dan belajar tentang arti menghargai perbedaan budaya.',
+      'Sekarang, mari kita buka lembaran berikutnya dan melanjutkan petualangan ke Cerita 2!'
+    ],
+    assets: {
+      background: '/pages/page-15/background.png',
+      matahari: '/pages/page-15/matahari.png',
+      awan: '/pages/page-15/awan.png',
+      burung: '/pages/page-15/burung.png',
+      rantingAyunan: '/pages/page-15/ranting-ayunan.png',
+      pohon: '/pages/page-15/pohon.png',
+      rumahAdat: '/pages/page-15/rumah-adat.png',
+      hamparan: '/pages/page-15/hamparan.png',
+      batu: '/pages/page-15/batu.png',
+      bungaDaun: '/pages/page-15/bunga-daun-bawah.png',
+      rumputKecil: '/pages/page-15/rumput-kecil.png',
+      bukuPeta: '/pages/page-15/buku-peta.png',
+      saatnyaLanjut: '/pages/page-15/saatnya-lanjut.png',
+      yukLanjut: '/pages/page-15/yuk-lanjut.png'
+    },
+    controls: [
+      { id: 'btn-audio', action: 'audio', icon: '/icons/audio.svg', label: 'Audio' },
+      { id: 'btn-home', action: 'home', icon: '/icons/home.svg', label: 'Beranda' },
+      { id: 'btn-back', action: 'back', icon: '/icons/back.svg', label: 'Halaman Sebelumnya' },
+      { id: 'btn-next', action: 'next', icon: '/icons/next.svg', label: 'Halaman Berikutnya' }
+    ]
   }
 ];

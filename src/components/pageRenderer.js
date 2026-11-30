@@ -43,6 +43,9 @@ export function renderPageHTML(pageData) {
   if (pageData.type === 'content-page-14') {
     return renderPage14(pageData);
   }
+  if (pageData.type === 'content-page-15') {
+    return renderPage15(pageData);
+  }
   return `<div class="page-canvas"><p>Halaman tidak ditemukan</p></div>`;
 }
 
@@ -1173,5 +1176,75 @@ export function renderP14FeedbackWrongHTML(assets) {
         </button>
       </div>
     </div>
+  `;
+}
+
+function renderPage15(data) {
+  const { assets, controls, title, subtitle } = data;
+  const controlsHTML = renderControlsHTML(controls);
+
+  return `
+    <article class="page-15-canvas page-canvas" data-page="${data.pageNumber}" aria-label="Halaman ${data.pageNumber}: ${title} - ${subtitle}">
+      <!-- Layer 1: Background Langit Cerah Lembut -->
+      <img src="${assets.background}" alt="" class="layer layer-p15-bg" draggable="false" />
+
+      <!-- Layer 2: Efek Cahaya / Sinar Mentari -->
+      <img src="${assets.matahari}" alt="" class="layer layer-light layer-p15-matahari" style="${getCanvaStyle('page15', 'matahari')}" draggable="false" />
+
+      <!-- Layer 3: Awan-awan Atas (Kiri & Kanan) -->
+      <img src="${assets.awan}" alt="" class="layer layer-p15-clouds layer-p15-clouds-left" style="${getCanvaStyle('page15', 'cloudsLeft')}" draggable="false" />
+      <img src="${assets.awan}" alt="" class="layer layer-p15-clouds layer-p15-clouds-right" style="${getCanvaStyle('page15', 'cloudsRight')}" draggable="false" />
+
+      <!-- Layer 4: Burung-burung Terbang Kiri -->
+      <img src="${assets.burung}" alt="" class="layer layer-p15-burung" style="${getCanvaStyle('page15', 'burung')}" draggable="false" />
+
+      <!-- Layer 5: Pohon Rindang Kiri -->
+      <img src="${assets.pohon}" alt="Pohon Rindang" class="layer layer-p15-pohon" style="${getCanvaStyle('page15', 'pohon')}" draggable="false" />
+
+      <!-- Layer 6: Ranting & Ayunan Kanan Atas -->
+      <img src="${assets.rantingAyunan}" alt="Ayunan Gantung" class="layer layer-p15-ayunan" style="${getCanvaStyle('page15', 'rantingAyunan')}" draggable="false" />
+
+      <!-- Layer 7: Rumah Adat di Perbukitan -->
+      <img src="${assets.rumahAdat}" alt="Rumah Adat Nusantara" class="layer layer-p15-rumah" style="${getCanvaStyle('page15', 'rumahAdat')}" draggable="false" />
+
+      <!-- Layer 8: Hamparan Perbukitan Rumput Hijau -->
+      <img src="${assets.hamparan}" alt="" class="layer layer-p15-hamparan" style="${getCanvaStyle('page15', 'hamparan')}" draggable="false" />
+
+      <!-- Layer 9: Bebatuan Kiri Bawah -->
+      <img src="${assets.batu}" alt="" class="layer layer-p15-batu" style="${getCanvaStyle('page15', 'batu')}" draggable="false" />
+
+      <!-- Layer 10: Rangkaian Bunga & Dedaunan Bawah -->
+      <img src="${assets.bungaDaun}" alt="" class="layer layer-p15-bunga" style="${getCanvaStyle('page15', 'bungaDaun')}" draggable="false" />
+
+      <!-- Layer 11: Rerumputan Kecil Bawah -->
+      <img src="${assets.rumputKecil}" alt="" class="layer layer-p15-rumput" style="${getCanvaStyle('page15', 'rumputKecil')}" draggable="false" />
+
+      <!-- Layer 12: Buku Peta Nusantara (Pusat Interaktif) -->
+      <div class="layer-p15-book-wrapper" style="${getCanvaStyle('page15', 'bukuPeta')}">
+        <img
+          src="${assets.bukuPeta}"
+          alt="Buku Peta Budaya Nusantara"
+          class="layer-p15-buku-peta"
+          id="btn-p15-buku-peta"
+          draggable="false"
+        />
+      </div>
+
+      <!-- Layer 13: Banner Judul (Saatnya Lanjut) -->
+      <img src="${assets.saatnyaLanjut}" alt="${title}" class="layer layer-p15-title" style="${getCanvaStyle('page15', 'saatnyaLanjut')}" draggable="false" />
+
+      <!-- Layer 14: Banner Subtitle (Yuk Lanjut) -->
+      <img src="${assets.yukLanjut}" alt="${subtitle}" class="layer layer-p15-subtitle" style="${getCanvaStyle('page15', 'yukLanjut')}" draggable="false" />
+
+      <!-- Layer 15: Tombol Navigasi Floating (Audio, Home, Back, Next) -->
+      <nav class="floating-nav-dock floating-nav-dock--p15" id="floating-nav-dock" aria-label="Navigasi Halaman">
+        ${controlsHTML}
+      </nav>
+
+      <!-- Layer 16: Lingkaran Nomor Halaman (Kanan Bawah) -->
+      <div class="page-number-badge" aria-label="Halaman ${data.pageNumber}">
+        <span>${data.pageNumber}</span>
+      </div>
+    </article>
   `;
 }
