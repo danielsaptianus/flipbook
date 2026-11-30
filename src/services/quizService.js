@@ -79,7 +79,7 @@ class QuizService {
   }
 
   getScoreSummary() {
-    const quizPageIds = [17, 18, 31, 32, 45, 46];
+    const quizPageIds = [13, 17, 18, 31, 32, 45, 46];
     let correctCount = 0;
     let answeredCount = 0;
 

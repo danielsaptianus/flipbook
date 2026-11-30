@@ -433,7 +433,7 @@ export const canvaLayouts = {
     charRafi: { x: 4.78, y: 5.32, w: 1.21, h: 2.83, rotate: 0, zIndex: 10 },
     charDanu: { x: 5.78, y: 5.04, w: 1.15, h: 3.15, rotate: 0, zIndex: 10 },
 
-    // Semak & Bunga Bawah Kiri & Kanan
+    // Semak & Bunga Bawah Kiri & Kananll
     rumputLeft:  { x: -0, y: 6.12, w: 3.83, h: 2.12, rotate: 0, zIndex: 12 },
     rumputRight: { x: 3.65, y: 5.75, w: 4.74, h: 2.63, rotate: 0, flipH: true, zIndex: 9 },
   },
@@ -452,24 +452,23 @@ export const canvaLayouts = {
     hamparan: { x: -0.35, y: 5.13, w: 9.09, h: 3.05, rotate: 0, zIndex: 2 },
 
     // Pohon Latar (Kiri dan Kanan)
-    treeLeft:  { x: -0.30, y: 4.10, w: 3.13, h: 2.48, rotate: 0, zIndex: 5 },
-    treeRight: { x: 4.65, y: 3.90, w: 3.72, h: 2.14, rotate: 0, zIndex: 5 },
+    treeLeft:  { x: -0.35, y: 4.08, w: 3.25, h: 2.58, rotate: 0, zIndex: 5 },
+    treeRight: { x: 4.57, y: 3.87, w: 3.87, h: 2.23, rotate: 0, zIndex: 5 },
 
     // Gedung Sekolah & Bendera Merah Putih
-    sekolah: { x: 2.10, y: 3.75, w: 4.20, h: 1.67, rotate: 0, zIndex: 4 },
+    sekolah: { x: 2.09, y: 3.74, w: 4.20, h: 1.67, rotate: 0, zIndex: 4 },
 
     // Bendera Kecil di Depan Sekolah & Stand
-    buntingSchoolLeft:   { x: 2.90, y: 5.20, w: 2.20, h: 0.47, rotate: 0, zIndex: 5 },
-    buntingSchoolCenter: { x: 4.60, y: 4.78, w: 2.60, h: 0.56, rotate: 0, zIndex: 5 },
-    buntingSchoolRight:  { x: 6.26, y: 5.00, w: 1.80, h: 0.39, rotate: 0, zIndex: 6 },
+    buntingSchoolLeft:   { x: 1.45, y: 4.81, w: 2.33, h: 0.5, rotate: 0, zIndex: 5 },
+    buntingSchoolRight:  { x: 4.6, y: 4.78, w: 2.6, h: 0.56, rotate: 0, zIndex: 6 },
 
     // Booth Festival Makanan/Kerajinan
-    stand: { x: 5.59, y: 4.90, w: 0.83, h: 0.88, rotate: 0, zIndex: 6 },
+    stand: { x: 3.01, y: 5.06, w: 2.17, h: 1.09, rotate: 0, zIndex: 6 },
 
     // Anak-anak Sekolah Berjalan
-    anakSekolahKiri2: { x: 2.14, y: 5.52, w: 0.78, h: 0.73, rotate: 0, zIndex: 7 },
+    anakSekolahKiri2: { x: 2.13, y: 5.51, w: 0.78, h: 0.74, rotate: 0, zIndex: 7 },
     anakSekolahKanan: { x: 6.42, y: 5.31, w: 0.40, h: 0.42, rotate: 0, zIndex: 7 },
-    anakSekolahKiri:  { x: 1.82, y: 6.45, w: 0.60, h: 0.66, rotate: 0, zIndex: 9 },
+    anakSekolahKiri:  { x: 1.82, y: 6.44, w: 0.60, h: 0.66, rotate: 0, zIndex: 9 },
 
     // Rumah Adat (Gadang/Tongkonan Kiri, Julang Ngapak Tengah, Honai Kanan)
     gadang:       { x: -0.25, y: 4.38, w: 2.59, h: 2.58, rotate: 0, zIndex: 8 },
@@ -484,6 +483,22 @@ export const canvaLayouts = {
 
     // Semak & Bunga Bawah Kanan
     rumputRight: { x: 5.75, y: 6.75, w: 2.26, h: 1.26, rotate: 0, zIndex: 12 },
+  },
+
+  // ==========================================================
+  // HALAMAN 13 (KUIS CERITA 1)
+  // ==========================================================
+  page13: {
+    // Hamparan Rumput Hijau Bawah (rumput-bawah.png)
+    rumput: { x: -0.28, y: 3.52, w: 8.54, h: 3.08, rotate: 0, zIndex: 2 },
+
+    // Kartu Soal Kuis (teks-kuis.png)
+    teksKuis: { x: 1.17, y: 0.32, w: 6.38, h: 7.34, rotate: 0, zIndex: 5 },
+
+    // Tombol Interaktif Pilihan Jawaban (Overlay presisi di atas kartu)
+    optionA: { x: 1.80, y: 3.32, w: 5.00, h: 0.68, rotate: 0, zIndex: 10 },
+    optionB: { x: 1.80, y: 4.06, w: 5.00, h: 0.72, rotate: 0, zIndex: 10 },
+    optionC: { x: 1.80, y: 4.82, w: 5.00, h: 0.78, rotate: 0, zIndex: 10 },
   },
 
   // ==========================================================

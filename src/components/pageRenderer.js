@@ -37,6 +37,9 @@ export function renderPageHTML(pageData) {
   if (pageData.type === 'content-page-12') {
     return renderPage12(pageData);
   }
+  if (pageData.type === 'content-page-13') {
+    return renderPage13(pageData);
+  }
   return `<div class="page-canvas"><p>Halaman tidak ditemukan</p></div>`;
 }
 
@@ -825,7 +828,6 @@ function renderPage12(data) {
 
       <!-- Layer 5: Bendera Kecil di Depan Sekolah & Stand -->
       <img src="${assets.buntingSmall}" alt="" class="layer layer-p12-story-bunting-small" style="${getCanvaStyle('page12', 'buntingSchoolLeft')}" draggable="false" />
-      <img src="${assets.buntingSmall}" alt="" class="layer layer-p12-story-bunting-small" style="${getCanvaStyle('page12', 'buntingSchoolCenter')}" draggable="false" />
 
       <!-- Layer 6: Stand Booth & Bendera Stand -->
       <img src="${assets.stand}" alt="Stand Festival" class="layer layer-p12-story-stand" style="${getCanvaStyle('page12', 'stand')}" draggable="false" />
@@ -864,6 +866,73 @@ function renderPage12(data) {
       </nav>
 
       <!-- Layer 16: Lingkaran Nomor Halaman (Kanan Bawah) -->
+      <div class="page-number-badge" aria-label="Halaman ${data.pageNumber}">
+        <span>${data.pageNumber}</span>
+      </div>
+    </article>
+  `;
+}
+
+function renderPage13(data) {
+  const { assets, controls, title, question, options = [] } = data;
+  const controlsHTML = renderControlsHTML(controls);
+
+  return `
+    <article class="page-13-canvas page-canvas" data-page="${data.pageNumber}" aria-label="Halaman ${data.pageNumber}: ${title}">
+      <!-- Layer 1: Background Langit Lembut / Tekstur Kertas -->
+      <img src="${assets.background}" alt="" class="layer layer-p13-quiz-bg" draggable="false" />
+
+      <!-- Layer 2: Hamparan Padang Rumput Hijau Bawah -->
+      <img src="${assets.rumput}" alt="" class="layer layer-p13-quiz-rumput" style="${getCanvaStyle('page13', 'rumput')}" draggable="false" />
+
+      <!-- Layer 3: Kartu Template Soal & Pilihan Kuis -->
+      <img src="${assets.teksKuis}" alt="${title} - ${question}" class="layer layer-p13-quiz-card" style="${getCanvaStyle('page13', 'teksKuis')}" draggable="false" />
+
+      <!-- Layer 4: Tombol Interaktif Pilihan Jawaban A, B, C -->
+      <div class="p13-quiz-options-container">
+        <button
+          type="button"
+          class="p13-quiz-option-btn p13-quiz-option-btn--a"
+          data-key="A"
+          style="${getCanvaStyle('page13', 'optionA')}"
+          aria-label="Pilihan A: ${options[0]?.text || 'Mengabaikan budaya teman'}"
+          title="Pilih Jawaban A"
+        >
+          <span class="sr-only">Pilihan A</span>
+        </button>
+
+        <button
+          type="button"
+          class="p13-quiz-option-btn p13-quiz-option-btn--b"
+          data-key="B"
+          style="${getCanvaStyle('page13', 'optionB')}"
+          aria-label="Pilihan B: ${options[1]?.text || 'Memilih budaya yang dianggap paling baik'}"
+          title="Pilih Jawaban B"
+        >
+          <span class="sr-only">Pilihan B</span>
+        </button>
+
+        <button
+          type="button"
+          class="p13-quiz-option-btn p13-quiz-option-btn--c"
+          data-key="C"
+          style="${getCanvaStyle('page13', 'optionC')}"
+          aria-label="Pilihan C: ${options[2]?.text || 'Saling menghargai dan mengenalkan budaya masing-masing'}"
+          title="Pilih Jawaban C"
+        >
+          <span class="sr-only">Pilihan C</span>
+        </button>
+      </div>
+
+      <!-- Layer 5: Layer Pop-up Feedback (Jawaban Benar / Salah) -->
+      <div id="p13-feedback-layer" class="p13-feedback-layer" aria-live="polite"></div>
+
+      <!-- Layer 6: Tombol Navigasi Floating (Audio, Home, Back, Next) -->
+      <nav class="floating-nav-dock floating-nav-dock--p13" id="floating-nav-dock" aria-label="Navigasi Halaman">
+        ${controlsHTML}
+      </nav>
+
+      <!-- Layer 7: Lingkaran Nomor Halaman (Kanan Bawah) -->
       <div class="page-number-badge" aria-label="Halaman ${data.pageNumber}">
         <span>${data.pageNumber}</span>
       </div>

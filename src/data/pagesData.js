@@ -463,5 +463,38 @@ export const pagesData = [
       { id: 'btn-back', action: 'back', icon: '/icons/back.svg', label: 'Halaman Sebelumnya' },
       { id: 'btn-next', action: 'next', icon: '/icons/next.svg', label: 'Halaman Berikutnya' }
     ]
+  },
+  {
+    id: 13,
+    pageNumber: 13,
+    type: 'content-page-13',
+    title: 'Kuis Cerita 1',
+    subtitle: 'Soal 1',
+    question: 'Naya, Rafi, dan Danu memiliki budaya berbeda. Sikap mereka adalah ...',
+    options: [
+      { key: 'A', text: 'Mengabaikan budaya teman', isCorrect: false },
+      { key: 'B', text: 'Memilih budaya yang dianggap paling baik', isCorrect: false },
+      { key: 'C', text: 'Saling menghargai dan mengenalkan budaya masing-masing.', isCorrect: true }
+    ],
+    correctAnswer: 'C',
+    assets: {
+      background: '/pages/page-13/background.png',
+      rumput: '/pages/page-13/rumput-bawah.png',
+      teksKuis: '/pages/page-13/teks-kuis.png',
+      feedbackRight: {
+        popupFull: '/mission/misi-01/feedback/right/pop-up-jawaban-benar.png',
+        btnContinue: '/mission/misi-01/feedback/right/lanjut-cerita.png'
+      },
+      feedbackWrong: {
+        popupFull: '/mission/misi-01/feedback/wrong/pop-up-jawaban-salah.png',
+        btnRetry: '/mission/misi-01/feedback/wrong/coba-lagi.png'
+      }
+    },
+    controls: [
+      { id: 'btn-audio', action: 'audio', icon: '/icons/audio.svg', label: 'Audio' },
+      { id: 'btn-home', action: 'home', icon: '/icons/home.svg', label: 'Beranda' },
+      { id: 'btn-back', action: 'back', icon: '/icons/back.svg', label: 'Halaman Sebelumnya' },
+      { id: 'btn-next', action: 'next', icon: '/icons/next.svg', label: 'Halaman Berikutnya' }
+    ]
   }
 ];
