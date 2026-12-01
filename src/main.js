@@ -91,6 +91,8 @@ function setupInteractions() {
   const stage = document.getElementById('page-stage');
   if (!stage) return;
 
+  const currentPage = pagesData[currentPageIndex];
+
   const nextBtn = stage.querySelector('.floating-nav-btn--next');
   const backBtn = stage.querySelector('.floating-nav-btn--back');
   const homeBtn = stage.querySelector('.floating-nav-btn--home');
