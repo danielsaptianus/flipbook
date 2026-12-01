@@ -671,5 +671,47 @@ export const pagesData = [
       { id: 'btn-back', action: 'back', icon: '/icons/back.svg', label: 'Halaman Sebelumnya' },
       { id: 'btn-next', action: 'next', icon: '/icons/next.svg', label: 'Halaman Berikutnya' }
     ]
+  },
+  {
+    id: 18,
+    pageNumber: 18,
+    type: 'content-page-18',
+    title: 'Cerita 2: Cerita Bu Guru tentang Bebie',
+    bodyParagraphs: [
+      'Sinta mulai menggambar atap Rumah Joglo. Naya menghias papan panggung. Danu mencari informasi tentang budaya Papua.',
+      'Sinta kesulitan menggambar atap Joglo. Naya belum selesai menghias. Danu bingung menyusun informasi.',
+      'Bu Guru bercerita tentang Bebie di Muara Enim, Sumatera Selatan. Masyarakat menanam padi bersama agar panen cepat selesai. Setelah panen, mereka bersyukur bersama.'
+    ],
+    characters: [
+      { name: 'Bu Guru', role: 'Pendidik' },
+      { name: 'Sinta', role: 'Siswi (Jawa Tengah)' },
+      { name: 'Naya', role: 'Siswi (Jawa Barat)' },
+      { name: 'Danu', role: 'Siswa (Papua)' }
+    ],
+    assets: {
+      background: '/pages/page-18/background.png',
+      warnaWarni: '/pages/page-18/warna-warni.png',
+      teksCerita: '/pages/page-18/teks-cerita.png',
+      teater: '/pages/page-18/teater.png',
+      anakCowo: '/pages/page-18/anak-cowo.png',
+      tiangBendera: '/pages/page-18/tiang-bendera.png',
+      jalan: '/pages/page-18/jalan.png',
+      sekolah: '/pages/page-18/sekolah.png',
+      pohon: '/pages/page-18/pohon.png',
+      batu: '/pages/page-18/batu.png',
+      guru: '/pages/page-18/guru.png',
+      anakCewe2: '/pages/page-18/anak-cewe-2.png',
+      bunga: '/pages/page-18/bunga.png',
+      naya: '/pages/page-18/naya.png',
+      danuShinta: '/pages/page-18/danu-shinta.png',
+      tandaTanya: '/pages/page-18/tanda-tanya.png',
+      pagar: '/pages/page-18/pagar.png'
+    },
+    controls: [
+      { id: 'btn-audio', action: 'audio', icon: '/icons/audio.svg', label: 'Audio' },
+      { id: 'btn-home', action: 'home', icon: '/icons/home.svg', label: 'Beranda' },
+      { id: 'btn-back', action: 'back', icon: '/icons/back.svg', label: 'Halaman Sebelumnya' },
+      { id: 'btn-next', action: 'next', icon: '/icons/next.svg', label: 'Halaman Berikutnya' }
+    ]
   }
 ];

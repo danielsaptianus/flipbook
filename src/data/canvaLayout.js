@@ -711,6 +711,62 @@ export const canvaLayouts = {
   },
 
   // ==========================================================
+  // HALAMAN 18 (CERITA 2: CERITA BU GURU TENTANG BEBIE)
+  // ==========================================================
+  page18: {
+    // Hiasan Bendera Segitiga Pastel Atas Kiri & Kanan
+    warnaWarniLeft: { x: -0.71, y: -0.05, w: 4.96, h: 1.29, rotate: 0, zIndex: 2 },
+    warnaWarniRight: { x: 4.11, y: -0.11, w: 4.96, h: 1.29, rotate: 0, zIndex: 2 },
+
+    // Teks Cerita Utama (Gambar dari Canva)
+    teksCerita: { x: 0.60, y: 1.24, w: 6.50, h: 2.50, rotate: 0, zIndex: 20 },
+
+    // Panggung Teater Wayang Tengah
+    teater: { x: 2.87, y: 3.79, w: 1.51, h: 2.00, rotate: 0, zIndex: 4 },
+
+    // Anak Laki-laki Berdiri Kanan Panggung (Dibalik Bukit)
+    anakCowo: { x: 4.35, y: 4.90, w: 0.50, h: 0.71, rotate: 0, zIndex: 5 },
+
+    // Hamparan Jalan Setapak & Bukit Hijau
+    jalan: { x: -0.17, y: 4.82, w: 8.18, h: 3.52, rotate: 0, zIndex: 6 },
+
+    // Untaian Bendera di Panggung Teater & Gedung Sekolah Kanan
+    tiangBendera: { x: 2.84, y: 4.66, w: 2.00, h: 1.59, rotate: 0, zIndex: 7 },
+    sekolah: { x: 4.75, y: 3.47, w: 3.84, h: 2.47, rotate: 0, zIndex: 7 },
+
+    // Pohon Rindang & Ayunan Bunga Kiri
+    pohon: { x: -0.65, y: 3.69, w: 2.38, h: 2.93, rotate: 0, zIndex: 8 },
+
+    // Bebatuan Kiri Bawah
+    batu: { x: 0.00, y: 6.28, w: 0.86, h: 0.41, rotate: 0, zIndex: 9 },
+
+    // Bu Guru Bercerita Tentang Bebie
+    guru: { x: 1.58, y: 4.56, w: 0.88, h: 1.68, rotate: 0, zIndex: 10 },
+
+    // Dua Anak Perempuan Menyimak & Bunga Lily Kecil di Rumput
+    anakCewe2: { x: 2.21, y: 5.48, w: 0.63, h: 0.66, rotate: 0, zIndex: 11 },
+    bunga1: { x: 3.83, y: 5.54, w: 0.34, h: 0.48, rotate: 0, zIndex: 11 },
+    bunga2: { x: 6.80, y: 6.26, w: 0.37, h: 0.52, rotate: 0, zIndex: 11 },
+    bunga3: { x: 7.59, y: 5.79, w: 0.42, h: 0.58, rotate: 0, zIndex: 11 },
+
+    // Naya Menghias Panggung
+    naya: { x: 3.10, y: 4.86, w: 0.76, h: 1.47, rotate: 0, zIndex: 13 },
+
+    // Sinta & Danu di Meja Gambar
+    danuShinta: { x: 1.07, y: 5.09, w: 2.59, h: 1.69, rotate: 0, zIndex: 15 },
+
+    // Ikon Tanda Tanya (?)
+    tandaTanyaDanu: { x: 2.46, y: 5.02, w: 0.23, h: 0.28, rotate: 0, zIndex: 16 },
+    tandaTanyaCowo: { x: 4.65, y: 4.89, w: 0.23, h: 0.28, rotate: 0, zIndex: 16 },
+
+    // Pagar Kayu Berbunga Sepanjang Bagian Bawah
+    pagar1: { x: -0.09, y: 6.62, w: 2.81, h: 1.45, rotate: 0, zIndex: 18 },
+    pagar2: { x: 2.29, y: 6.62, w: 2.81, h: 1.45, rotate: 0, zIndex: 18 },
+    pagar3: { x: 4.67, y: 6.62, w: 2.81, h: 1.45, rotate: 0, zIndex: 18 },
+    pagar4: { x: 7.04, y: 6.62, w: 2.81, h: 1.45, rotate: 0, zIndex: 18 },
+  },
+
+  // ==========================================================
   // MISI 01 / POP-UP MODAL (MISI 1: PEMECAHAN MASALAH)
   // ==========================================================
   mission01: {

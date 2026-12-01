@@ -2238,6 +2238,155 @@ body {
 }
 
 /* =========================================
+   PAGE 18 (CERITA 2: CERITA BU GURU TENTANG BEBIE)
+   ========================================= */
+.page-18-canvas {
+  position: relative;
+  overflow: hidden;
+}
+
+.layer-p18-bg {
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 1;
+}
+
+.layer-p18-banner-top {
+  pointer-events: none;
+  z-index: 2;
+  transform-origin: top center;
+  animation: buntingSway 7s ease-in-out infinite alternate;
+}
+
+.layer-p18-banner-right {
+  animation-delay: 1s;
+}
+
+.layer-p18-teater {
+  pointer-events: none;
+  z-index: 4;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.14));
+}
+
+.layer-p18-anak-cowo {
+  pointer-events: none;
+  z-index: 5;
+}
+
+.layer-p18-jalan {
+  pointer-events: none;
+  z-index: 6;
+}
+
+.layer-p18-bunting {
+  pointer-events: none;
+  z-index: 7;
+  filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.12));
+}
+
+.layer-p18-sekolah {
+  pointer-events: none;
+  z-index: 7;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.12));
+}
+
+.layer-p18-tree {
+  pointer-events: none;
+  z-index: 8;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.15));
+}
+
+.layer-p18-batu {
+  pointer-events: none;
+  z-index: 9;
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.14));
+}
+
+.layer-p18-guru {
+  z-index: 10;
+  filter: drop-shadow(0 5px 12px rgba(0, 0, 0, 0.16));
+  transition: transform 0.3s ease;
+}
+
+.layer-p18-guru:hover {
+  transform: translateY(-4px) scale(1.02);
+}
+
+.layer-p18-anak-cewe {
+  pointer-events: none;
+  z-index: 11;
+}
+
+.layer-p18-bunga {
+  pointer-events: none;
+  z-index: 11;
+  animation: leafSway 5s ease-in-out infinite alternate;
+}
+
+.layer-p18-naya {
+  z-index: 13;
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.18));
+  transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  cursor: pointer;
+}
+
+.layer-p18-naya:hover {
+  transform: translateY(-5px) scale(1.03);
+}
+
+.layer-p18-danu-shinta {
+  z-index: 15;
+  filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.2));
+  transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), filter 0.3s ease;
+  cursor: pointer;
+}
+
+.layer-p18-danu-shinta:hover {
+  transform: translateY(-6px) scale(1.02);
+  filter: drop-shadow(0 14px 26px rgba(0, 0, 0, 0.28));
+}
+
+.layer-p18-qmark {
+  pointer-events: none;
+  z-index: 16;
+  animation: qmarkBob 2.4s ease-in-out infinite alternate;
+}
+
+.layer-p18-qmark-2 {
+  animation-delay: 0.7s;
+}
+
+.layer-p18-pagar {
+  pointer-events: none;
+  z-index: 18;
+  filter: drop-shadow(0 -2px 6px rgba(0, 0, 0, 0.14));
+}
+
+.layer-p18-story-text {
+  pointer-events: none;
+  z-index: 20;
+  filter: drop-shadow(0 3px 10px rgba(0, 0, 0, 0.1));
+}
+
+.floating-nav-dock--p18 {
+  bottom: 1.2%;
+  gap: clamp(6px, 1.4cqw, 14px);
+  z-index: 25;
+}
+
+@keyframes qmarkBob {
+  0% {
+    transform: translateY(0px) rotate(-4deg);
+  }
+  100% {
+    transform: translateY(-5px) rotate(5deg);
+  }
+}
+
+/* =========================================
    MISI 01 POP-UP MODAL LAYER CLASSES
    ========================================= */
 .layer-p10-bg {

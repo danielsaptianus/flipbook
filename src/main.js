@@ -461,6 +461,10 @@ function toggleAudioNarration(audioBtn) {
     textToRead = currentPage.bodyParagraphs && currentPage.bodyParagraphs.length > 0
       ? currentPage.bodyParagraphs.join(' ')
       : `Sekolah akan mengadakan pertunjukan budaya. Sinta, Naya, dan Danu satu kelompok. Mereka harus membuat panggung kecil. Sinta mengenalkan Jawa Tengah dengan gambar Rumah Joglo dan nasi tumpeng. Naya menyiapkan gambar budaya Jawa Barat. Danu menyiapkan gambar Rumah Honai. Awalnya mereka mengira tugas ini mudah. Ternyata banyak yang harus disiapkan.`;
+  } else if (currentPage.type === 'content-page-18') {
+    textToRead = currentPage.bodyParagraphs && currentPage.bodyParagraphs.length > 0
+      ? currentPage.bodyParagraphs.join(' ')
+      : `Sinta mulai menggambar atap Rumah Joglo. Naya menghias papan panggung. Danu mencari informasi tentang budaya Papua. Sinta kesulitan menggambar atap Joglo. Naya belum selesai menghias. Danu bingung menyusun informasi. Bu Guru bercerita tentang Bebie di Muara Enim, Sumatera Selatan. Masyarakat menanam padi bersama agar panen cepat selesai. Setelah panen, mereka bersyukur bersama.`;
   }
 
   isAudioSpeaking = true;

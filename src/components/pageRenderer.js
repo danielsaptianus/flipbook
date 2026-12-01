@@ -52,6 +52,9 @@ export function renderPageHTML(pageData) {
   if (pageData.type === 'content-page-17') {
     return renderPage17(pageData);
   }
+  if (pageData.type === 'content-page-18') {
+    return renderPage18(pageData);
+  }
   return `<div class="page-canvas"><p>Halaman tidak ditemukan</p></div>`;
 }
 
@@ -1383,6 +1386,77 @@ function renderPage17(data) {
       </nav>
 
       <!-- Layer 15: Lingkaran Nomor Halaman (Kanan Bawah) -->
+      <div class="page-number-badge" aria-label="Halaman ${data.pageNumber}">
+        <span>${data.pageNumber}</span>
+      </div>
+    </article>
+  `;
+}
+
+function renderPage18(data) {
+  const { assets, controls, title, bodyParagraphs = [] } = data;
+  const controlsHTML = renderControlsHTML(controls);
+
+  return `
+    <article class="page-18-canvas page-canvas" data-page="${data.pageNumber}" aria-label="Halaman ${data.pageNumber}: ${title}">
+      <!-- Layer 1: Background Langit Lembut -->
+      <img src="${assets.background}" alt="" class="layer layer-p18-bg" draggable="false" />
+
+      <!-- Layer 2: Bendera Segitiga Pastel Atas Kiri & Kanan -->
+      <img src="${assets.warnaWarni}" alt="" class="layer layer-p18-banner-top layer-p18-banner-left" style="${getCanvaStyle('page18', 'warnaWarniLeft')}" draggable="false" />
+      <img src="${assets.warnaWarni}" alt="" class="layer layer-p18-banner-top layer-p18-banner-right" style="${getCanvaStyle('page18', 'warnaWarniRight')}" draggable="false" />
+
+      <!-- Layer 3: Panggung Teater Wayang Tengah -->
+      <img src="${assets.teater}" alt="Panggung Pertunjukan Budaya" class="layer layer-p18-teater" style="${getCanvaStyle('page18', 'teater')}" draggable="false" />
+
+      <!-- Layer 4: Anak Laki-laki Berdiri di Kanan Panggung (Dibalik Bukit) -->
+      <img src="${assets.anakCowo}" alt="Siswa mengamati panggung" class="layer layer-p18-anak-cowo" style="${getCanvaStyle('page18', 'anakCowo')}" draggable="false" />
+
+      <!-- Layer 5: Hamparan Jalan Setapak & Bukit Hijau -->
+      <img src="${assets.jalan}" alt="" class="layer layer-p18-jalan" style="${getCanvaStyle('page18', 'jalan')}" draggable="false" />
+
+      <!-- Layer 6: Gedung Sekolah & Untaian Bendera Panggung -->
+      <img src="${assets.tiangBendera}" alt="" class="layer layer-p18-bunting" style="${getCanvaStyle('page18', 'tiangBendera')}" draggable="false" />
+      <img src="${assets.sekolah}" alt="Gedung Sekolah" class="layer layer-p18-sekolah" style="${getCanvaStyle('page18', 'sekolah')}" draggable="false" />
+
+      <!-- Layer 7: Pohon Rindang Kiri & Bebatuan -->
+      <img src="${assets.pohon}" alt="Pohon Rindang" class="layer layer-p18-tree" style="${getCanvaStyle('page18', 'pohon')}" draggable="false" />
+      <img src="${assets.batu}" alt="" class="layer layer-p18-batu" style="${getCanvaStyle('page18', 'batu')}" draggable="false" />
+
+      <!-- Layer 8: Bu Guru & Teman-teman Menyimak -->
+      <img src="${assets.guru}" alt="Bu Guru bercerita" class="layer layer-p18-guru" style="${getCanvaStyle('page18', 'guru')}" draggable="false" />
+      <img src="${assets.anakCewe2}" alt="Siswi menyimak" class="layer layer-p18-anak-cewe" style="${getCanvaStyle('page18', 'anakCewe2')}" draggable="false" />
+
+      <!-- Layer 9: Bunga Lily Hias di Bukit Kanan -->
+      <img src="${assets.bunga}" alt="" class="layer layer-p18-bunga layer-p18-bunga-1" style="${getCanvaStyle('page18', 'bunga1')}" draggable="false" />
+      <img src="${assets.bunga}" alt="" class="layer layer-p18-bunga layer-p18-bunga-2" style="${getCanvaStyle('page18', 'bunga2')}" draggable="false" />
+      <img src="${assets.bunga}" alt="" class="layer layer-p18-bunga layer-p18-bunga-3" style="${getCanvaStyle('page18', 'bunga3')}" draggable="false" />
+
+      <!-- Layer 10: Naya Menghias Panggung -->
+      <img src="${assets.naya}" alt="Naya menghias papan panggung" class="layer layer-p18-naya" style="${getCanvaStyle('page18', 'naya')}" draggable="false" />
+
+      <!-- Layer 11: Sinta & Danu di Meja Gambar -->
+      <img src="${assets.danuShinta}" alt="Sinta dan Danu sedang berdiskusi dan menggambar" class="layer layer-p18-danu-shinta" style="${getCanvaStyle('page18', 'danuShinta')}" draggable="false" />
+
+      <!-- Layer 12: Ikon Tanda Tanya (?) -->
+      <img src="${assets.tandaTanya}" alt="" class="layer layer-p18-qmark layer-p18-qmark-1" style="${getCanvaStyle('page18', 'tandaTanyaDanu')}" draggable="false" />
+      <img src="${assets.tandaTanya}" alt="" class="layer layer-p18-qmark layer-p18-qmark-2" style="${getCanvaStyle('page18', 'tandaTanyaCowo')}" draggable="false" />
+
+      <!-- Layer 13: Pagar Kayu Berbunga Sepanjang Bawah -->
+      <img src="${assets.pagar}" alt="" class="layer layer-p18-pagar" style="${getCanvaStyle('page18', 'pagar1')}" draggable="false" />
+      <img src="${assets.pagar}" alt="" class="layer layer-p18-pagar" style="${getCanvaStyle('page18', 'pagar2')}" draggable="false" />
+      <img src="${assets.pagar}" alt="" class="layer layer-p18-pagar" style="${getCanvaStyle('page18', 'pagar3')}" draggable="false" />
+      <img src="${assets.pagar}" alt="" class="layer layer-p18-pagar" style="${getCanvaStyle('page18', 'pagar4')}" draggable="false" />
+
+      <!-- Layer 14: Teks Narasi Cerita (Gambar Canva dengan Alt Text Lengkap) -->
+      <img src="${assets.teksCerita}" alt="${bodyParagraphs.join(' ')}" class="layer layer-p18-story-text" style="${getCanvaStyle('page18', 'teksCerita')}" draggable="false" />
+
+      <!-- Layer 15: Tombol Navigasi Floating (Audio, Home, Back, Next) -->
+      <nav class="floating-nav-dock floating-nav-dock--p18" id="floating-nav-dock" aria-label="Navigasi Halaman">
+        ${controlsHTML}
+      </nav>
+
+      <!-- Layer 16: Lingkaran Nomor Halaman (Kanan Bawah) -->
       <div class="page-number-badge" aria-label="Halaman ${data.pageNumber}">
         <span>${data.pageNumber}</span>
       </div>
