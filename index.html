@@ -3,24 +3,379 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Beragam Budaya Indonesia - Cerita Nilai untuk Literasi Sosial (Halaman 1)" />
-  <title>Beragam Budaya Indonesia - Halaman 1</title>
+  <meta name="description" content="Ceritara - Cerita Nusantara: Buku digital interaktif keberagaman budaya Indonesia untuk siswa SD. Belajar toleransi dan kerja sama lewat cerita bergambar, narasi suara, dan kuis seru." />
+  <title>Ceritara — Cerita Nusantara Interaktif</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Baloo+2:wght@600;700;800&family=Fredoka:wght@500;600;700&family=League+Spartan:wght@500;600;700;800&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./src/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./src/landing.css" />
 </head>
 <body>
-  <div id="app">
-    <main class="book-stage" aria-label="Buku Digital Interaktif Halaman 1">
-      <div id="page-stage" class="page-frame-1x1">
-        <!-- Halaman 1 (rasio 1:1) di-render oleh pageRenderer.js -->
+  <!-- Sticky Top Navigation -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Beranda Ceritara">
+        <span class="brand-badge" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 8.5C4 6.84315 5.34315 5.5 7 5.5H14.5C15.3284 5.5 16 6.17157 16 7V25.5C16 24.6716 15.3284 24 14.5 24H7C5.34315 24 4 22.6569 4 21V8.5Z" fill="#FEF3C7" stroke="#1E3A5F" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M28 8.5C28 6.84315 26.6569 5.5 25 5.5H17.5C16.6716 5.5 16 6.17157 16 7V25.5C16 24.6716 16.6716 24 17.5 24H25C26.6569 24 28 22.6569 28 21V8.5Z" fill="#DBEAFE" stroke="#1E3A5F" stroke-width="2" stroke-linejoin="round"/>
+            <circle cx="16" cy="5.5" r="2.2" fill="#F59E0B"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">Ceritara</span>
+          <span class="brand-tag">Cerita Nusantara</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Menu Utama">
+        <a href="#tentang">Tentang</a>
+        <a href="#cerita">Cerita</a>
+        <a href="#sahabat">Sahabat Nusantara</a>
+        <a href="#fitur">Fitur</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="./flipbook.html#page-1" class="btn btn-primary btn-sm">
+          <span>Mulai Membaca</span>
+          <span aria-hidden="true">→</span>
+        </a>
+        <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Buka Menu Navigasi" aria-expanded="false" aria-controls="mobile-menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
       </div>
-    </main>
-  </div>
+    </div>
 
-  <div id="mission-modal-root"></div>
+    <!-- Mobile Drawer -->
+    <div class="mobile-menu" id="mobile-menu" hidden>
+      <a href="#tentang">Tentang Ceritara</a>
+      <a href="#cerita">Kisah Nusantara</a>
+      <a href="#sahabat">Sahabat Nusantara</a>
+      <a href="#fitur">Fitur Interaktif</a>
+      <a href="./flipbook.html#page-1" class="btn btn-primary btn-block">Mulai Membaca (Halaman 1) →</a>
+    </div>
+  </header>
 
-  <script type="module" src="./src/main.js"></script>
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-bg-glow" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <div class="eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            <span>Buku Digital Interaktif • Literasi Sosial SD</span>
+          </div>
+
+          <h1>
+            Jelajahi <span class="text-accent-blue">Cerita Nusantara</span> Penuh Warna &amp; Nilai Budaya
+          </h1>
+
+          <p class="hero-lead">
+            <strong>Ceritara</strong> mengajak anak mengenal indahnya keberagaman Indonesia — dari rumah adat hingga kisah persahabatan yang menumbuhkan sikap <strong>toleransi</strong> dan <strong>kerja sama</strong>, lengkap dengan narasi suara dan kuis interaktif.
+          </p>
+
+          <div class="hero-cta-group">
+            <a href="./flipbook.html#page-1" class="btn btn-primary btn-lg">
+              <span>Mulai Membaca (Halaman 1)</span>
+              <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </a>
+            <a href="#tentang" class="btn btn-secondary btn-lg">
+              <span>Tentang Cerita Nusantara</span>
+            </a>
+          </div>
+
+          <ul class="hero-highlights" aria-label="Ringkasan Isi Flipbook">
+            <li>
+              <span class="highlight-num">2</span>
+              <span class="highlight-label">Kisah Budaya<br/>Nusantara</span>
+            </li>
+            <li>
+              <span class="highlight-num">4</span>
+              <span class="highlight-label">Sahabat<br/>Berbeda Daerah</span>
+            </li>
+            <li>
+              <span class="highlight-num">Audio</span>
+              <span class="highlight-label">Narasi Suara<br/>&amp; Kuis Pop-up</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Interactive Storybook Stage Showcase -->
+        <div class="hero-visual reveal">
+          <a href="./flipbook.html#page-1" class="storybook-preview" aria-label="Buka Flipbook Ceritara Halaman 1">
+            <div class="storybook-sky">
+              <img src="/pages/page-01/awan.png" alt="" class="sb-cloud sb-cloud-1" />
+              <img src="/pages/page-01/awan-02.png" alt="" class="sb-cloud sb-cloud-2" />
+              <img src="/pages/page-01/burung.png" alt="Burung Cenderawasih" class="sb-bird" />
+
+              <div class="sb-title-pill">
+                <span class="sb-title-kicker">Flipbook Interaktif</span>
+                <strong>Beragam Budaya Indonesia</strong>
+              </div>
+            </div>
+
+            <div class="storybook-hills">
+              <div class="sb-houses" aria-hidden="true">
+                <img src="/pages/page-01/rumah-adat-jawa-barat.png" alt="" class="sb-house" />
+                <img src="/pages/page-01/rumah-adat-papua.png" alt="" class="sb-house" />
+                <img src="/pages/page-01/rumah-adat-jawa-tengah.png" alt="" class="sb-house" />
+                <img src="/pages/page-01/rumah-adat-sumatra.png" alt="" class="sb-house" />
+              </div>
+
+              <div class="sb-characters">
+                <img src="/pages/page-01/sinta.png" alt="Sinta dari Jawa Tengah" class="sb-char" />
+                <img src="/pages/page-01/naya.png" alt="Naya dari Jawa Barat" class="sb-char" />
+                <img src="/pages/page-01/rafi.png" alt="Rafi dari Sumatera Barat" class="sb-char" />
+                <img src="/pages/page-01/danu.png" alt="Danu dari Papua" class="sb-char" />
+              </div>
+            </div>
+
+            <div class="storybook-cta-bar">
+              <span class="sb-cta-status">Siap Dibaca • Halaman 1</span>
+              <span class="sb-cta-pill">Buka Buku ▶</span>
+            </div>
+          </a>
+
+          <!-- Floating Badges -->
+          <div class="float-badge float-badge--audio" aria-hidden="true">
+            <img src="/icons/audio.svg" alt="" />
+            <span>Ada Narasi Suara!</span>
+          </div>
+          <div class="float-badge float-badge--quiz" aria-hidden="true">
+            <img src="/icons/kuis.svg" alt="" />
+            <span>Misi &amp; Kuis Seru</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tentang Ceritara -->
+    <section class="section section-about" id="tentang">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="section-kicker">Tentang Cerita Nusantara</span>
+          <h2>Mengapa Belajar Budaya Lewat Ceritara?</h2>
+          <p>
+            Indonesia memiliki ribuan budaya dari Sabang sampai Merauke. Ceritara menerjemahkan nilai <em>Bhinneka Tunggal Ika</em> menjadi pengalaman membaca yang dekat dengan keseharian anak sekolah dasar.
+          </p>
+        </div>
+
+        <div class="pillars-grid">
+          <article class="pillar-card reveal">
+            <div class="pillar-icon pillar-icon--warm" aria-hidden="true">🤝</div>
+            <h3>Toleransi Sejak Dini</h3>
+            <p>Anak belajar bahwa perbedaan pakaian adat, rumah daerah, maupun nama jajanan tradisional adalah kekayaan yang patut dihargai bersama.</p>
+          </article>
+
+          <article class="pillar-card reveal">
+            <div class="pillar-icon pillar-icon--green" aria-hidden="true">🧩</div>
+            <h3>Kerja Sama &amp; Empati</h3>
+            <p>Melalui dinamika kerja kelompok teman sebaya, pembaca diajak merasakan bagaimana kolaborasi membuat tugas sulit terasa ringan.</p>
+          </article>
+
+          <article class="pillar-card reveal">
+            <div class="pillar-icon pillar-icon--blue" aria-hidden="true">🎧</div>
+            <h3>Belajar Mandiri &amp; Aktif</h3>
+            <p>Dilengkapi tombol pembaca teks otomatis (TTS Bahasa Indonesia) dan tantangan interaktif sehingga anak tetap fokus dan antusias.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Daftar Cerita -->
+    <section class="section section-stories" id="cerita">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="section-kicker">Isi Buku Ceritara</span>
+          <h2>Dua Petualangan Utama di Nusantara</h2>
+          <p>Setiap cerita dirancang bersambung dengan ilustrasi penuh dan refleksi nilai sosial.</p>
+        </div>
+
+        <div class="stories-grid">
+          <article class="story-card story-card--1 reveal">
+            <div class="story-badge-row">
+              <span class="story-tag">Cerita 1</span>
+              <span class="story-value story-value--tolerance">Nilai: Toleransi</span>
+            </div>
+            <h3>Tiga Warna di Festival Sekolah</h3>
+            <p>
+              Naya, Rafi, dan Danu harus menampilkan budaya daerah masing-masing dalam satu kelompok. Sempat bingung karena berbeda keinginan, mereka akhirnya menemukan cara indah agar budaya Jawa Barat, Minangkabau, dan Papua bersinar bersama.
+            </p>
+            <div class="story-meta">
+              <span>📍 Jawa Barat • Sumatera Barat • Papua</span>
+            </div>
+            <div class="story-actions">
+              <a href="./flipbook.html#page-1" class="btn btn-primary btn-sm">Mulai dari Awal (Hal. 1)</a>
+              <a href="./flipbook.html#page-7" class="link-arrow">Langsung ke Cerita 1 →</a>
+            </div>
+          </article>
+
+          <article class="story-card story-card--2 reveal">
+            <div class="story-badge-row">
+              <span class="story-tag">Cerita 2</span>
+              <span class="story-value story-value--teamwork">Nilai: Kerja Sama</span>
+            </div>
+            <h3>Satu Panggung, Banyak Budaya</h3>
+            <p>
+              Saat menyiapkan panggung pertunjukan budaya bersama Sinta dari Jawa Tengah, tugas kelompok terasa berat jika dikerjakan sendiri-sendiri. Kisah tradisi <em>Bebie</em> dari Sumatera Selatan menginspirasi mereka untuk bergotong royong.
+            </p>
+            <div class="story-meta">
+              <span>📍 Jawa Tengah • Jawa Barat • Papua • Sumatera Selatan</span>
+            </div>
+            <div class="story-actions">
+              <a href="./flipbook.html#page-16" class="btn btn-outline btn-sm">Buka Cerita 2 →</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sahabat Nusantara -->
+    <section class="section section-friends" id="sahabat">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="section-kicker">Kenalan Yuk!</span>
+          <h2>Empat Sahabat Nusantara</h2>
+          <p>Empat tokoh ceria yang menemani pembaca menjelajahi rumah adat dan tradisi daerah Indonesia.</p>
+        </div>
+
+        <div class="friends-grid">
+          <article class="friend-card friend-card--naya reveal">
+            <div class="friend-stage">
+              <img src="/pages/page-01/rumah-adat-jawa-barat.png" alt="Rumah Julang Ngapak" class="friend-house" />
+              <img src="/pages/page-01/naya.png" alt="Naya dari Jawa Barat" class="friend-avatar" />
+            </div>
+            <div class="friend-body">
+              <span class="friend-region">Jawa Barat</span>
+              <h3>Naya</h3>
+              <p>Ceria dan kreatif, bangga mengenalkan pakaian adat Sunda, angklung, serta Rumah Julang Ngapak.</p>
+            </div>
+          </article>
+
+          <article class="friend-card friend-card--rafi reveal">
+            <div class="friend-stage">
+              <img src="/pages/page-01/rumah-adat-sumatra.png" alt="Rumah Gadang" class="friend-house" />
+              <img src="/pages/page-01/rafi.png" alt="Rafi dari Sumatera Barat" class="friend-avatar" />
+            </div>
+            <div class="friend-body">
+              <span class="friend-region">Sumatera Barat</span>
+              <h3>Rafi</h3>
+              <p>Antusias bercerita tentang keunikan atap tanduk kerbau pada Rumah Gadang dan kuliner Minangkabau.</p>
+            </div>
+          </article>
+
+          <article class="friend-card friend-card--sinta reveal">
+            <div class="friend-stage">
+              <img src="/pages/page-01/rumah-adat-jawa-tengah.png" alt="Rumah Joglo" class="friend-house" />
+              <img src="/pages/page-01/sinta.png" alt="Sinta dari Jawa Tengah" class="friend-avatar" />
+            </div>
+            <div class="friend-body">
+              <span class="friend-region">Jawa Tengah</span>
+              <h3>Sinta</h3>
+              <p>Teliti dan suka bekerja sama, mengenalkan keindahan Rumah Joglo serta filosofi nasi tumpeng.</p>
+            </div>
+          </article>
+
+          <article class="friend-card friend-card--danu reveal">
+            <div class="friend-stage">
+              <img src="/pages/page-01/rumah-adat-papua.png" alt="Rumah Honai" class="friend-house" />
+              <img src="/pages/page-01/danu.png" alt="Danu dari Papua" class="friend-avatar" />
+            </div>
+            <div class="friend-body">
+              <span class="friend-region">Papua</span>
+              <h3>Danu</h3>
+              <p>Ramah dan semangat berbagi kisah hangatnya Rumah Honai serta alat musik tradisional Papua.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Fitur Interaktif -->
+    <section class="section section-features" id="fitur">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="section-kicker">Pengalaman Membaca</span>
+          <h2>Dirancang Interaktif untuk Anak</h2>
+          <p>Semua kontrol dibuat besar, ramah sentuhan, dan mudah dipahami siswa sekolah dasar.</p>
+        </div>
+
+        <div class="features-grid">
+          <div class="feature-item reveal">
+            <img src="/icons/audio.svg" alt="" class="feature-icon-img" />
+            <div>
+              <h3>Narasi Suara Otomatis</h3>
+              <p>Klik ikon audio di setiap halaman untuk mendengarkan pembacaan cerita dengan pelafalan Bahasa Indonesia yang jelas.</p>
+            </div>
+          </div>
+
+          <div class="feature-item reveal">
+            <img src="/icons/kuis.svg" alt="" class="feature-icon-img" />
+            <div>
+              <h3>Misi &amp; Kuis Pop-up</h3>
+              <p>Dilengkapi misi pemecahan masalah dan soal kuis dengan umpan balik jawaban benar/salah yang langsung memandu anak.</p>
+            </div>
+          </div>
+
+          <div class="feature-item reveal">
+            <img src="/icons/home.svg" alt="" class="feature-icon-img" />
+            <div>
+              <h3>Daftar Isi Interaktif</h3>
+              <p>Navigasi halaman mudah dengan tombol Beranda, Sebelumnya, Berikutnya, dan Daftar Isi yang langsung melompat ke bab pilihan.</p>
+            </div>
+          </div>
+
+          <div class="feature-item reveal">
+            <img src="/icons/next.svg" alt="" class="feature-icon-img" />
+            <div>
+              <h3>Responsif di Berbagai Layar</h3>
+              <p>Nyaman dibuka melalui laptop, tablet, maupun ponsel dengan tampilan kanvas buku 1:1 yang selalu presisi.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final Call To Action -->
+    <section class="section section-cta">
+      <div class="container">
+        <div class="cta-banner reveal">
+          <div class="cta-content">
+            <span class="cta-kicker">Siap Memulai Petualangan?</span>
+            <h2>Buka Flipbook Cerita Nusantara Sekarang!</h2>
+            <p>Mulai dari Halaman 1 dan ikuti perjalanan seru Naya, Rafi, Sinta, dan Danu mengenal indahnya keberagaman Indonesia.</p>
+          </div>
+          <div class="cta-action">
+            <a href="./flipbook.html#page-1" class="btn btn-cta-white btn-lg">
+              <span>Masuk ke Halaman 1</span>
+              <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <strong>Ceritara</strong> — Cerita Nusantara Interaktif
+      </div>
+      <div class="footer-links">
+        <a href="./flipbook.html#page-1">Cover Flipbook</a>
+        <a href="./flipbook.html#page-3">Daftar Isi</a>
+        <a href="./flipbook.html#page-13">Kuis Cerita 1</a>
+      </div>
+      <p class="footer-copy">Media Literasi Sosial • Keberagaman Budaya Indonesia</p>
+    </div>
+  </footer>
+
+  <script type="module" src="./src/landing.js"></script>
 </body>
 </html>

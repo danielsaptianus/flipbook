@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Ceritara - Buku Digital Interaktif Keberagaman Budaya Indonesia: Cerita Nilai untuk Literasi Sosial" />
+  <title>Ceritara Flipbook - Beragam Budaya Indonesia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Baloo+2:wght@600;700;800&family=Fredoka:wght@500;600;700&family=League+Spartan:wght@500;600;700;800&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./src/style.css" />
+</head>
+<body>
+  <a href="./" class="flipbook-back-landing" aria-label="Kembali ke Beranda Ceritara" title="Kembali ke Halaman Utama Ceritara">
+    <span aria-hidden="true">←</span>
+    <span>Ceritara</span>
+  </a>
+
+  <div id="app">
+    <main class="book-stage" aria-label="Buku Digital Interaktif Ceritara">
+      <div id="page-stage" class="page-frame-1x1">
+        <!-- Halaman flipbook (rasio 1:1) di-render oleh pageRenderer.js -->
+      </div>
+    </main>
+  </div>
+
+  <div id="mission-modal-root"></div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
