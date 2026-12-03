@@ -7,6 +7,7 @@ export default defineConfig({
       input: {
         main: resolve(__dirname, 'index.html'),
         flipbook: resolve(__dirname, 'flipbook.html'),
+        maintenance: resolve(__dirname, 'maintenance.html'),
       },
     },
   },
