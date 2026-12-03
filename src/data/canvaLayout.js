@@ -95,7 +95,7 @@ export const canvaLayouts = {
     rocks: { x: 6.69, y: 4.68, w: 1.47, h: 1.5, rotate: 0, zIndex: 10 },
 
     // Dedaunan Depan Bawah
-    foliage: { x: -0.35, y: 4.88, w: 8.51, h: 3.42, rotate: 0, zIndex: 9 },
+    foliage: { x: -0.64, y: 4.88, w: 9.10, h: 3.43, rotate: 0, zIndex: 9 },
   },
 
   // ==========================================================
