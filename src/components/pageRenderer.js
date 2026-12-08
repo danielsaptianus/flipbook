@@ -1198,7 +1198,7 @@ function renderPage15(data) {
       <img src="${assets.background}" alt="" class="layer layer-p15-bg" draggable="false" />
 
       <!-- Layer 2: Efek Cahaya / Sinar Mentari -->
-      <img src="${assets.matahari}" alt="" class="layer layer-light layer-p15-matahari" style="${getCanvaStyle('page15', 'matahari')}" draggable="false" />
+      <img src="${assets.matahari}" alt="" class="layer layer-p15-matahari" style="${getCanvaStyle('page15', 'matahari')}" draggable="false" />
 
       <!-- Layer 3: Awan-awan Atas (Kiri & Kanan) -->
       <img src="${assets.awan}" alt="" class="layer layer-p15-clouds layer-p15-clouds-left" style="${getCanvaStyle('page15', 'cloudsLeft')}" draggable="false" />

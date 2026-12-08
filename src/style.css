@@ -272,7 +272,6 @@ body {
 
 /* 3. Cenderawasih Birds */
 .layer-bird {
-  height: auto;
   z-index: 5;
   transform-origin: center center;
 }
@@ -317,7 +316,6 @@ body {
   display: block;
   filter: drop-shadow(0 6px 14px rgba(35, 73, 126, 0.28));
   pointer-events: none;
-  object-fit: contain;
 }
 
 .layer-ribbon-art {
@@ -326,7 +324,6 @@ body {
   display: block;
   filter: drop-shadow(0 8px 16px rgba(18, 48, 86, 0.26));
   pointer-events: none;
-  object-fit: contain;
 }
 
 .layer-subtitle-art {
@@ -335,7 +332,6 @@ body {
   display: block;
   pointer-events: none;
   filter: drop-shadow(0 1px 2px rgba(255, 255, 255, 0.45));
-  object-fit: contain;
 }
 
 /* 8. Characters */
@@ -762,7 +758,6 @@ body {
   z-index: 12;
   pointer-events: none;
   filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.2));
-  object-fit: contain;
 }
 
 /* 2x3 Grid of Buttons */
@@ -861,7 +856,6 @@ body {
 }
 
 .layer-p5-mountain {
-  height: auto;
   z-index: 4;
   pointer-events: none;
 }
@@ -871,28 +865,24 @@ body {
 }
 
 .layer-p5-house-left {
-  height: auto;
   z-index: 6;
   pointer-events: none;
   filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.16));
 }
 
 .layer-p5-tree {
-  height: auto;
   z-index: 7;
   pointer-events: none;
   filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.18));
 }
 
 .layer-p5-house-right {
-  height: auto;
   z-index: 6;
   pointer-events: none;
   filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.16));
 }
 
 .layer-p5-character {
-  height: auto;
   z-index: 7;
   pointer-events: none;
   filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.2));
@@ -913,7 +903,6 @@ body {
 .p5-banner-img {
   width: 100%;
   height: 100%;
-  object-fit: contain;
   display: block;
   filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.18));
 }
@@ -962,7 +951,6 @@ body {
 }
 
 .layer-p6-sun {
-  height: auto;
   z-index: 5;
   pointer-events: none;
   animation: cloudFloat 6s ease-in-out infinite;
@@ -973,55 +961,47 @@ body {
 }
 
 .layer-p6-house {
-  height: auto;
   z-index: 5;
   pointer-events: none;
   filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.16));
 }
 
 .layer-p6-pond {
-  height: auto;
   z-index: 6;
   pointer-events: none;
 }
 
 .layer-p6-rocks {
-  height: auto;
   z-index: 6;
   pointer-events: none;
   filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.15));
 }
 
 .layer-p6-music {
-  height: auto;
   z-index: 6;
   pointer-events: none;
   filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.18));
 }
 
 .layer-p6-tree {
-  height: auto;
   z-index: 10;
   pointer-events: none;
   filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.18));
 }
 
 .layer-p6-butterflies {
-  height: auto;
   z-index: 11;
   pointer-events: none;
   animation: birdHover 4s ease-in-out infinite;
 }
 
 .layer-p6-title {
-  height: auto;
   z-index: 12;
   pointer-events: none;
   filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.2));
 }
 
 .layer-p6-char {
-  height: auto;
   z-index: 15;
   pointer-events: none;
   filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.22));
@@ -1037,7 +1017,6 @@ body {
 }
 
 .layer-p6-flowers {
-  height: auto;
   z-index: 17;
   pointer-events: none;
 }
@@ -1046,7 +1025,6 @@ body {
 .layer-p6-name-badge {
   position: absolute;
   z-index: 18;
-  object-fit: contain;
   pointer-events: none;
   filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.18));
 }
@@ -1064,7 +1042,6 @@ body {
 }
 
 .layer-p7-clouds {
-  height: auto;
   z-index: 3;
   pointer-events: none;
 }
@@ -1079,21 +1056,18 @@ body {
 }
 
 .layer-p7-birds {
-  height: auto;
   z-index: 4;
   pointer-events: none;
   animation: birdHover 4.5s ease-in-out infinite;
 }
 
 .layer-p7-gadang {
-  height: auto;
   z-index: 5;
   pointer-events: none;
   filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.16));
 }
 
 .layer-p7-julang {
-  height: auto;
   z-index: 6;
   pointer-events: none;
   filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.15));
@@ -1105,16 +1079,12 @@ body {
 }
 
 .layer-p7-tree {
-  object-fit: contain;
-  object-position: bottom left;
   z-index: 8;
   pointer-events: none;
   filter: drop-shadow(0 5px 12px rgba(0, 0, 0, 0.18));
 }
 
 .layer-p7-swing {
-  object-fit: contain;
-  object-position: top right;
   z-index: 9;
   pointer-events: none;
   filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.15));
@@ -1125,30 +1095,24 @@ body {
 }
 
 .layer-p7-rocks {
-  height: auto;
   z-index: 10;
   pointer-events: none;
   filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.15));
 }
 
 .layer-p7-signpost {
-  height: auto;
   z-index: 10;
   pointer-events: none;
   filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.16));
 }
 
 .layer-p7-title {
-  object-fit: contain;
-  object-position: center;
   z-index: 14;
   pointer-events: none;
   filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.15));
 }
 
 .layer-p7-char {
-  object-fit: contain;
-  object-position: top center;
   z-index: 15;
   pointer-events: none;
   filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.22));
@@ -1163,7 +1127,6 @@ body {
 .layer-p7-name-badge {
   position: absolute;
   z-index: 18;
-  object-fit: contain;
   pointer-events: none;
   filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.18));
 }
@@ -1198,13 +1161,12 @@ body {
 }
 
 .layer-p8-clouds {
-  height: auto;
   z-index: 3;
   pointer-events: none;
 }
 
 .layer-p8-clouds-left {
-  animation: cloudFloat 7.5s ease-in-out infinite;
+  animation: cloudFloatMirrored 7.5s ease-in-out infinite;
 }
 
 .layer-p8-clouds-right {
@@ -1213,15 +1175,12 @@ body {
 }
 
 .layer-p8-school {
-  height: auto;
   z-index: 5;
   pointer-events: none;
   filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.16));
 }
 
 .layer-p8-tree {
-  object-fit: contain;
-  object-position: bottom right;
   z-index: 6;
   pointer-events: none;
   filter: drop-shadow(0 5px 12px rgba(0, 0, 0, 0.18));
@@ -1232,8 +1191,6 @@ body {
 }
 
 .layer-p8-char {
-  object-fit: contain;
-  object-position: bottom center;
   z-index: 10;
   pointer-events: none;
   filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.22));
@@ -1245,7 +1202,6 @@ body {
 }
 
 .layer-p8-flowers {
-  height: auto;
   z-index: 12;
   pointer-events: none;
   filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.15));
@@ -1276,7 +1232,6 @@ body {
 }
 
 .layer-p9-foliage {
-  height: auto;
   z-index: 14;
   pointer-events: none;
   filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.16));
@@ -1291,31 +1246,24 @@ body {
 }
 
 .layer-p9-school {
-  height: auto;
   z-index: 6;
   pointer-events: none;
   filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.14));
 }
 
 .layer-p9-tree {
-  object-fit: contain;
-  object-position: bottom left;
   z-index: 7;
   pointer-events: none;
   filter: drop-shadow(0 5px 12px rgba(0, 0, 0, 0.18));
 }
 
 .layer-p9-house {
-  object-fit: contain;
-  object-position: bottom right;
   z-index: 6;
   pointer-events: none;
   filter: drop-shadow(0 5px 12px rgba(0, 0, 0, 0.16));
 }
 
 .layer-p9-mortar {
-  object-fit: contain;
-  object-position: bottom right;
   z-index: 7;
   pointer-events: none;
   filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.18));
@@ -1326,8 +1274,6 @@ body {
 }
 
 .layer-p9-char {
-  object-fit: contain;
-  object-position: bottom center;
   z-index: 10;
   pointer-events: none;
   filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.22));
@@ -1392,8 +1338,6 @@ body {
 }
 
 .layer-p10-story-char {
-  object-fit: contain;
-  object-position: bottom center;
   z-index: 10;
   pointer-events: none;
   filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.22));
@@ -1464,8 +1408,6 @@ body {
 }
 
 .layer-p11-story-char {
-  object-fit: contain;
-  object-position: bottom center;
   z-index: 10;
   pointer-events: none;
   filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.22));
@@ -1546,8 +1488,6 @@ body {
 }
 
 .layer-p12-story-char-group {
-  object-fit: contain;
-  object-position: bottom center;
   z-index: 11;
   pointer-events: none;
   filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.22));
@@ -1639,8 +1579,6 @@ body {
 .p14-quiz-option-img {
   width: 100%;
   height: 100%;
-  object-fit: contain;
-  object-position: left center;
   pointer-events: none;
   filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.08));
   transition: transform 0.2s ease;
@@ -1865,6 +1803,7 @@ body {
 
 .layer-p15-matahari {
   z-index: 2;
+  mix-blend-mode: screen;
   pointer-events: none;
   animation: sunGlowPulse 8s ease-in-out infinite alternate;
 }
@@ -1875,11 +1814,11 @@ body {
 }
 
 .layer-p15-clouds-left {
-  animation: cloudDriftSlow 18s ease-in-out infinite alternate;
+  animation: cloudFloat 18s ease-in-out infinite alternate;
 }
 
 .layer-p15-clouds-right {
-  animation: cloudDriftSlow 22s ease-in-out infinite alternate-reverse;
+  animation: cloudFloatMirrored 22s ease-in-out infinite alternate-reverse;
 }
 
 .layer-p15-burung {
@@ -1942,7 +1881,6 @@ body {
 .layer-p15-buku-peta {
   width: 100%;
   height: 100%;
-  object-fit: contain;
   cursor: pointer;
   filter: drop-shadow(0 10px 24px rgba(0, 0, 0, 0.22));
   transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), filter 0.3s ease;
@@ -2242,7 +2180,7 @@ body {
 }
 
 .layer-p17-flower-right {
-  animation: leafSwayMirrored 5.5s ease-in-out infinite alternate;
+  animation: leafSway 5.5s ease-in-out infinite alternate;
 }
 
 .layer-p17-story-text {
@@ -2430,7 +2368,6 @@ body {
 .layer-p10-foliage-top,
 .layer-p10-foliage-top-right,
 .layer-p10-foliage-top-left {
-  height: auto;
   z-index: 12;
   pointer-events: none;
 }
@@ -2438,31 +2375,26 @@ body {
 .layer-p10-fence,
 .layer-p10-fence-left,
 .layer-p10-fence-right {
-  height: auto;
   z-index: 6;
   pointer-events: none;
 }
 
 .layer-p10-bush-left {
-  height: auto;
   z-index: 8;
   pointer-events: none;
 }
 
 .layer-p10-bush-right {
-  height: auto;
   z-index: 8;
   pointer-events: none;
 }
 
 .layer-p10-misi {
-  height: auto;
   z-index: 15;
   pointer-events: none;
 }
 
 .layer-p10-lampu {
-  height: auto;
   z-index: 14;
   pointer-events: none;
 }
