@@ -174,7 +174,7 @@ export const pagesData = [
       cloudDark: '/pages/page-01/awan.png',
       cloudLight: '/pages/page-01/awan-02.png',
       mountain: '/pages/page-01/gunung.png',
-      hills: '/pages/page-01/hamparan-gunung.png',
+      hills: '/pages/page-05/hamparan-bukit.png',
       houseLeft: '/pages/page-05/rumah-adat.png',
       tree: '/pages/page-05/pohon.png',
       houseRight: '/pages/page-05/rumah-gadang.png',
