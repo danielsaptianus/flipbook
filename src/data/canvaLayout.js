@@ -876,6 +876,19 @@ export const canvaLayouts = {
     optionA:         { x: 2.06,  y: 4.83,  w: 4.14, h: 0.56, rotate: 0, zIndex: 25 },
     optionB:         { x: 2.06,  y: 5.45,  w: 4.14, h: 0.41, rotate: 0, zIndex: 25 },
     optionC:         { x: 2.04,  y: 5.86,  w: 4.16, h: 0.56, rotate: 0, zIndex: 25 },
+  },
+
+  // ==========================================================
+  // FEEDBACK MISI 2: JAWABAN BENAR & SALAH
+  // ==========================================================
+  mission02FeedbackRight: {
+    popupFull:   { x: 0,    y: 0,    w: 8.00, h: 8.00, rotate: 0, zIndex: 1 },
+    continueBtn: { x: 1.42, y: 5.88, w: 5.34, h: 0.95, rotate: 0, zIndex: 20 },
+  },
+
+  mission02FeedbackWrong: {
+    popupFull: { x: 0,    y: 0,    w: 8.00, h: 8.00, rotate: 0, zIndex: 1 },
+    retryBtn:  { x: 1.44, y: 5.66, w: 5.20, h: 0.92, rotate: 0, zIndex: 20 },
   }
 };
 

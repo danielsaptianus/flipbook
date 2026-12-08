@@ -77,11 +77,7 @@ export const missionsData = {
     correctAnswer: 'C',
     feedback: {
       correct: '🎉 Luar biasa! Dengan membagi tugas dan saling membantu seperti tradisi Bebie, pekerjaan selesai bersama!',
-      wrong: 'Belum tepat. Ingat tradisi Bebie tentang gotong royong dan saling membantu. Yuk coba lagi!',
-      correctCardTitle: 'Misi Berhasil!',
-      correctCardText: 'Hebat! Sinta, Naya, dan Danu dapat bekerja sama membagi tugas dan saling membantu agar pertunjukan budaya selesai tepat waktu.',
-      wrongCardTitle: 'Belum Tepat, Yuk Coba Lagi!',
-      wrongCardText: 'Belum tepat. Seperti masyarakat dalam tradisi Bebie, gotong royong dan saling membantu membuat pekerjaan berat terasa ringan. Coba lagi!'
+      wrong: 'Belum tepat. Ingat tradisi Bebie tentang gotong royong dan saling membantu. Yuk coba lagi!'
     },
     assets: {
       background: '/mission/misi-02/background.png',
@@ -98,14 +94,18 @@ export const missionsData = {
       questionCard: '/mission/misi-02/teks-pertanyaan.png',
       answerCard: '/mission/misi-02/template-jawaban.png',
       feedbackRight: {
-        popupFull: '/mission/misi-01/feedback/right/pop-up-jawaban-benar.png',
-        btnContinue: '/mission/misi-01/feedback/right/lanjut-cerita.png',
-        useCustomCard: true
+        popupFull: '/mission/misi-02/feedback/page-benar.png',
+        card: '/mission/misi-02/feedback/jawaban-benar.png',
+        btnContinue: '/mission/misi-02/feedback/benar-lanjut.png',
+        background: '/mission/misi-02/feedback/background.png',
+        layoutKey: 'mission02FeedbackRight'
       },
       feedbackWrong: {
-        popupFull: '/mission/misi-01/feedback/wrong/pop-up-jawaban-salah.png',
-        btnRetry: '/mission/misi-01/feedback/wrong/coba-lagi.png',
-        useCustomCard: true
+        popupFull: '/mission/misi-02/feedback/page-salah.png',
+        card: '/mission/misi-02/feedback/jawaban-salah.png',
+        btnRetry: null,
+        background: '/mission/misi-02/feedback/background.png',
+        layoutKey: 'mission02FeedbackWrong'
       }
     }
   }

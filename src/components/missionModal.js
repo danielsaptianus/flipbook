@@ -171,18 +171,12 @@ function renderFeedbackHTML(missionData, isRight) {
   const btnMod = isRight ? 'continue' : 'retry';
   const btnLabel = isRight ? 'Lanjut Cerita' : 'Coba Lagi';
   const btnImg = isRight ? cfg.btnContinue : cfg.btnRetry;
-  const layoutGroup = isRight ? 'missionFeedbackRight' : 'missionFeedbackWrong';
+  const layoutGroup = cfg.layoutKey || (isRight ? 'missionFeedbackRight' : 'missionFeedbackWrong');
   const layoutBtnKey = isRight ? 'continueBtn' : 'retryBtn';
-
-  const customCardHTML = cfg.useCustomCard
-    ? `
-      <div class="mission-feedback-custom-card mission-feedback-custom-card--${viewMod}" style="${getCanvaStyle(layoutGroup, 'card')}">
-        <div class="mission-feedback-ribbon">${isRight ? 'JAWABAN BENAR' : 'JAWABAN SALAH'}</div>
-        <h3 class="mission-feedback-card-title">${isRight ? missionData.feedback?.correctCardTitle : missionData.feedback?.wrongCardTitle}</h3>
-        <p class="mission-feedback-card-text">${isRight ? missionData.feedback?.correctCardText : missionData.feedback?.wrongCardText}</p>
-      </div>
-    `
-    : '';
+  const hitboxClass = btnImg ? '' : 'feedback-action-btn--hitbox';
+  const btnContentHTML = btnImg
+    ? `<img src="${btnImg}" alt="${btnLabel}" class="feedback-action-btn-img" draggable="false" />`
+    : `<span class="sr-only">${btnLabel}</span>`;
 
   return `
     <div class="feedback-modal-view feedback-modal-view--${viewMod}" id="feedback-${viewMod}-view">
@@ -192,21 +186,15 @@ function renderFeedbackHTML(missionData, isRight) {
         class="feedback-bg-img"
         draggable="false"
       />
-      ${customCardHTML}
       <button
         type="button"
-        class="feedback-action-btn feedback-action-btn--${btnMod}"
+        class="feedback-action-btn feedback-action-btn--${btnMod} ${hitboxClass}"
         id="${btnId}"
         style="${getCanvaStyle(layoutGroup, layoutBtnKey)}"
         aria-label="${btnLabel}"
         title="${btnLabel}"
       >
-        <img
-          src="${btnImg}"
-          alt="${btnLabel}"
-          class="feedback-action-btn-img"
-          draggable="false"
-        />
+        ${btnContentHTML}
       </button>
     </div>
   `;
