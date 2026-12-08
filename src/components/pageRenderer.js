@@ -1263,7 +1263,7 @@ function renderPage16(data) {
   return `
     <article class="page-16-canvas page-canvas" data-page="${data.pageNumber}" aria-label="Halaman ${data.pageNumber}: ${title} - ${subtitle}">
       <!-- Layer 1: Background Langit Cerah Lembut -->
-      <img src="${assets.background}" alt="" class="layer layer-p16-bg" draggable="false" />
+      <img src="${assets.background}" alt="" class="layer layer-p16-bg" style="${getCanvaStyle('page16', 'background')}" draggable="false" />
 
       <!-- Layer 2: Awan-awan Cakrawala -->
       <img src="${assets.awan}" alt="" class="layer layer-p16-clouds" style="${getCanvaStyle('page16', 'clouds')}" draggable="false" />

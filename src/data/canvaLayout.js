@@ -622,6 +622,9 @@ export const canvaLayouts = {
   // HALAMAN 16 (CERITA 2: SATU PANGGUNG, BANYAK BUDAYA - KERJA SAMA)
   // ==========================================================
   page16: {
+    // Background Langit Cerah Lembut (Canva coords)
+    background: { x: -0.38, y: -3.96, w: 11.78, h: 9.11, rotate: 0, zIndex: 1 },
+
     // Judul Utama (Cerita 2: Satu Panggung, Banyak Budaya)
     title: { x: 1.68, y: 0.07, w: 3.84, h: 2.49, rotate: 0, zIndex: 16 },
 
@@ -643,19 +646,19 @@ export const canvaLayouts = {
     honai: { x: 0.88, y: 4.40, w: 1.45, h: 1.05, rotate: 0, zIndex: 7 },
 
     // Pohon Kiri
-    treeLeft: { x: -0.40, y: 3.92, w: 2.24, h: 3.18, rotate: 0, zIndex: 8 },
+    treeLeft: { x: -0.38, y: 3.93, w: 2.23, h: 3.93, rotate: 0, zIndex: 10 },
 
     // Hamparan Bawah Depan
-    hamparanBawah: { x: -0.90, y: 5.10, w: 8.99, h: 4.72, rotate: 0, zIndex: 9 },
+    hamparanBawah: { x: -0.81, y: 4.68, w: 8.8, h: 4.72, rotate: 0, zIndex: 9 },
 
     // Bebatuan Kiri Bawah
-    batu: { x: 0.56, y: 4.80, w: 0.69, h: 0.38, rotate: 0, zIndex: 10 },
+    batu: { x: 3.2, y: 5.76, w: 0.68, h: 0.37, rotate: 0, zIndex: 10 },
 
     // Seruling Kanan
-    seruling: { x: 7.00, y: 4.80, w: 1.04, h: 1.04, rotate: 0, zIndex: 11 },
+    seruling: { x: 0.72, y: 6.22, w: 0.93, h: 0.93, rotate: 0, zIndex: 11 },
 
     // 3 Karakter Cerita 2 (Sinta, Naya, Danu)
-    charSinta: { x: 1.58, y: 4.39, w: 1.64, h: 3.34, rotate: 0, zIndex: 15 },
+    charSinta: { x: 1.64, y: 4.39, w: 1.75, h: 3.33, rotate: 0, zIndex: 15 },
     charNaya: { x: 3.28, y: 4.34, w: 1.51, h: 3.34, rotate: 0, zIndex: 15 },
     charDanu: { x: 4.84, y: 3.85, w: 1.70, h: 3.97, rotate: 0, zIndex: 15 },
 
