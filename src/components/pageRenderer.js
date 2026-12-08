@@ -979,87 +979,99 @@ function renderPage13(data) {
   `;
 }
 
-export function renderP13FeedbackRightHTML(assets) {
-  const popupImg = assets?.feedbackRight?.popupFull || '/pages/page-13/feedback/page-benar.png';
+function renderComposedQuizFeedbackHTML({
+  prefix,
+  isRight,
+  layoutGroup,
+  fbAssets,
+  altPill,
+  altCard,
+  btnId,
+  btnLabel,
+  defaultPaths
+}) {
+  const viewMod = isRight ? 'right' : 'wrong';
+  const btnMod = isRight ? 'continue' : 'retry';
+  const btnIcon = isRight
+    ? `<svg class="${prefix}-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>`
+    : `<svg class="${prefix}-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"></polyline><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path></svg>`;
+  const btnInner = isRight ? `<span>${btnLabel}</span>${btnIcon}` : `${btnIcon}<span>${btnLabel}</span>`;
+
+  const bg = fbAssets.background || defaultPaths.background;
+  const rumput = fbAssets.rumput || defaultPaths.rumput;
+  const bunga = fbAssets.bungaAtas || defaultPaths.bungaAtas;
+  const hasilKuis = fbAssets.hasilKuis || defaultPaths.hasilKuis;
+  const statusPill = (isRight ? fbAssets.jawabanBenar : fbAssets.jawabanSalah) || defaultPaths.statusPill;
+  const outputCard = (isRight ? fbAssets.outputBenar : fbAssets.outputSalah) || defaultPaths.outputCard;
+  const cardLayoutKey = isRight ? 'outputBenar' : 'outputSalah';
+  const pillLayoutKey = isRight ? 'jawabanBenar' : 'jawabanSalah';
+
+  // Susun dari layer terpisah Canva tanpa gambar komposit agar bebas lingkaran nomor halaman
   return `
-    <div class="p13-feedback-modal-view p13-feedback-modal-view--right" id="p13-feedback-right-view">
-      <div class="p13-feedback-canvas">
-        <img
-          src="${popupImg}"
-          alt="Jawaban Benar! Hasil Kuis 1"
-          class="p13-feedback-bg-img"
-          draggable="false"
-        />
+    <div class="${prefix}-feedback-modal-view ${prefix}-feedback-modal-view--${viewMod}" id="${prefix}-feedback-${viewMod}-view">
+      <div class="${prefix}-feedback-canvas">
+        <img src="${bg}" alt="" class="${prefix}-feedback-bg-img" draggable="false" />
+        <img src="${rumput}" alt="" class="layer layer-quiz-fb-decor" style="${getCanvaStyle(layoutGroup, 'rumput')}" draggable="false" />
+        <img src="${bunga}" alt="" class="layer layer-quiz-fb-decor" style="${getCanvaStyle(layoutGroup, 'bungaTopLeft')}" draggable="false" />
+        <img src="${bunga}" alt="" class="layer layer-quiz-fb-decor" style="${getCanvaStyle(layoutGroup, 'bungaTopRight')}" draggable="false" />
+        <img src="${hasilKuis}" alt="Hasil Kuis" class="layer layer-quiz-fb-decor" style="${getCanvaStyle(layoutGroup, 'hasilKuis')}" draggable="false" />
+        <img src="${statusPill}" alt="${altPill}" class="layer layer-quiz-fb-decor" style="${getCanvaStyle(layoutGroup, pillLayoutKey)}" draggable="false" />
+        <img src="${outputCard}" alt="${altCard}" class="layer layer-quiz-fb-decor" style="${getCanvaStyle(layoutGroup, cardLayoutKey)}" draggable="false" />
 
-        <!-- Tombol Lanjut Cerita -->
         <button
           type="button"
-          class="p13-feedback-btn p13-feedback-btn--continue"
-          id="btn-p13-feedback-continue"
-          aria-label="Lanjut Cerita"
-          title="Lanjut Cerita"
+          class="${prefix}-feedback-btn ${prefix}-feedback-btn--${btnMod}"
+          id="${btnId}"
+          aria-label="${btnLabel}"
+          title="${btnLabel}"
         >
-          <span>Lanjut Cerita</span>
-          <svg class="p13-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="9 18 15 12 9 6"></polyline>
-          </svg>
-        </button>
-
-        <!-- Tombol Tutup (X) -->
-        <button
-          type="button"
-          class="p13-feedback-close-btn"
-          id="btn-p13-feedback-close"
-          aria-label="Tutup Pop-up"
-          title="Tutup"
-        >
-          ✕
+          ${btnInner}
         </button>
       </div>
     </div>
   `;
 }
 
+export function renderP13FeedbackRightHTML(assets) {
+  return renderComposedQuizFeedbackHTML({
+    prefix: 'p13',
+    isRight: true,
+    layoutGroup: 'p13FeedbackRight',
+    fbAssets: assets?.feedbackRight || {},
+    altPill: 'Jawaban Benar!',
+    altCard: 'Hebat! Naya, Rafi, dan Danu bersikap toleran.',
+    btnId: 'btn-p13-feedback-continue',
+    btnLabel: 'Lanjut Cerita',
+    defaultPaths: {
+      background: '/pages/page-13/feedback/background.png',
+      rumput: '/pages/page-13/feedback/rumput.png',
+      bungaAtas: '/pages/page-13/feedback/bunga-atas.png',
+      hasilKuis: '/pages/page-13/feedback/hasil-kuis-1.png',
+      statusPill: '/pages/page-13/feedback/jawaban-benar.png',
+      outputCard: '/pages/page-13/feedback/output-benar.png'
+    }
+  });
+}
+
 export function renderP13FeedbackWrongHTML(assets) {
-  const popupImg = assets?.feedbackWrong?.popupFull || '/pages/page-13/feedback/page-salah.png';
-  return `
-    <div class="p13-feedback-modal-view p13-feedback-modal-view--wrong" id="p13-feedback-wrong-view">
-      <div class="p13-feedback-canvas">
-        <img
-          src="${popupImg}"
-          alt="Jawaban Belum Tepat! Coba lagi ya!"
-          class="p13-feedback-bg-img"
-          draggable="false"
-        />
-
-        <!-- Tombol Coba Lagi -->
-        <button
-          type="button"
-          class="p13-feedback-btn p13-feedback-btn--retry"
-          id="btn-p13-feedback-retry"
-          aria-label="Coba Lagi"
-          title="Coba Lagi"
-        >
-          <svg class="p13-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="1 4 1 10 7 10"></polyline>
-            <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
-          </svg>
-          <span>Coba Lagi</span>
-        </button>
-
-        <!-- Tombol Tutup (X) -->
-        <button
-          type="button"
-          class="p13-feedback-close-btn"
-          id="btn-p13-feedback-close"
-          aria-label="Tutup Pop-up"
-          title="Tutup"
-        >
-          ✕
-        </button>
-      </div>
-    </div>
-  `;
+  return renderComposedQuizFeedbackHTML({
+    prefix: 'p13',
+    isRight: false,
+    layoutGroup: 'p13FeedbackWrong',
+    fbAssets: assets?.feedbackWrong || {},
+    altPill: 'Jawaban Salah!',
+    altCard: 'Coba lagi, ya! Ingat cerita Naya, Rafi, dan Danu.',
+    btnId: 'btn-p13-feedback-retry',
+    btnLabel: 'Coba Lagi',
+    defaultPaths: {
+      background: '/pages/page-13/feedback/background.png',
+      rumput: '/pages/page-13/feedback/rumput.png',
+      bungaAtas: '/pages/page-13/feedback/bunga-atas.png',
+      hasilKuis: '/pages/page-13/feedback/hasil-kuis-1.png',
+      statusPill: '/pages/page-13/feedback/jawaban-salah.png',
+      outputCard: '/pages/page-13/feedback/output-salah.png'
+    }
+  });
 }
 
 function renderPage14(data) {
@@ -1133,86 +1145,45 @@ function renderPage14(data) {
 }
 
 export function renderP14FeedbackRightHTML(assets) {
-  const popupImg = assets?.feedbackRight?.popupFull || '/pages/page-14/feedback/page-pop-up-benar.png';
-  return `
-    <div class="p14-feedback-modal-view p14-feedback-modal-view--right" id="p14-feedback-right-view">
-      <div class="p14-feedback-canvas">
-        <img
-          src="${popupImg}"
-          alt="Jawaban Benar! Hasil Kuis 2"
-          class="p14-feedback-bg-img"
-          draggable="false"
-        />
-
-        <!-- Tombol Lanjut Cerita -->
-        <button
-          type="button"
-          class="p14-feedback-btn p14-feedback-btn--continue"
-          id="btn-p14-feedback-continue"
-          aria-label="Lanjut Cerita"
-          title="Lanjut Cerita"
-        >
-          <span>Lanjut Cerita</span>
-          <svg class="p14-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="9 18 15 12 9 6"></polyline>
-          </svg>
-        </button>
-
-        <!-- Tombol Tutup (X) -->
-        <button
-          type="button"
-          class="p14-feedback-close-btn"
-          id="btn-p14-feedback-close"
-          aria-label="Tutup Pop-up"
-          title="Tutup"
-        >
-          ✕
-        </button>
-      </div>
-    </div>
-  `;
+  return renderComposedQuizFeedbackHTML({
+    prefix: 'p14',
+    isRight: true,
+    layoutGroup: 'p14FeedbackRight',
+    fbAssets: assets?.feedbackRight || {},
+    altPill: 'Jawaban Benar!',
+    altCard: 'Hebat! Perbedaan nama klepon dan onde-onde adalah contoh keragaman budaya.',
+    btnId: 'btn-p14-feedback-continue',
+    btnLabel: 'Lanjut Cerita',
+    defaultPaths: {
+      background: '/pages/page-14/feedback/background.png',
+      rumput: '/pages/page-14/feedback/rumput-bawah.png',
+      bungaAtas: '/pages/page-14/feedback/bunga-atas.png',
+      hasilKuis: '/pages/page-14/feedback/hasil-kuis-2.png',
+      statusPill: '/pages/page-14/feedback/jawaban-benar.png',
+      outputCard: '/pages/page-14/feedback/output-benar.png'
+    }
+  });
 }
 
 export function renderP14FeedbackWrongHTML(assets) {
-  const popupImg = assets?.feedbackWrong?.popupFull || '/pages/page-14/feedback/page-pop-up-salah.png';
-  return `
-    <div class="p14-feedback-modal-view p14-feedback-modal-view--wrong" id="p14-feedback-wrong-view">
-      <div class="p14-feedback-canvas">
-        <img
-          src="${popupImg}"
-          alt="Jawaban Belum Tepat! Coba lagi ya!"
-          class="p14-feedback-bg-img"
-          draggable="false"
-        />
-
-        <!-- Tombol Coba Lagi -->
-        <button
-          type="button"
-          class="p14-feedback-btn p14-feedback-btn--retry"
-          id="btn-p14-feedback-retry"
-          aria-label="Coba Lagi"
-          title="Coba Lagi"
-        >
-          <svg class="p14-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="1 4 1 10 7 10"></polyline>
-            <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
-          </svg>
-          <span>Coba Lagi</span>
-        </button>
-
-        <!-- Tombol Tutup (X) -->
-        <button
-          type="button"
-          class="p14-feedback-close-btn"
-          id="btn-p14-feedback-close"
-          aria-label="Tutup Pop-up"
-          title="Tutup"
-        >
-          ✕
-        </button>
-      </div>
-    </div>
-  `;
+  return renderComposedQuizFeedbackHTML({
+    prefix: 'p14',
+    isRight: false,
+    layoutGroup: 'p14FeedbackWrong',
+    fbAssets: assets?.feedbackWrong || {},
+    altPill: 'Jawaban Salah!',
+    altCard: 'Coba lagi, ya! Tidak ada nama yang salah.',
+    btnId: 'btn-p14-feedback-retry',
+    btnLabel: 'Coba Lagi',
+    defaultPaths: {
+      background: '/pages/page-14/feedback/background.png',
+      rumput: '/pages/page-14/feedback/rumput-bawah.png',
+      bungaAtas: '/pages/page-14/feedback/bunga-atas.png',
+      hasilKuis: '/pages/page-14/feedback/hasil-kuis-2.png',
+      statusPill: '/pages/page-14/feedback/jawaban-salah.png',
+      outputCard: '/pages/page-14/feedback/output-salah.png'
+    }
+  });
 }
 
 function renderPage15(data) {
@@ -1769,17 +1740,6 @@ export function renderP22FeedbackRightHTML(assets) {
             <polyline points="9 18 15 12 9 6"></polyline>
           </svg>
         </button>
-
-        <!-- Tombol Tutup (X) -->
-        <button
-          type="button"
-          class="p22-feedback-close-btn"
-          id="btn-p22-feedback-close"
-          aria-label="Tutup Pop-up"
-          title="Tutup"
-        >
-          ✕
-        </button>
       </div>
     </div>
   `;
@@ -1825,17 +1785,6 @@ export function renderP22FeedbackWrongHTML(assets) {
             <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
           </svg>
           <span>Coba Lagi</span>
-        </button>
-
-        <!-- Tombol Tutup (X) -->
-        <button
-          type="button"
-          class="p22-feedback-close-btn"
-          id="btn-p22-feedback-close"
-          aria-label="Tutup Pop-up"
-          title="Tutup"
-        >
-          ✕
         </button>
       </div>
     </div>
@@ -1924,7 +1873,7 @@ function renderPage23(data) {
   `;
 }
 
-function renderFullFeedbackPopupHTML({ viewClass, viewId, popupImg, alt, btnClass, btnId, label, closeId, isContinue }) {
+function renderFullFeedbackPopupHTML({ viewClass, viewId, popupImg, alt, btnClass, btnId, label, isContinue }) {
   const iconSvg = isContinue
     ? `<svg class="p23-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>`
     : `<svg class="p23-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"></polyline><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path></svg>`;
@@ -1938,7 +1887,6 @@ function renderFullFeedbackPopupHTML({ viewClass, viewId, popupImg, alt, btnClas
         <button type="button" class="p23-feedback-btn ${btnClass}" id="${btnId}" aria-label="${label}" title="${label}">
           ${btnInner}
         </button>
-        <button type="button" class="p23-feedback-close-btn" id="${closeId}" aria-label="Tutup Pop-up" title="Tutup">✕</button>
       </div>
     </div>
   `;
@@ -1953,7 +1901,6 @@ export function renderP23FeedbackRightHTML(assets) {
     btnClass: 'p23-feedback-btn--continue',
     btnId: 'btn-p23-feedback-continue',
     label: 'Lanjut Cerita',
-    closeId: 'btn-p23-feedback-close',
     isContinue: true
   });
 }
@@ -1967,7 +1914,6 @@ export function renderP23FeedbackWrongHTML(assets) {
     btnClass: 'p23-feedback-btn--retry',
     btnId: 'btn-p23-feedback-retry',
     label: 'Coba Lagi',
-    closeId: 'btn-p23-feedback-close',
     isContinue: false
   });
 }

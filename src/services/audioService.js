@@ -203,20 +203,34 @@ class AudioService {
       const ctx = this.getAudioContext();
       if (!ctx) return;
 
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.type = 'triangle';
-      osc.frequency.setValueAtTime(220, ctx.currentTime);
-      osc.frequency.linearRampToValueAtTime(180, ctx.currentTime + 0.2);
+      // Efek suara salah dua nada turun yang jelas dan ramah anak (setara kejelasan "twing" benar)
+      const now = ctx.currentTime;
+      const steps = [
+        { startFreq: 392.0, endFreq: 349.23, offset: 0.0, duration: 0.22, gain: 0.24 },
+        { startFreq: 293.66, endFreq: 220.0, offset: 0.16, duration: 0.38, gain: 0.28 }
+      ];
 
-      gain.gain.setValueAtTime(0.2, ctx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.25);
+      steps.forEach(({ startFreq, endFreq, offset, duration, gain }) => {
+        const t0 = now + offset;
+        ['triangle', 'sine'].forEach((type, layerIdx) => {
+          const osc = ctx.createOscillator();
+          const gainNode = ctx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(startFreq, t0);
+          osc.frequency.exponentialRampToValueAtTime(endFreq, t0 + duration);
 
-      osc.connect(gain);
-      gain.connect(ctx.destination);
+          const layerPeak = layerIdx === 0 ? gain : gain * 0.55;
+          gainNode.gain.setValueAtTime(0.001, t0);
+          gainNode.gain.linearRampToValueAtTime(layerPeak, t0 + 0.02);
+          gainNode.gain.exponentialRampToValueAtTime(0.001, t0 + duration);
 
-      osc.start();
-      osc.stop(ctx.currentTime + 0.25);
+          osc.connect(gainNode);
+          gainNode.connect(ctx.destination);
+
+          osc.start(t0);
+          osc.stop(t0 + duration + 0.02);
+        });
+      });
     } catch (e) {
       console.warn('Audio FX error', e);
     }

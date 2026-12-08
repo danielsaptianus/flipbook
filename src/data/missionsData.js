@@ -30,16 +30,28 @@ export const missionsData = {
       bushBottomLeft: '/mission/misi-01/daun-bawah.png',
       bushBottomRight: '/mission/misi-01/daun-bawah-kanan.png',
       feedbackRight: {
-        popupFull: '/mission/misi-01/feedback/right/pop-up-jawaban-benar.png',
         card: '/mission/misi-01/feedback/right/jawaban-benar.png',
         btnContinue: '/mission/misi-01/feedback/right/lanjut-cerita.png',
-        background: '/mission/misi-01/feedback/right/background.png'
+        background: '/mission/misi-01/feedback/right/background.png',
+        matahari: '/mission/misi-01/feedback/right/matahari.png',
+        burung: '/mission/misi-01/feedback/right/burung.png',
+        hamparanRumput: '/mission/misi-01/feedback/right/hamparan-rumput.png',
+        pohonBangku: '/mission/misi-01/feedback/right/pohon-bangku.png',
+        daunDaunBawah: '/mission/misi-01/feedback/right/daun-daun-bawah.png',
+        daunKiriAtas: '/mission/misi-01/feedback/right/daun-kiri-atas.png',
+        daunKananBawah: '/mission/misi-01/feedback/right/daun-kanan-bawah.png'
       },
       feedbackWrong: {
-        popupFull: '/mission/misi-01/feedback/wrong/pop-up-jawaban-salah.png',
         card: '/mission/misi-01/feedback/wrong/jawaban-salah.png',
         btnRetry: '/mission/misi-01/feedback/wrong/coba-lagi.png',
-        background: '/mission/misi-01/feedback/wrong/background.png'
+        background: '/mission/misi-01/feedback/wrong/background.png',
+        matahari: '/mission/misi-01/feedback/wrong/matahari.png',
+        burung: '/mission/misi-01/feedback/wrong/burung.png',
+        hamparanRumput: '/mission/misi-01/feedback/wrong/hamparan-rumput.png',
+        pohonBangku: '/mission/misi-01/feedback/wrong/pohon-bangku.png',
+        daunDaunBawah: '/mission/misi-01/feedback/wrong/daun-daun-bawah.png',
+        daunKiriAtas: '/mission/misi-01/feedback/wrong/daun-kiri-atas.png',
+        daunKananBawah: '/mission/misi-01/feedback/wrong/daun-kanan-bawah.png'
       }
     }
   },

@@ -1759,37 +1759,15 @@ body {
   height: 20px;
 }
 
-.p13-feedback-close-btn,
-.p14-feedback-close-btn,
-.p22-feedback-close-btn,
-.p23-feedback-close-btn {
-  position: absolute;
-  top: 14px;
-  right: 14px;
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.85);
-  border: 1.5px solid rgba(0, 0, 0, 0.15);
-  color: #334155;
-  font-size: 18px;
-  font-weight: bold;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  z-index: 25;
-  transition: all 0.2s ease;
-  backdrop-filter: blur(4px);
+.layer-quiz-fb-decor,
+.layer-m1-fb-decor,
+.layer-m1-fb-card {
+  pointer-events: none;
 }
 
-.p13-feedback-close-btn:hover,
-.p14-feedback-close-btn:hover,
-.p22-feedback-close-btn:hover,
-.p23-feedback-close-btn:hover {
-  background: #ffffff;
-  color: #ef4444;
-  transform: scale(1.1);
+.page-canvas:has(.p13-feedback-layer.is-active, .p14-feedback-layer.is-active, .p22-feedback-layer.is-active, .p23-feedback-layer.is-active) .page-number-badge {
+  opacity: 0;
+  visibility: hidden;
 }
 
 .floating-nav-dock--p13 {

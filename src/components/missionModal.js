@@ -178,14 +178,30 @@ function renderFeedbackHTML(missionData, isRight) {
     ? `<img src="${btnImg}" alt="${btnLabel}" class="feedback-action-btn-img" draggable="false" />`
     : `<span class="sr-only">${btnLabel}</span>`;
 
-  return `
-    <div class="feedback-modal-view feedback-modal-view--${viewMod}" id="feedback-${viewMod}-view">
+  const bgLayersHTML = cfg.hamparanRumput
+    ? `
+      <img src="${cfg.background}" alt="" class="layer feedback-bg-img" draggable="false" />
+      <img src="${cfg.matahari}" alt="" class="layer layer-m1-fb-decor" style="${getCanvaStyle(layoutGroup, 'matahari')}" draggable="false" />
+      <img src="${cfg.burung}" alt="" class="layer layer-m1-fb-decor" style="${getCanvaStyle(layoutGroup, 'burung')}" draggable="false" />
+      <img src="${cfg.hamparanRumput}" alt="" class="layer layer-m1-fb-decor" style="${getCanvaStyle(layoutGroup, 'hamparanRumput')}" draggable="false" />
+      <img src="${cfg.pohonBangku}" alt="" class="layer layer-m1-fb-decor" style="${getCanvaStyle(layoutGroup, 'pohonBangku')}" draggable="false" />
+      <img src="${cfg.daunDaunBawah}" alt="" class="layer layer-m1-fb-decor" style="${getCanvaStyle(layoutGroup, 'daunDaunBawah')}" draggable="false" />
+      <img src="${cfg.daunKiriAtas}" alt="" class="layer layer-m1-fb-decor" style="${getCanvaStyle(layoutGroup, 'daunKiriAtas')}" draggable="false" />
+      <img src="${cfg.daunKananBawah}" alt="" class="layer layer-m1-fb-decor" style="${getCanvaStyle(layoutGroup, 'daunKananBawah')}" draggable="false" />
+      <img src="${cfg.card}" alt="${isRight ? 'Jawaban Benar! Misi Berhasil!' : 'Jawaban Salah! Belum Tepat, Yuk Coba Lagi!'}" class="layer layer-m1-fb-card" style="${getCanvaStyle(layoutGroup, 'card')}" draggable="false" />
+    `
+    : `
       <img
         src="${cfg.popupFull}"
         alt="${isRight ? 'Jawaban Benar! Misi Berhasil!' : 'Jawaban Salah! Belum Tepat, Yuk Coba Lagi!'}"
         class="feedback-bg-img"
         draggable="false"
       />
+    `;
+
+  return `
+    <div class="feedback-modal-view feedback-modal-view--${viewMod}" id="feedback-${viewMod}-view">
+      ${bgLayersHTML}
       <button
         type="button"
         class="feedback-action-btn feedback-action-btn--${btnMod} ${hitboxClass}"

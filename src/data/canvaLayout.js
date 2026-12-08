@@ -504,27 +504,27 @@ export const canvaLayouts = {
   },
 
   // ==========================================================
-  // FEEDBACK KUIS 1: JAWABAN BENAR
+  // FEEDBACK KUIS 1: JAWABAN BENAR (KOMPOSISI BERSIH TANPA NOMOR)
   // ==========================================================
   p13FeedbackRight: {
-    popupFull:    { x: 0.00, y: 0.00, w: 8.00, h: 8.00, rotate: 0, zIndex: 1 },
-    bungaAtas:    { x: 0.00, y: 0.06, w: 2.73, h: 2.80, rotate: 0, zIndex: 3 },
-    hasilKuis:    { x: 2.05, y: 0.02, w: 3.71, h: 1.04, rotate: 0, zIndex: 4 },
-    jawabanBenar: { x: 2.56, y: 1.96, w: 3.21, h: 0.94, rotate: 0, zIndex: 5 },
-    outputBenar:  { x: 0.97, y: 2.98, w: 6.24, h: 3.72, rotate: 0, zIndex: 6 },
-    rumput:       { x: -0.40, y: 3.53, w: 8.80, h: 3.27, rotate: 0, zIndex: 2 },
+    rumput:        { x: -0.40, y: 4.90, w: 8.80, h: 3.27, rotate: 0, zIndex: 2 },
+    bungaTopLeft:  { x:  0.00, y: 0.06, w: 2.73, h: 2.80, rotate: 0, zIndex: 3 },
+    bungaTopRight: { x:  5.37, y: 0.06, w: 2.63, h: 2.69, rotate: 0, flipH: true, zIndex: 3 },
+    hasilKuis:     { x:  2.06, y: 0.02, w: 3.71, h: 1.04, rotate: 0, zIndex: 4 },
+    jawabanBenar:  { x:  2.56, y: 1.96, w: 3.21, h: 0.94, rotate: 0, zIndex: 5 },
+    outputBenar:   { x:  0.97, y: 2.97, w: 6.24, h: 3.72, rotate: 0, zIndex: 6 },
   },
 
   // ==========================================================
-  // FEEDBACK KUIS 1: JAWABAN SALAH
+  // FEEDBACK KUIS 1: JAWABAN SALAH (KOMPOSISI BERSIH TANPA NOMOR)
   // ==========================================================
   p13FeedbackWrong: {
-    popupFull:    { x: 0.00, y: 0.00, w: 8.00, h: 8.00, rotate: 0, zIndex: 1 },
-    bungaAtas:    { x: 0.37, y: 0.33, w: 2.73, h: 2.80, rotate: 0, zIndex: 3 },
-    hasilKuis:    { x: 1.99, y: 0.01, w: 3.71, h: 1.04, rotate: 0, zIndex: 4 },
-    jawabanSalah: { x: 2.22, y: 1.53, w: 3.21, h: 0.94, rotate: 0, zIndex: 5 },
-    outputSalah:  { x: 0.89, y: 2.60, w: 6.24, h: 3.68, rotate: 0, zIndex: 6 },
-    rumput:       { x: -0.40, y: 3.24, w: 8.80, h: 3.27, rotate: 0, zIndex: 2 },
+    rumput:        { x: -0.40, y: 4.90, w: 8.80, h: 3.27, rotate: 0, zIndex: 2 },
+    bungaTopLeft:  { x:  0.00, y: 0.06, w: 2.73, h: 2.80, rotate: 0, zIndex: 3 },
+    bungaTopRight: { x:  5.37, y: 0.06, w: 2.63, h: 2.69, rotate: 0, flipH: true, zIndex: 3 },
+    hasilKuis:     { x:  1.99, y: 0.02, w: 3.71, h: 1.04, rotate: 0, zIndex: 4 },
+    jawabanSalah:  { x:  2.22, y: 1.53, w: 3.21, h: 0.94, rotate: 0, zIndex: 5 },
+    outputSalah:   { x:  0.89, y: 2.60, w: 6.24, h: 3.69, rotate: 0, zIndex: 6 },
   },
 
   // ==========================================================
@@ -547,27 +547,27 @@ export const canvaLayouts = {
   },
 
   // ==========================================================
-  // FEEDBACK KUIS 2: JAWABAN BENAR
+  // FEEDBACK KUIS 2: JAWABAN BENAR (KOMPOSISI BERSIH TANPA NOMOR)
   // ==========================================================
   p14FeedbackRight: {
-    popupFull:    { x: 0.00, y: 0.00, w: 8.00, h: 8.00, rotate: 0, zIndex: 1 },
-    bungaAtas:    { x: 0.35, y: 0.00, w: 2.73, h: 2.80, rotate: 0, zIndex: 3 },
-    hasilKuis:    { x: 2.06, y: 0.02, w: 3.81, h: 1.05, rotate: 0, zIndex: 4 },
-    jawabanBenar: { x: 2.36, y: 1.92, w: 3.21, h: 0.94, rotate: 0, zIndex: 5 },
-    outputBenar:  { x: 0.97, y: 2.96, w: 6.24, h: 3.73, rotate: 0, zIndex: 6 },
-    rumput:       { x: -0.40, y: 3.53, w: 8.80, h: 3.27, rotate: 0, zIndex: 2 },
+    rumput:        { x: -0.40, y: 4.90, w: 8.80, h: 3.27, rotate: 0, zIndex: 2 },
+    bungaTopLeft:  { x:  0.00, y: 0.06, w: 2.73, h: 2.80, rotate: 0, zIndex: 3 },
+    bungaTopRight: { x:  5.37, y: 0.06, w: 2.63, h: 2.69, rotate: 0, flipH: true, zIndex: 3 },
+    hasilKuis:     { x:  2.05, y: 0.02, w: 3.81, h: 1.05, rotate: 0, zIndex: 4 },
+    jawabanBenar:  { x:  2.36, y: 1.92, w: 3.21, h: 0.94, rotate: 0, zIndex: 5 },
+    outputBenar:   { x:  0.97, y: 2.96, w: 6.24, h: 3.73, rotate: 0, zIndex: 6 },
   },
 
   // ==========================================================
-  // FEEDBACK KUIS 2: JAWABAN SALAH
+  // FEEDBACK KUIS 2: JAWABAN SALAH (KOMPOSISI BERSIH TANPA NOMOR)
   // ==========================================================
   p14FeedbackWrong: {
-    popupFull:    { x: 0.00, y: 0.00, w: 8.00, h: 8.00, rotate: 0, zIndex: 1 },
-    bungaAtas:    { x: 0.35, y: 0.00, w: 2.73, h: 2.80, rotate: 0, zIndex: 3 },
-    hasilKuis:    { x: 2.06, y: 0.02, w: 3.81, h: 1.05, rotate: 0, zIndex: 4 },
-    jawabanSalah: { x: 2.22, y: 1.53, w: 3.21, h: 0.94, rotate: 0, zIndex: 5 },
-    outputSalah:  { x: 0.89, y: 2.60, w: 6.24, h: 3.68, rotate: 0, zIndex: 6 },
-    rumput:       { x: -0.40, y: 3.24, w: 8.80, h: 3.27, rotate: 0, zIndex: 2 },
+    rumput:        { x: -0.40, y: 4.90, w: 8.80, h: 3.27, rotate: 0, zIndex: 2 },
+    bungaTopLeft:  { x:  0.00, y: 0.06, w: 2.73, h: 2.80, rotate: 0, zIndex: 3 },
+    bungaTopRight: { x:  5.37, y: 0.06, w: 2.63, h: 2.69, rotate: 0, flipH: true, zIndex: 3 },
+    hasilKuis:     { x:  2.06, y: 0.02, w: 3.81, h: 1.05, rotate: 0, zIndex: 4 },
+    jawabanSalah:  { x:  2.22, y: 1.53, w: 3.21, h: 0.94, rotate: 0, zIndex: 5 },
+    outputSalah:   { x:  0.89, y: 2.60, w: 6.24, h: 3.69, rotate: 0, zIndex: 6 },
   },
 
   // ==========================================================
@@ -578,35 +578,35 @@ export const canvaLayouts = {
     matahari: { x: 0.73, y: 0.98, w: 6.03, h: 6.03, rotate: 0, zIndex: 15 },
 
     // Awan-awan Kiri & Kanan
-    cloudsLeft: { x: 0.00, y: 0.00, w: 4.48, h: 1.71, rotate: 0, zIndex: 3 },
-    cloudsRight: { x: 3.52, y: 0.00, w: 4.48, h: 1.71, rotate: 0, flipH: true, zIndex: 3 },
+    cloudsLeft: { x: -0.19, y: 0.52, w: 4.47, h: 1.7, rotate: 0, zIndex: 3 },
+    cloudsRight: { x: 3.56, y: 0.45, w: 4.47, h: 1.7, rotate: 0, flipH: true, zIndex: 3 },
 
     // Burung Terbang di Cakrawala Kiri
-    burung: { x: 0.94, y: 4.12, w: 0.84, h: 0.83, rotate: 0, zIndex: 4 },
+    burung: { x: 6.36, y: 2.13, w: 0.84, h: 0.83, rotate: 0, zIndex: 4 },
 
     // Dahan Pohon Rindang & Ayunan Kanan Atas
-    rantingAyunan: { x: 5.98, y: 1.06, w: 2.25, h: 2.32, rotate: 0, zIndex: 5 },
+    rantingAyunan: { x: 6.08, y: 2.54, w: 2.25, h: 2.32, rotate: 0, zIndex: 5 },
 
     // Pohon Rindang Kiri
-    pohon: { x: 0.00, y: 2.03, w: 2.73, h: 2.77, rotate: 0, zIndex: 5 },
+    pohon: { x: 0.00, y: 2.15, w: 2.72, h: 2.76, rotate: 0, zIndex: 8 },
 
     // Rumah Adat di Perbukitan
     rumahAdat: { x: 4.18, y: 2.54, w: 2.38, h: 2.08, rotate: 0, zIndex: 6 },
 
     // Hamparan Perbukitan Rumput Hijau
-    hamparan: { x: -0.48, y: 4.36, w: 11.00, h: 5.67, rotate: 0, zIndex: 7 },
+    hamparan: { x: -0.5, y: 2.34, w: 11.00, h: 5.67, rotate: 0, zIndex: 7 },
 
     // Bebatuan Kiri
-    batu: { x: 0.36, y: 6.12, w: 0.96, h: 0.54, rotate: 0, zIndex: 8 },
+    batu: { x: 0.26, y: 5.51, w: 0.91, h: 0.43, rotate: 0, zIndex: 8 },
 
     // Rangkaian Bunga & Dedaunan Bawah
-    bungaDaun: { x: -0.68, y: 6.81, w: 3.80, h: 1.20, rotate: 0, zIndex: 9 },
+    bungaDaun: { x: -0.69, y: 6.8, w: 3.80, h: 1.20, rotate: 0, zIndex: 9 },
 
     // Rerumputan Kecil Bawah
-    rumputKecil: { x: 0.90, y: 7.71, w: 2.02, h: 0.38, rotate: 0, zIndex: 10 },
+    rumputKecil: { x: -0.54, y: 4.67, w: 2.01, h: 0.38, rotate: 0, zIndex: 10 },
 
     // Buku Peta Nusantara (Pusat Perhatian Visual)
-    bukuPeta: { x: 1.82, y: 4.00, w: 4.57, h: 3.73, rotate: 0, zIndex: 12 },
+    bukuPeta: { x: 1.82, y: 4.00, w: 4.27, h: 3.33, rotate: 0, zIndex: 12 },
 
     // Judul Banner: Saatnya Lanjut
     saatnyaLanjut: { x: 2.04, y: 0.42, w: 4.12, h: 0.75, rotate: 0, zIndex: 15 },
@@ -1146,31 +1146,33 @@ export const canvaLayouts = {
   },
 
   // ==========================================================
-  // FEEDBACK MISI 1: JAWABAN BENAR (POP-UP MISI BERHASIL)
+  // FEEDBACK MISI 1: JAWABAN BENAR (KOMPOSISI BERSIH TANPA NOMOR)
   // ==========================================================
   missionFeedbackRight: {
-    // Background Komposit Penuh Canva
-    popupFull: { x: 0, y: 0, w: 8.00, h: 8.00, rotate: 0, zIndex: 1 },
-
-    // Kartu Pop-up Jawaban Benar
-    card: { x: 1.10, y: 0.99, w: 5.81, h: 3.86, rotate: 0, zIndex: 10 },
-
-    // Tombol Interaktif "Lanjut Cerita"
-    continueBtn: { x: 1.51, y: 5.84, w: 5.14, h: 0.90, rotate: 0, zIndex: 20 },
+    matahari:        { x:  5.75, y: -0.45, w: 2.73, h: 2.73, rotate: 0, zIndex: 2 },
+    burung:          { x:  6.18, y:  0.25, w: 1.92, h: 1.25, rotate: 0, zIndex: 4 },
+    hamparanRumput:  { x:  0.06, y:  4.88, w: 8.10, h: 3.12, rotate: 0, zIndex: 5 },
+    pohonBangku:     { x: -0.18, y:  3.36, w: 3.02, h: 3.18, rotate: 0, zIndex: 6 },
+    daunDaunBawah:   { x: -0.45, y:  4.45, w: 8.84, h: 3.77, rotate: 0, zIndex: 7 },
+    daunKiriAtas:    { x:  0.00, y:  0.00, w: 2.47, h: 2.06, rotate: 0, zIndex: 8 },
+    daunKananBawah:  { x:  6.53, y:  6.86, w: 1.47, h: 1.15, rotate: 0, zIndex: 8 },
+    card:            { x:  1.09, y:  0.99, w: 5.82, h: 3.86, rotate: 0, zIndex: 12 },
+    continueBtn:     { x:  1.42, y:  5.82, w: 5.35, h: 0.94, rotate: 0, zIndex: 20 },
   },
 
   // ==========================================================
-  // FEEDBACK MISI 1: JAWABAN SALAH (POP-UP COBA LAGI)
+  // FEEDBACK MISI 1: JAWABAN SALAH (KOMPOSISI BERSIH TANPA NOMOR)
   // ==========================================================
   missionFeedbackWrong: {
-    // Background Komposit Penuh Canva
-    popupFull: { x: 0, y: 0, w: 8.00, h: 8.00, rotate: 0, zIndex: 1 },
-
-    // Kartu Pop-up Jawaban Salah
-    card: { x: 1.16, y: 1.33, w: 5.70, h: 3.87, rotate: 0, zIndex: 10 },
-
-    // Tombol Interaktif "Coba Lagi"
-    retryBtn: { x: 1.30, y: 5.69, w: 5.34, h: 0.91, rotate: 0, zIndex: 20 },
+    matahari:        { x:  5.75, y: -0.45, w: 2.73, h: 2.73, rotate: 0, zIndex: 2 },
+    burung:          { x:  6.18, y:  0.25, w: 1.92, h: 1.25, rotate: 0, zIndex: 4 },
+    hamparanRumput:  { x:  0.06, y:  4.88, w: 8.10, h: 3.12, rotate: 0, zIndex: 5 },
+    pohonBangku:     { x: -0.18, y:  3.36, w: 3.02, h: 3.18, rotate: 0, zIndex: 6 },
+    daunDaunBawah:   { x: -0.45, y:  4.45, w: 8.84, h: 3.77, rotate: 0, zIndex: 7 },
+    daunKiriAtas:    { x:  0.00, y:  0.00, w: 2.47, h: 2.06, rotate: 0, zIndex: 8 },
+    daunKananBawah:  { x:  6.53, y:  6.86, w: 1.47, h: 1.15, rotate: 0, zIndex: 8 },
+    card:            { x:  1.13, y:  1.32, w: 5.75, h: 3.91, rotate: 0, zIndex: 12 },
+    retryBtn:        { x:  1.29, y:  5.69, w: 5.35, h: 0.92, rotate: 0, zIndex: 20 },
   },
 
   // ==========================================================

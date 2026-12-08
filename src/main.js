@@ -183,8 +183,8 @@ function setupInteractions() {
       img.src = src;
       if (img.decode) img.decode().catch(() => {});
     };
-    preloadImg(currentPage.assets?.feedbackRight?.popupFull || '/pages/page-13/feedback/page-benar.png');
-    preloadImg(currentPage.assets?.feedbackWrong?.popupFull || '/pages/page-13/feedback/page-salah.png');
+    Object.values(currentPage.assets?.feedbackRight || {}).forEach(preloadImg);
+    Object.values(currentPage.assets?.feedbackWrong || {}).forEach(preloadImg);
 
     const feedbackLayer = stage.querySelector('#p13-feedback-layer');
 
@@ -224,15 +224,6 @@ function setupInteractions() {
                   showTemporaryNotice('🎉 Kuis Cerita 1 selesai! Halaman berikutnya segera hadir.');
                 }
               });
-
-              // Tombol Tutup (X)
-              const closeBtn = feedbackLayer.querySelector('#btn-p13-feedback-close');
-              closeBtn?.addEventListener('click', (ev) => {
-                ev.stopPropagation();
-                audioService.stop();
-                feedbackLayer.classList.remove('is-active');
-                feedbackLayer.innerHTML = '';
-              });
             }
           }, 450);
         } else {
@@ -256,16 +247,6 @@ function setupInteractions() {
                 feedbackLayer.innerHTML = '';
                 p13QuizOptionBtns.forEach((b) => b.classList.remove('is-correct', 'is-wrong'));
               });
-
-              // Tombol Tutup (X)
-              const closeBtn = feedbackLayer.querySelector('#btn-p13-feedback-close');
-              closeBtn?.addEventListener('click', (ev) => {
-                ev.stopPropagation();
-                audioService.stop();
-                feedbackLayer.classList.remove('is-active');
-                feedbackLayer.innerHTML = '';
-                p13QuizOptionBtns.forEach((b) => b.classList.remove('is-correct', 'is-wrong'));
-              });
             }
           }, 450);
         }
@@ -283,8 +264,8 @@ function setupInteractions() {
       img.src = src;
       if (img.decode) img.decode().catch(() => {});
     };
-    preloadImg(currentPage.assets?.feedbackRight?.popupFull || '/pages/page-14/feedback/page-pop-up-benar.png');
-    preloadImg(currentPage.assets?.feedbackWrong?.popupFull || '/pages/page-14/feedback/page-pop-up-salah.png');
+    Object.values(currentPage.assets?.feedbackRight || {}).forEach(preloadImg);
+    Object.values(currentPage.assets?.feedbackWrong || {}).forEach(preloadImg);
 
     const feedbackLayer = stage.querySelector('#p14-feedback-layer');
 
@@ -324,15 +305,6 @@ function setupInteractions() {
                   showTemporaryNotice('🎉 Kuis Cerita 1 selesai! Halaman berikutnya segera hadir.');
                 }
               });
-
-              // Tombol Tutup (X)
-              const closeBtn = feedbackLayer.querySelector('#btn-p14-feedback-close');
-              closeBtn?.addEventListener('click', (ev) => {
-                ev.stopPropagation();
-                audioService.stop();
-                feedbackLayer.classList.remove('is-active');
-                feedbackLayer.innerHTML = '';
-              });
             }
           }, 450);
         } else {
@@ -350,16 +322,6 @@ function setupInteractions() {
               // Tombol Coba Lagi
               const retryBtn = feedbackLayer.querySelector('#btn-p14-feedback-retry');
               retryBtn?.addEventListener('click', (ev) => {
-                ev.stopPropagation();
-                audioService.stop();
-                feedbackLayer.classList.remove('is-active');
-                feedbackLayer.innerHTML = '';
-                p14QuizOptionBtns.forEach((b) => b.classList.remove('is-correct', 'is-wrong'));
-              });
-
-              // Tombol Tutup (X)
-              const closeBtn = feedbackLayer.querySelector('#btn-p14-feedback-close');
-              closeBtn?.addEventListener('click', (ev) => {
                 ev.stopPropagation();
                 audioService.stop();
                 feedbackLayer.classList.remove('is-active');
@@ -384,7 +346,6 @@ function setupInteractions() {
     renderWrong,
     continueBtnId,
     retryBtnId,
-    closeBtnId,
     rightAudioText,
     wrongAudioText,
     endNoticeText
@@ -434,28 +395,18 @@ function setupInteractions() {
                 showTemporaryNotice(endNoticeText);
               }
             });
-
-            feedbackLayer.querySelector(closeBtnId)?.addEventListener('click', (ev) => {
-              ev.stopPropagation();
-              audioService.stop();
-              feedbackLayer.classList.remove('is-active');
-              feedbackLayer.innerHTML = '';
-            });
           } else {
             feedbackLayer.innerHTML = renderWrong(currentPage.assets);
             feedbackLayer.classList.add('is-active');
             audioService.speak(wrongAudioText);
 
-            const resetWrong = (ev) => {
+            feedbackLayer.querySelector(retryBtnId)?.addEventListener('click', (ev) => {
               ev.stopPropagation();
               audioService.stop();
               feedbackLayer.classList.remove('is-active');
               feedbackLayer.innerHTML = '';
               optionBtns.forEach((b) => b.classList.remove('is-correct', 'is-wrong'));
-            };
-
-            feedbackLayer.querySelector(retryBtnId)?.addEventListener('click', resetWrong);
-            feedbackLayer.querySelector(closeBtnId)?.addEventListener('click', resetWrong);
+            });
           }
         }, 450);
       });
@@ -475,7 +426,6 @@ function setupInteractions() {
     renderWrong: renderP22FeedbackWrongHTML,
     continueBtnId: '#btn-p22-feedback-continue',
     retryBtnId: '#btn-p22-feedback-retry',
-    closeBtnId: '#btn-p22-feedback-close',
     rightAudioText: 'Jawaban benar! Kamu luar biasa! Sinta, Naya, dan Danu membagi tugas dan saling membantu. Jika semua mau membantu dan bertanggung jawab, tujuan lebih mudah tercapai.',
     wrongAudioText: 'Jawaban belum tepat. Coba lagi, ya! Kerja sama bukan berarti bekerja sendiri-sendiri tanpa peduli pada teman. Ingat, dalam cerita mereka saling membantu dan membagi tugas.',
     endNoticeText: '🎉 Kuis Cerita 2 Soal 1 selesai! Halaman berikutnya segera hadir.'
@@ -494,7 +444,6 @@ function setupInteractions() {
     renderWrong: renderP23FeedbackWrongHTML,
     continueBtnId: '#btn-p23-feedback-continue',
     retryBtnId: '#btn-p23-feedback-retry',
-    closeBtnId: '#btn-p23-feedback-close',
     rightAudioText: 'Jawaban benar! Kamu luar biasa! Bebie adalah kearifan lokal berupa gotong royong menanam padi. Dengan bekerja bersama, panen lebih cepat selesai.',
     wrongAudioText: 'Jawaban belum tepat. Coba lagi, ya! Ingat tradisi Bebie. Masyarakat menanam padi bersama-sama agar panen cepat selesai.',
     endNoticeText: '🎉 Kuis Cerita 2 selesai! Halaman berikutnya segera hadir.'
