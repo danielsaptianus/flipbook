@@ -1193,7 +1193,7 @@ function renderPage15(data) {
   return `
     <article class="page-15-canvas page-canvas" data-page="${data.pageNumber}" aria-label="Halaman ${data.pageNumber}: ${title} - ${subtitle}">
       <!-- Layer 1: Background Langit Cerah Lembut -->
-      <img src="${assets.background}" alt="" class="layer layer-p15-bg" draggable="false" />
+      <img src="${assets.background}" alt="" class="layer layer-p15-bg" style="${getCanvaStyle('page15', 'background')}" draggable="false" />
 
       <!-- Layer 2: Efek Cahaya / Sinar Mentari -->
       <img src="${assets.matahari}" alt="" class="layer layer-p15-matahari" style="${getCanvaStyle('page15', 'matahari')}" draggable="false" />

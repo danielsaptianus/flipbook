@@ -574,6 +574,9 @@ export const canvaLayouts = {
   // HALAMAN 15 (TRANSISI: SAATNYA LANJUT KE CERITA 2)
   // ==========================================================
   page15: {
+    // Background Langit Biru Lembayung (Canva export dimensions 11.78 x 9.11)
+    background: { x: -0.44, y: -3.71, w: 11.78, h: 9.11, rotate: 0, zIndex: 1 },
+
     // Efek Cahaya / Sinar Mentari Lembut
     matahari: { x: 0.73, y: 0.98, w: 6.03, h: 6.03, rotate: 0, zIndex: 15 },
 
@@ -609,10 +612,10 @@ export const canvaLayouts = {
     bukuPeta: { x: 1.82, y: 4.00, w: 4.27, h: 3.33, rotate: 0, zIndex: 12 },
 
     // Judul Banner: Saatnya Lanjut
-    saatnyaLanjut: { x: 2.04, y: 0.42, w: 4.12, h: 0.75, rotate: 0, zIndex: 15 },
+    saatnyaLanjut: { x: 1.68, y: 0.16, w: 4.84, h: 1.28, rotate: 0, zIndex: 15 },
 
     // Subtitle Banner: Yuk Lanjut
-    yukLanjut: { x: 1.46, y: 1.37, w: 5.30, h: 0.58, rotate: 0, zIndex: 15 },
+    yukLanjut: { x: 1.10, y: 1.11, w: 6.02, h: 1.12, rotate: 0, zIndex: 15 },
   },
 
   // ==========================================================
@@ -620,23 +623,23 @@ export const canvaLayouts = {
   // ==========================================================
   page16: {
     // Judul Utama (Cerita 2: Satu Panggung, Banyak Budaya)
-    title: { x: 1.68, y: 0.07, w: 4.66, h: 3.10, rotate: 0, zIndex: 16 },
+    title: { x: 1.68, y: 0.07, w: 3.84, h: 2.49, rotate: 0, zIndex: 16 },
 
     // Awan-awan Atas
-    clouds: { x: 0.02, y: 0.00, w: 6.41, h: 3.07, rotate: 0, zIndex: 3 },
+    clouds: { x: 1.92, y: -0.12, w: 6.4, h: 3.07, rotate: 0, zIndex: 3 },
 
     // Burung-burung Terbang
-    birds: { x: 0.75, y: 1.00, w: 2.98, h: 1.95, rotate: 0, zIndex: 4 },
+    birds: { x: 0.11, y: 0.91, w: 2.97, h: 1.95, rotate: 0, zIndex: 4 },
 
     // Pohon Rindang Kanan
-    treeRight: { x: 6.36, y: 2.32, w: 3.32, h: 3.51, rotate: 0, zIndex: 5 },
+    treeRight: { x: 6.37, y: 2.33, w: 3.32, h: 3.51, rotate: 0, zIndex: 8 },
 
     // Hamparan Perbukitan Belakang
-    hamparan: { x: -0.20, y: 2.80, w: 8.38, h: 3.51, rotate: 0, zIndex: 6 },
+    hamparan: { x: -0.19, y: 2.86, w: 8.37, h: 3.51, rotate: 0, zIndex: 6 },
 
     // Rumah Adat Tengah, Kanan, dan Honai
-    houseCenter: { x: 2.16, y: 3.92, w: 2.09, h: 1.83, rotate: 0, zIndex: 7 },
-    houseRight: { x: 5.68, y: 4.32, w: 2.56, h: 2.07, rotate: 0, zIndex: 7 },
+    houseCenter: { x: 2.16, y: 3.92, w: 2.09, h: 1.83, rotate: 0, zIndex: 10 },
+    houseRight: { x: 5.68, y: 4.32, w: 2.56, h: 2.07, rotate: 0, zIndex: 10 },
     honai: { x: 0.88, y: 4.40, w: 1.45, h: 1.05, rotate: 0, zIndex: 7 },
 
     // Pohon Kiri
