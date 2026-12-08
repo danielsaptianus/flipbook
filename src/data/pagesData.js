@@ -937,5 +937,35 @@ export const pagesData = [
       { id: 'btn-back', action: 'back', icon: '/icons/back.svg', label: 'Halaman Sebelumnya' },
       { id: 'btn-next', action: 'next', icon: '/icons/next.svg', label: 'Halaman Berikutnya' }
     ]
+  },
+  {
+    id: 24,
+    pageNumber: 24,
+    type: 'content-page-24',
+    title: 'Saatnya Lanjut!',
+    subtitle: 'Yuk, Lanjut ke cerita berikutnya!',
+    bodyParagraphs: [
+      'Saatnya Lanjut! Yuk, Lanjut ke cerita berikutnya!'
+    ],
+    assets: {
+      background: '/pages/page-24/background.png',
+      awan: '/pages/page-24/awan.png',
+      pohonBesar: '/pages/page-24/pohon-besar.png',
+      jalan: '/pages/page-24/jalan.png',
+      pohonKecil: '/pages/page-24/pohon-kecil.png',
+      rumahKanan: '/pages/page-24/rumah-kanan.png',
+      genanganAir: '/pages/page-24/genangan-air.png',
+      burung: '/pages/page-24/burung.png',
+      buku: '/pages/page-24/buku.png',
+      daunBawah: '/pages/page-24/daun-bawah.png',
+      saatnyaLanjut: '/pages/page-24/saatnya-lanjut.png',
+      yukLanjut: '/pages/page-24/yuk-lanjut.png'
+    },
+    controls: [
+      { id: 'btn-audio', action: 'audio', icon: '/icons/audio.svg', label: 'Audio' },
+      { id: 'btn-home', action: 'home', icon: '/icons/home.svg', label: 'Beranda' },
+      { id: 'btn-back', action: 'back', icon: '/icons/back.svg', label: 'Halaman Sebelumnya' },
+      { id: 'btn-next', action: 'next', icon: '/icons/next.svg', label: 'Halaman Berikutnya' }
+    ]
   }
 ];

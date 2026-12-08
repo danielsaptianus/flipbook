@@ -70,6 +70,9 @@ export function renderPageHTML(pageData) {
   if (pageData.type === 'content-page-23') {
     return renderPage23(pageData);
   }
+  if (pageData.type === 'content-page-24') {
+    return renderPage24(pageData);
+  }
   return `<div class="page-canvas"><p>Halaman tidak ditemukan</p></div>`;
 }
 
@@ -1952,4 +1955,67 @@ export function renderP23FeedbackWrongHTML(assets) {
     closeId: 'btn-p23-feedback-close',
     isContinue: false
   });
+}
+
+function renderPage24(data) {
+  const { assets, controls, title, subtitle } = data;
+  const controlsHTML = renderControlsHTML(controls);
+
+  return `
+    <article class="page-24-canvas page-canvas" data-page="${data.pageNumber}" aria-label="Halaman ${data.pageNumber}: ${title} ${subtitle || ''}">
+      <!-- Layer 1: Background Langit Cerah, Cahaya Buku & Bukit -->
+      <img src="${assets.background}" alt="" class="layer layer-p24-bg" draggable="false" />
+
+      <!-- Layer 2: Awan Tipis Atas (Kiri & Kanan) -->
+      <img src="${assets.awan}" alt="" class="layer layer-p24-awan layer-p24-awan-left" style="${getCanvaStyle('page24', 'awanLeft')}" draggable="false" />
+      <img src="${assets.awan}" alt="" class="layer layer-p24-awan layer-p24-awan-right" style="${getCanvaStyle('page24', 'awanRight')}" draggable="false" />
+
+      <!-- Layer 3: Pohon Besar Kiri Belakang -->
+      <img src="${assets.pohonBesar}" alt="Pohon besar" class="layer layer-p24-pohon-besar" style="${getCanvaStyle('page24', 'pohonBesar')}" draggable="false" />
+
+      <!-- Layer 4: Jalan Setapak & Bukit Kuning -->
+      <img src="${assets.jalan}" alt="" class="layer layer-p24-jalan" style="${getCanvaStyle('page24', 'jalan')}" draggable="false" />
+
+      <!-- Layer 5: Pohon Kecil Kiri Depan -->
+      <img src="${assets.pohonKecil}" alt="Pohon rindang" class="layer layer-p24-pohon-kecil" style="${getCanvaStyle('page24', 'pohonKecil')}" draggable="false" />
+
+      <!-- Layer 6: Rumah Adat Bukit Kanan -->
+      <img src="${assets.rumahKanan}" alt="Rumah tradisional di bukit" class="layer layer-p24-rumah" style="${getCanvaStyle('page24', 'rumahKanan')}" draggable="false" />
+
+      <!-- Layer 7: Genangan Air & Daun Teratai -->
+      <img src="${assets.genanganAir}" alt="Kolam kecil dengan daun teratai" class="layer layer-p24-kolam" style="${getCanvaStyle('page24', 'genanganAir')}" draggable="false" />
+
+      <!-- Layer 8: Burung Terbang di Atas Cahaya Buku -->
+      <img src="${assets.burung}" alt="Kawanan burung terbang" class="layer layer-p24-burung" style="${getCanvaStyle('page24', 'burung')}" draggable="false" />
+
+      <!-- Layer 9: Buku Terbuka Bercahaya (Interaktif) -->
+      <div class="layer-p24-book-wrapper" style="${getCanvaStyle('page24', 'buku')}">
+        <img
+          src="${assets.buku}"
+          alt="Buku Cerita Selanjutnya"
+          class="layer-p24-buku"
+          id="btn-p24-buku"
+          draggable="false"
+        />
+      </div>
+
+      <!-- Layer 10: Semak & Dedaunan Pojok Bawah (Kiri & Kanan) -->
+      <img src="${assets.daunBawah}" alt="" class="layer layer-p24-daun" style="${getCanvaStyle('page24', 'daunBawahLeft')}" draggable="false" />
+      <img src="${assets.daunBawah}" alt="" class="layer layer-p24-daun" style="${getCanvaStyle('page24', 'daunBawahRight')}" draggable="false" />
+
+      <!-- Layer 11: Judul & Subjudul Banner -->
+      <img src="${assets.saatnyaLanjut}" alt="${title}" class="layer layer-p24-title" style="${getCanvaStyle('page24', 'saatnyaLanjut')}" draggable="false" />
+      <img src="${assets.yukLanjut}" alt="${subtitle}" class="layer layer-p24-subtitle" style="${getCanvaStyle('page24', 'yukLanjut')}" draggable="false" />
+
+      <!-- Layer 12: Tombol Navigasi Floating (Audio, Home, Back, Next) -->
+      <nav class="floating-nav-dock floating-nav-dock--p24" id="floating-nav-dock" aria-label="Navigasi Halaman">
+        ${controlsHTML}
+      </nav>
+
+      <!-- Layer 13: Lingkaran Nomor Halaman (Kanan Bawah) -->
+      <div class="page-number-badge" aria-label="Halaman ${data.pageNumber}">
+        <span>${data.pageNumber}</span>
+      </div>
+    </article>
+  `;
 }

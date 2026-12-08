@@ -181,7 +181,7 @@ export const canvaLayouts = {
     hills: { x: -1.05, y: 2.83, w: 12.83, h: 5.32, rotate: 0, zIndex: 5 },
 
     // Rumput Bunga Kiri & Kanan (Sama persis seperti halaman sebelumnya)
-    flowersLeft:  { x: -0.73, y: 4.67, w: 2.53, h: 0.72, rotate: 13, zIndex: 8 },
+    flowersLeft:  { x: -0.49, y: 4.80, w: 2.51, h: 0.72, rotate: 15, zIndex: 8 },
     flowersRight: { x: 6.22, y: 4.63, w: 2.53, h: 0.72, rotate: 13, flipH: true, zIndex: 8 },
 
     // Dedaunan Depan Bawah (Sama persis seperti halaman sebelumnya)
@@ -949,6 +949,44 @@ export const canvaLayouts = {
 
     // Rumput Bunga Aster Kiri & Kanan Bawah
     rumputBawah:    { x: -0.21, y: 7.08, w: 8.93, h: 0.94, rotate: 0, zIndex: 14 },
+  },
+
+  // ==========================================================
+  // HALAMAN 24 (TRANSISI: SAATNYA LANJUT KE CERITA 3)
+  // ==========================================================
+  page24: {
+    // Awan Kiri & Kanan Atas
+    awanLeft:       { x:  0.00, y: 0.29, w: 2.32, h: 1.59, rotate: 0, zIndex: 2 },
+    awanRight:      { x:  5.68, y: 0.14, w: 2.32, h: 1.59, rotate: 0, flipH: true, zIndex: 2 },
+
+    // Pohon Besar Kiri Belakang
+    pohonBesar:     { x: -0.19, y: 2.37, w: 1.75, h: 3.14, rotate: 0, zIndex: 4 },
+
+    // Jalan Setapak & Bukit Kuning
+    jalan:          { x:  0.00, y: 5.00, w: 8.00, h: 2.64, rotate: 0, zIndex: 5 },
+
+    // Pohon Kecil Kiri Depan
+    pohonKecil:     { x:  0.00, y: 3.62, w: 2.00, h: 2.39, rotate: 0, zIndex: 6 },
+
+    // Rumah Adat Bukit Kanan
+    rumahKanan:     { x:  6.37, y: 3.50, w: 1.64, h: 2.00, rotate: 0, zIndex: 6 },
+
+    // Genangan Air & Daun Teratai Kiri Bawah
+    genanganAir:    { x:  0.40, y: 5.70, w: 2.33, h: 0.82, rotate: 0, zIndex: 7 },
+
+    // Kawanan Burung Terbang di Atas Buku
+    burung:         { x:  2.55, y: 2.50, w: 3.05, h: 1.02, rotate: 0, zIndex: 8 },
+
+    // Buku Terbuka Bercahaya (Pusat Interaktif)
+    buku:           { x:  2.13, y: 4.00, w: 3.75, h: 2.07, rotate: 0, zIndex: 12 },
+
+    // Semak & Dedaunan Pojok Kiri & Kanan Bawah
+    daunBawahLeft:  { x: -0.20, y: 5.50, w: 2.75, h: 2.50, rotate: 0, flipH: true, zIndex: 14 },
+    daunBawahRight: { x:  5.13, y: 5.50, w: 2.89, h: 2.50, rotate: 0, zIndex: 14 },
+
+    // Judul & Subjudul Banner
+    saatnyaLanjut:  { x:  1.62, y: 0.61, w: 4.78, h: 1.25, rotate: 0, zIndex: 16 },
+    yukLanjut:      { x:  1.23, y: 1.70, w: 5.68, h: 0.72, rotate: 0, zIndex: 16 },
   },
 
   // ==========================================================

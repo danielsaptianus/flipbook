@@ -515,6 +515,21 @@ function setupInteractions() {
     });
   }
 
+  // Interactive Book Illustration on Page 24 (Saatnya Lanjut Cerita 3)
+  const p24Buku = stage.querySelector('#btn-p24-buku');
+  if (p24Buku) {
+    p24Buku.addEventListener('click', (e) => {
+      e.stopPropagation();
+      audioService.playClickSound();
+      if (currentPageIndex + 1 < pagesData.length) {
+        showTemporaryNotice('✨ Membuka lembaran Cerita 3...');
+        goToPage(currentPageIndex + 2, 'forward');
+      } else {
+        showTemporaryNotice('✨ Cerita 3 segera hadir!');
+      }
+    });
+  }
+
   // Interactive Button Cards on Page 4 (Kenali Tombol)
   const introBtns = stage.querySelectorAll('.p4-circle-btn');
   introBtns.forEach((btn) => {
@@ -605,6 +620,8 @@ function toggleAudioNarration(audioBtn) {
     textToRead = `Kuis Cerita 2. Soal satu. Manakah contoh kerja sama yang dilakukan Sinta, Naya, dan Danu dalam cerita? Pilihan A: Mengerjakan semua tugas sendiri. Pilihan B: Membagi tugas dan saling membantu menyelesaikan panggung. Pilihan C: Meninggalkan teman yang sedang kesulitan. Tekan salah satu pilihan jawabanmu.`;
   } else if (currentPage.type === 'content-page-23') {
     textToRead = `Kuis Cerita 2. Soal dua. Masyarakat Muara Enim, Sumatera Selatan, menanam padi bersama-sama dalam tradisi Bebie. Tujuan tradisi ini adalah ... Pilihan A: Agar tidak ada yang perlu bekerja. Pilihan B: Agar sawah tidak ditanami. Pilihan C: Agar proses panen lebih cepat selesai dan dirayakan dengan rasa syukur. Tekan salah satu pilihan jawabanmu.`;
+  } else if (currentPage.type === 'content-page-24') {
+    textToRead = `Saatnya lanjut! Yuk, lanjut ke cerita berikutnya! Ketuk gambar buku terbuka atau tombol lanjut untuk meneruskan petualangan.`;
   }
 
   isAudioSpeaking = true;

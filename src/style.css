@@ -2754,6 +2754,116 @@ body {
 }
 
 /* =========================================
+   PAGE 24 (TRANSISI: SAATNYA LANJUT CERITA 3)
+   ========================================= */
+.page-24-canvas {
+  position: relative;
+  overflow: hidden;
+}
+
+.layer-p24-bg {
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.layer-p24-awan {
+  z-index: 2;
+  pointer-events: none;
+}
+
+.layer-p24-awan-left {
+  animation: cloudFloat 18s ease-in-out infinite alternate;
+}
+
+.layer-p24-awan-right {
+  animation: cloudFloatMirrored 22s ease-in-out infinite alternate-reverse;
+}
+
+.layer-p24-pohon-besar {
+  z-index: 4;
+  pointer-events: none;
+  filter: drop-shadow(0 5px 12px rgba(0, 0, 0, 0.14));
+}
+
+.layer-p24-jalan {
+  z-index: 5;
+  pointer-events: none;
+  clip-path: inset(0 0 3px 0);
+}
+
+.layer-p24-pohon-kecil,
+.layer-p24-rumah {
+  z-index: 6;
+  pointer-events: none;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.15));
+}
+
+.layer-p24-kolam,
+.layer-p24-daun {
+  pointer-events: none;
+}
+
+.layer-p24-burung {
+  z-index: 8;
+  pointer-events: none;
+  animation: birdFlyGentle 9s ease-in-out infinite alternate;
+}
+
+.layer-p24-book-wrapper {
+  position: absolute;
+  z-index: 12;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.layer-p24-buku {
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+  filter: drop-shadow(0 10px 24px rgba(0, 0, 0, 0.22));
+  transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), filter 0.3s ease;
+  animation: bookFloat 4.5s ease-in-out infinite alternate;
+}
+
+.layer-p24-buku:hover {
+  transform: translateY(-6px) scale(1.03);
+  filter: drop-shadow(0 16px 32px rgba(245, 158, 11, 0.38));
+}
+
+.layer-p24-buku:active {
+  transform: scale(0.98);
+}
+
+.layer-p24-title,
+.layer-p24-subtitle {
+  z-index: 16;
+  pointer-events: none;
+  filter:
+    drop-shadow(2px 0 0 #ffffff)
+    drop-shadow(-2px 0 0 #ffffff)
+    drop-shadow(0 2px 0 #ffffff)
+    drop-shadow(0 -2px 0 #ffffff)
+    drop-shadow(1.5px 1.5px 0 #ffffff)
+    drop-shadow(-1.5px 1.5px 0 #ffffff)
+    drop-shadow(1.5px -1.5px 0 #ffffff)
+    drop-shadow(-1.5px -1.5px 0 #ffffff)
+    drop-shadow(0 4px 10px rgba(0, 0, 0, 0.14));
+}
+
+.floating-nav-dock--p24 {
+  bottom: 1.2%;
+  gap: clamp(6px, 1.4cqw, 14px);
+  z-index: 25;
+}
+
+/* =========================================
    MISI 01 POP-UP MODAL LAYER CLASSES
    ========================================= */
 .layer-p10-bg {
