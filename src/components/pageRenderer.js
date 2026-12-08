@@ -61,6 +61,9 @@ export function renderPageHTML(pageData) {
   if (pageData.type === 'content-page-20') {
     return renderPage20(pageData);
   }
+  if (pageData.type === 'content-page-21') {
+    return renderPage21(pageData);
+  }
   return `<div class="page-canvas"><p>Halaman tidak ditemukan</p></div>`;
 }
 
@@ -1574,6 +1577,62 @@ function renderPage20(data) {
 
       <!-- Layer 12: Tombol Navigasi Floating (Audio, Home, Back, Next) -->
       <nav class="floating-nav-dock floating-nav-dock--p20" id="floating-nav-dock" aria-label="Navigasi Halaman">
+        ${controlsHTML}
+      </nav>
+
+      <!-- Layer 13: Lingkaran Nomor Halaman (Kanan Bawah) -->
+      <div class="page-number-badge" aria-label="Halaman ${data.pageNumber}">
+        <span>${data.pageNumber}</span>
+      </div>
+    </article>
+  `;
+}
+
+function renderPage21(data) {
+  const { assets, controls, title, bodyParagraphs = [] } = data;
+  const controlsHTML = renderControlsHTML(controls);
+
+  return `
+    <article class="page-21-canvas page-canvas" data-page="${data.pageNumber}" aria-label="Halaman ${data.pageNumber}: ${title}">
+      <!-- Layer 1: Background Langit Pastel Cerah -->
+      <img src="${assets.background}" alt="" class="layer layer-p21-bg" draggable="false" />
+
+      <!-- Layer 2: Awan Tipis Langit Kiri Atas -->
+      <img src="${assets.awan}" alt="" class="layer layer-p21-awan" style="${getCanvaStyle('page21', 'awan')}" draggable="false" />
+
+      <!-- Layer 3: Hamparan Rumput & Semak Latar -->
+      <img src="${assets.hamparanRumput}" alt="" class="layer layer-p21-hamparan" style="${getCanvaStyle('page21', 'hamparanRumput')}" draggable="false" />
+
+      <!-- Layer 4: Gedung Sekolah & Bendera Kiri -->
+      <img src="${assets.sekolah}" alt="Gedung Sekolah" class="layer layer-p21-sekolah" style="${getCanvaStyle('page21', 'sekolah')}" draggable="false" />
+
+      <!-- Layer 5: Pohon Buah Kuning Rindang Kanan -->
+      <img src="${assets.pohon}" alt="Pohon rindang" class="layer layer-p21-pohon" style="${getCanvaStyle('page21', 'pohon')}" draggable="false" />
+
+      <!-- Layer 6: Bendera Hias Panggung -->
+      <img src="${assets.warnaWarni}" alt="" class="layer layer-p21-bunting" style="${getCanvaStyle('page21', 'warnaWarni')}" draggable="false" />
+
+      <!-- Layer 7: Guru & Penonton di Mading Kiri -->
+      <img src="${assets.mading}" alt="Guru dan siswa bertepuk tangan di depan mading" class="layer layer-p21-mading" style="${getCanvaStyle('page21', 'mading')}" draggable="false" />
+
+      <!-- Layer 8: Pertunjukan Tari Saman & 3 Sahabat -->
+      <img src="${assets.operaMini}" alt="Pertunjukan tari di panggung bersama Sinta, Naya, dan Danu" class="layer layer-p21-opera" style="${getCanvaStyle('page21', 'operaMini')}" draggable="false" />
+
+      <!-- Layer 9: Penonton Bertepuk Tangan Kanan -->
+      <img src="${assets.anak2Kanan}" alt="Siswi bertepuk tangan di kanan" class="layer layer-p21-anak-kanan" style="${getCanvaStyle('page21', 'anak2Kanan')}" draggable="false" />
+
+      <!-- Layer 10: Rumput Bunga Aster Bawah -->
+      <img src="${assets.rumputBawah}" alt="" class="layer layer-p21-rumput-bawah" style="${getCanvaStyle('page21', 'rumputBawah')}" draggable="false" />
+
+      <!-- Layer 11: Teks Narasi Cerita (Gambar Canva) -->
+      <img src="${assets.teksCerita}" alt="${bodyParagraphs.join(' ')}" class="layer layer-p21-story-text" style="${getCanvaStyle('page21', 'teksCerita')}" draggable="false" />
+      <div class="sr-only">
+        <h1>${title}</h1>
+        ${bodyParagraphs.map((p) => `<p>${p}</p>`).join('')}
+      </div>
+
+      <!-- Layer 12: Tombol Navigasi Floating (Audio, Home, Back, Next) -->
+      <nav class="floating-nav-dock floating-nav-dock--p21" id="floating-nav-dock" aria-label="Navigasi Halaman">
         ${controlsHTML}
       </nav>
 

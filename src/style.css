@@ -2557,6 +2557,93 @@ body {
 }
 
 /* =========================================
+   PAGE 21 (CERITA 2: PERTUNJUKAN DIMULAI)
+   ========================================= */
+.page-21-canvas {
+  position: relative;
+  overflow: hidden;
+}
+
+.layer-p21-bg {
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: bottom center;
+  z-index: 1;
+}
+
+.layer-p21-awan {
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0.4;
+  animation: cloudFloat 16s ease-in-out infinite alternate;
+}
+
+.layer-p21-hamparan {
+  pointer-events: none;
+  z-index: 4;
+}
+
+.layer-p21-sekolah {
+  pointer-events: none;
+  z-index: 5;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.14));
+}
+
+.layer-p21-pohon {
+  pointer-events: none;
+  z-index: 8;
+  filter: drop-shadow(0 5px 12px rgba(0, 0, 0, 0.16));
+}
+
+.layer-p21-bunting {
+  pointer-events: none;
+  z-index: 9;
+}
+
+.layer-p21-mading,
+.layer-p21-anak-kanan {
+  cursor: pointer;
+  filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.18));
+  transition: transform 0.28s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.layer-p21-mading:hover,
+.layer-p21-anak-kanan:hover {
+  transform: translateY(-3px) scale(1.02);
+}
+
+.layer-p21-opera {
+  z-index: 12;
+  cursor: pointer;
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.18));
+  transition: transform 0.28s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.layer-p21-opera:hover {
+  transform: translateY(-4px) scale(1.02);
+}
+
+.layer-p21-rumput-bawah {
+  pointer-events: none;
+  z-index: 18;
+}
+
+.layer-p21-story-text {
+  pointer-events: none;
+  z-index: 20;
+  filter: drop-shadow(0 3px 10px rgba(0, 0, 0, 0.1));
+}
+
+.floating-nav-dock--p21 {
+  bottom: 1.2%;
+  gap: clamp(6px, 1.4cqw, 14px);
+  z-index: 25;
+}
+
+/* =========================================
    MISI 01 POP-UP MODAL LAYER CLASSES
    ========================================= */
 .layer-p10-bg {

@@ -790,5 +790,39 @@ export const pagesData = [
       { id: 'btn-back', action: 'back', icon: '/icons/back.svg', label: 'Halaman Sebelumnya' },
       { id: 'btn-next', action: 'next', icon: '/icons/next.svg', label: 'Halaman Berikutnya' }
     ]
+  },
+  {
+    id: 21,
+    pageNumber: 21,
+    type: 'content-page-21',
+    title: 'Cerita 2: Pertunjukan Dimulai',
+    bodyParagraphs: [
+      'Pertunjukan dimulai. Penonton bertepuk tangan. Sinta, Naya, dan Danu merasa bangga.',
+      'Kerja sama bukan berarti semua mengerjakan hal yang sama. Kerja sama berarti membagi tugas dan saling membantu.'
+    ],
+    characters: [
+      { name: 'Sinta', role: 'Siswi (Jawa Tengah)' },
+      { name: 'Naya', role: 'Siswi (Jawa Barat)' },
+      { name: 'Danu', role: 'Siswa (Papua)' }
+    ],
+    assets: {
+      background: '/pages/page-21/background.png',
+      awan: '/pages/page-21/awan.png',
+      teksCerita: '/pages/page-21/teks-cerita.png',
+      hamparanRumput: '/pages/page-21/hamparan-rumput.png',
+      sekolah: '/pages/page-21/sekolah.png',
+      pohon: '/pages/page-21/pohon.png',
+      warnaWarni: '/pages/page-21/warna-warni.png',
+      mading: '/pages/page-21/mading.png',
+      operaMini: '/pages/page-21/opera-mini.png',
+      anak2Kanan: '/pages/page-21/anak-2-kanan.png',
+      rumputBawah: '/pages/page-21/rumput-bawah.png'
+    },
+    controls: [
+      { id: 'btn-audio', action: 'audio', icon: '/icons/audio.svg', label: 'Audio' },
+      { id: 'btn-home', action: 'home', icon: '/icons/home.svg', label: 'Beranda' },
+      { id: 'btn-back', action: 'back', icon: '/icons/back.svg', label: 'Halaman Sebelumnya' },
+      { id: 'btn-next', action: 'next', icon: '/icons/next.svg', label: 'Halaman Berikutnya' }
+    ]
   }
 ];

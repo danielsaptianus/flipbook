@@ -846,6 +846,41 @@ export const canvaLayouts = {
   },
 
   // ==========================================================
+  // HALAMAN 21 (CERITA 2: PERTUNJUKAN DIMULAI & GOTONG ROYONG)
+  // ==========================================================
+  page21: {
+    // Awan Tipis Langit Kiri Atas
+    awan:            { x: -0.35, y: 0.05, w: 5.70, h: 5.29, rotate: 0, zIndex: 2 },
+
+    // Hamparan Rumput & Semak Latar Belakang
+    hamparanRumput:  { x: -0.05, y: 4.50, w: 8.10, h: 3.55, rotate: 0, zIndex: 4 },
+
+    // Gedung Sekolah & Bendera Kiri
+    sekolah:         { x: -0.58, y: 3.80, w: 3.98, h: 2.55, rotate: 0, zIndex: 5 },
+
+    // Pohon Buah Kuning Rindang Kanan
+    pohon:           { x: 5.94,  y: 3.39, w: 3.40, h: 3.67, rotate: 0, zIndex: 8 },
+
+    // Untaian Bendera Hias Panggung
+    warnaWarni:      { x: 2.75,  y: 4.44, w: 5.52, h: 0.90, rotate: 0, zIndex: 9 },
+
+    // Guru & Siswa Menonton di Dekat Mading Kiri
+    mading:          { x: 0.21,  y: 4.83, w: 2.90, h: 2.26, rotate: 0, zIndex: 11 },
+
+    // Panggung Tari Saman & 3 Sahabat di Depan Panggung
+    operaMini:       { x: 2.84,  y: 3.93, w: 3.70, h: 3.96, rotate: 0, zIndex: 12 },
+
+    // Dua Siswi Bertepuk Tangan di Kanan
+    anak2Kanan:      { x: 6.18,  y: 5.76, w: 0.93, h: 1.23, rotate: 0, zIndex: 12 },
+
+    // Rerumputan Bunga Aster Putih Sepanjang Bawah
+    rumputBawah:     { x: -0.20, y: 7.08, w: 8.91, h: 0.94, rotate: 0, zIndex: 18 },
+
+    // Teks Cerita Narasi Utama (Gambar dari Canva)
+    teksCerita:      { x: 1.07,  y: 1.74, w: 5.88, h: 1.66, rotate: 0, zIndex: 20 },
+  },
+
+  // ==========================================================
   // MISI 01 / POP-UP MODAL (MISI 1: PEMECAHAN MASALAH)
   // ==========================================================
   mission01: {
