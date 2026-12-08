@@ -58,6 +58,9 @@ export function renderPageHTML(pageData) {
   if (pageData.type === 'content-page-19') {
     return renderPage19(pageData);
   }
+  if (pageData.type === 'content-page-20') {
+    return renderPage20(pageData);
+  }
   return `<div class="page-canvas"><p>Halaman tidak ditemukan</p></div>`;
 }
 
@@ -1515,6 +1518,66 @@ function renderPage19(data) {
       </nav>
 
       <!-- Layer 12: Lingkaran Nomor Halaman (Kanan Bawah) -->
+      <div class="page-number-badge" aria-label="Halaman ${data.pageNumber}">
+        <span>${data.pageNumber}</span>
+      </div>
+    </article>
+  `;
+}
+
+function renderPage20(data) {
+  const { assets, controls, title, bodyParagraphs = [] } = data;
+  const controlsHTML = renderControlsHTML(controls);
+
+  return `
+    <article class="page-20-canvas page-canvas" data-page="${data.pageNumber}" aria-label="Halaman ${data.pageNumber}: ${title}">
+      <!-- Layer 1: Background Langit Pastel Cerah -->
+      <img src="${assets.background}" alt="" class="layer layer-p20-bg" draggable="false" />
+
+      <!-- Layer 2: Awan Tipis Langit Kanan Atas -->
+      <img src="${assets.awan}" alt="" class="layer layer-p20-awan" style="${getCanvaStyle('page20', 'awan')}" draggable="false" />
+
+      <!-- Layer 3: Hamparan Rumput & Semak Latar -->
+      <img src="${assets.hamparanRumput}" alt="" class="layer layer-p20-hamparan" style="${getCanvaStyle('page20', 'hamparanRumput')}" draggable="false" />
+
+      <!-- Layer 4: Gedung Sekolah & Bendera Kiri -->
+      <img src="${assets.sekolah}" alt="Gedung Sekolah" class="layer layer-p20-sekolah" style="${getCanvaStyle('page20', 'sekolah')}" draggable="false" />
+
+      <!-- Layer 5: Kupu-kupu Kecil & Kucing di Belakang Pohon -->
+      <img src="${assets.kupuKupu}" alt="" class="layer layer-p20-kupu" style="${getCanvaStyle('page20', 'kupuKupu')}" draggable="false" />
+      <img src="${assets.kucing}" alt="Kucing oranye di balik pohon" class="layer layer-p20-kucing" style="${getCanvaStyle('page20', 'kucing')}" draggable="false" />
+
+      <!-- Layer 6: Pohon Buah Kuning Rindang Kanan -->
+      <img src="${assets.pohon}" alt="Pohon rindang" class="layer layer-p20-pohon" style="${getCanvaStyle('page20', 'pohon')}" draggable="false" />
+
+      <!-- Layer 7: Bendera Hias Panggung -->
+      <img src="${assets.warnaWarniOperaMini}" alt="" class="layer layer-p20-bunting" style="${getCanvaStyle('page20', 'warnaWarniOperaMini')}" draggable="false" />
+
+      <!-- Layer 8: Panggung Mini & Penari Tradisional -->
+      <img src="${assets.anak2OperaMini}" alt="Penari tradisional tampil di panggung mini" class="layer layer-p20-opera" style="${getCanvaStyle('page20', 'anak2OperaMini')}" draggable="false" />
+
+      <!-- Layer 9: Ibu Guru, Siswa Kiri, Mading & Siswa Kanan -->
+      <img src="${assets.ibuGuru}" alt="Ibu Guru bertepuk tangan bangga" class="layer layer-p20-guru" style="${getCanvaStyle('page20', 'ibuGuru')}" draggable="false" />
+      <img src="${assets.anak2Kiri}" alt="Teman-teman menonton di kiri" class="layer layer-p20-anak-kiri" style="${getCanvaStyle('page20', 'anak2Kiri')}" draggable="false" />
+      <img src="${assets.mading}" alt="Mading Satu Panggung Banyak Budaya bersama Sinta, Naya, dan Danu" class="layer layer-p20-mading" style="${getCanvaStyle('page20', 'mading')}" draggable="false" />
+      <img src="${assets.anak2Kanan}" alt="Teman-teman menonton di kanan" class="layer layer-p20-anak-kanan" style="${getCanvaStyle('page20', 'anak2Kanan')}" draggable="false" />
+
+      <!-- Layer 10: Rumput Bunga Aster Bawah -->
+      <img src="${assets.rumputBawah}" alt="" class="layer layer-p20-rumput-bawah" style="${getCanvaStyle('page20', 'rumputBawah')}" draggable="false" />
+
+      <!-- Layer 11: Teks Narasi Cerita (Gambar Canva) -->
+      <img src="${assets.teksCerita}" alt="${bodyParagraphs.join(' ')}" class="layer layer-p20-story-text" style="${getCanvaStyle('page20', 'teksCerita')}" draggable="false" />
+      <div class="sr-only">
+        <h1>${title}</h1>
+        ${bodyParagraphs.map((p) => `<p>${p}</p>`).join('')}
+      </div>
+
+      <!-- Layer 12: Tombol Navigasi Floating (Audio, Home, Back, Next) -->
+      <nav class="floating-nav-dock floating-nav-dock--p20" id="floating-nav-dock" aria-label="Navigasi Halaman">
+        ${controlsHTML}
+      </nav>
+
+      <!-- Layer 13: Lingkaran Nomor Halaman (Kanan Bawah) -->
       <div class="page-number-badge" aria-label="Halaman ${data.pageNumber}">
         <span>${data.pageNumber}</span>
       </div>

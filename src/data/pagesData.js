@@ -750,5 +750,45 @@ export const pagesData = [
       { id: 'btn-back', action: 'back', icon: '/icons/back.svg', label: 'Halaman Sebelumnya' },
       { id: 'btn-next', action: 'next', icon: '/icons/next.svg', label: 'Halaman Berikutnya' }
     ]
+  },
+  {
+    id: 20,
+    pageNumber: 20,
+    type: 'content-page-20',
+    title: 'Cerita 2: Panggung Budaya yang Indah',
+    bodyParagraphs: [
+      'Panggung mereka tampak indah. Ada Rumah Joglo, Rumah Julang Ngapak, dan Rumah Honai.',
+      'Sinta menaruh gambar nasi tumpeng. Nasi tumpeng adalah ungkapan rasa syukur masyarakat Jawa.',
+      'Naya menjelaskan pakaian adat Sunda. Danu menjelaskan pakaian dan Rumah Honai dari Papua.'
+    ],
+    characters: [
+      { name: 'Bu Guru', role: 'Pendidik' },
+      { name: 'Sinta', role: 'Siswi (Jawa Tengah)' },
+      { name: 'Naya', role: 'Siswi (Jawa Barat)' },
+      { name: 'Danu', role: 'Siswa (Papua)' }
+    ],
+    assets: {
+      background: '/pages/page-20/background.png',
+      awan: '/pages/page-20/awan.png',
+      teksCerita: '/pages/page-20/teks-cerita.png',
+      hamparanRumput: '/pages/page-20/hamparan-rumput.png',
+      sekolah: '/pages/page-20/sekolah.png',
+      kupuKupu: '/pages/page-20/kupu-kupu.png',
+      kucing: '/pages/page-20/kucing.png',
+      pohon: '/pages/page-20/pohon.png',
+      warnaWarniOperaMini: '/pages/page-20/warna-warni-opera-mini.png',
+      anak2OperaMini: '/pages/page-20/anak-2-opera-mini.png',
+      ibuGuru: '/pages/page-20/ibu-guru.png',
+      anak2Kiri: '/pages/page-20/anak-2-kiri.png',
+      mading: '/pages/page-20/mading.png',
+      anak2Kanan: '/pages/page-20/anak-2-kanan.png',
+      rumputBawah: '/pages/page-20/rumput-bawah.png'
+    },
+    controls: [
+      { id: 'btn-audio', action: 'audio', icon: '/icons/audio.svg', label: 'Audio' },
+      { id: 'btn-home', action: 'home', icon: '/icons/home.svg', label: 'Beranda' },
+      { id: 'btn-back', action: 'back', icon: '/icons/back.svg', label: 'Halaman Sebelumnya' },
+      { id: 'btn-next', action: 'next', icon: '/icons/next.svg', label: 'Halaman Berikutnya' }
+    ]
   }
 ];

@@ -801,6 +801,51 @@ export const canvaLayouts = {
   },
 
   // ==========================================================
+  // HALAMAN 20 (CERITA 2: PERTUNJUKAN BUDAYA INDAH)
+  // ==========================================================
+  page20: {
+    // Awan Tipis Langit Kanan Atas
+    awan:                 { x: 2.35,  y: -0.55, w: 5.70, h: 5.29, rotate: 0, zIndex: 2 },
+
+    // Hamparan Rumput & Semak Latar Belakang
+    hamparanRumput:       { x: -0.37, y: 4.30,  w: 8.40, h: 3.70, rotate: 0, zIndex: 4 },
+
+    // Gedung Sekolah & Bendera Kiri
+    sekolah:              { x: -0.60, y: 3.93,  w: 3.98, h: 2.55, rotate: 0, zIndex: 5 },
+
+    // Kupu-kupu Kecil di Atas Atap Sekolah
+    kupuKupu:             { x: 1.31,  y: 3.72,  w: 1.36, h: 0.14, rotate: 0, zIndex: 7 },
+
+    // Kucing Oranye di Belakang Batang Pohon Kanan
+    kucing:               { x: 6.88,  y: 5.50,  w: 0.72, h: 0.57, rotate: 0, zIndex: 7 },
+
+    // Pohon Buah Kuning Rindang Kanan
+    pohon:                { x: 5.85,  y: 3.26,  w: 3.11, h: 3.36, rotate: 0, zIndex: 8 },
+
+    // Untaian Bendera Panggung & Pohon
+    warnaWarniOperaMini:  { x: 2.75,  y: 4.44,  w: 5.52, h: 0.90, rotate: 0, zIndex: 9 },
+
+    // Panggung Budaya & 2 Penari Tradisional
+    anak2OperaMini:       { x: 3.17,  y: 3.93,  w: 2.82, h: 2.72, rotate: 0, zIndex: 10 },
+
+    // Ibu Guru Bertepuk Tangan & 2 Anak Kiri
+    ibuGuru:              { x: 5.62,  y: 4.86,  w: 0.42, h: 1.32, rotate: 0, zIndex: 11 },
+    anak2Kiri:            { x: 0.28,  y: 5.69,  w: 0.76, h: 0.86, rotate: 0, zIndex: 11 },
+
+    // Mading "SATU PANGGUNG BANYAK BUDAYA" & 3 Sahabat
+    mading:               { x: 1.16,  y: 5.28,  w: 2.37, h: 1.96, rotate: 0, zIndex: 12 },
+
+    // 2 Anak Kanan di Dekat Pohon
+    anak2Kanan:           { x: 6.12,  y: 5.71,  w: 0.84, h: 1.06, rotate: 0, zIndex: 12 },
+
+    // Rerumputan Bunga Aster Putih Sepanjang Bawah
+    rumputBawah:          { x: -0.20, y: 7.08,  w: 8.91, h: 0.94, rotate: 0, zIndex: 18 },
+
+    // Teks Cerita Narasi Utama (Gambar dari Canva)
+    teksCerita:           { x: 0.88,  y: 1.79,  w: 6.25, h: 2.22, rotate: 0, zIndex: 20 },
+  },
+
+  // ==========================================================
   // MISI 01 / POP-UP MODAL (MISI 1: PEMECAHAN MASALAH)
   // ==========================================================
   mission01: {
