@@ -530,6 +530,26 @@ function setupInteractions() {
     });
   }
 
+  // Interactive Characters on Page 25 (Warisan yang Harus Dijaga)
+  const p25Chars = stage.querySelectorAll('.layer-p25-char');
+  if (p25Chars.length > 0) {
+    const greetings = {
+      Naya: 'Halo, aku Naya dari Jawa Barat!',
+      Rafi: 'Halo, aku Rafi dari Sumatera Barat!',
+      Sinta: 'Halo, aku Sinta dari Jawa Tengah!',
+      Danu: 'Halo, aku Danu dari Papua!'
+    };
+    p25Chars.forEach((charEl) => {
+      charEl.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const name = charEl.dataset.char;
+        const msg = greetings[name] || `Halo, aku ${name}!`;
+        showTemporaryNotice(`👋 ${msg}`);
+        audioService.speak(msg);
+      });
+    });
+  }
+
   // Interactive Button Cards on Page 4 (Kenali Tombol)
   const introBtns = stage.querySelectorAll('.p4-circle-btn');
   introBtns.forEach((btn) => {
@@ -622,6 +642,8 @@ function toggleAudioNarration(audioBtn) {
     textToRead = `Kuis Cerita 2. Soal dua. Masyarakat Muara Enim, Sumatera Selatan, menanam padi bersama-sama dalam tradisi Bebie. Tujuan tradisi ini adalah ... Pilihan A: Agar tidak ada yang perlu bekerja. Pilihan B: Agar sawah tidak ditanami. Pilihan C: Agar proses panen lebih cepat selesai dan dirayakan dengan rasa syukur. Tekan salah satu pilihan jawabanmu.`;
   } else if (currentPage.type === 'content-page-24') {
     textToRead = `Saatnya lanjut! Yuk, lanjut ke cerita berikutnya! Ketuk gambar buku terbuka atau tombol lanjut untuk meneruskan petualangan.`;
+  } else if (currentPage.type === 'content-page-25') {
+    textToRead = `Cerita 3. Warisan yang Harus Dijaga! Bersama Naya dari Jawa Barat, Rafi dari Sumatera Barat, Sinta dari Jawa Tengah, dan Danu dari Papua.`;
   }
 
   isAudioSpeaking = true;

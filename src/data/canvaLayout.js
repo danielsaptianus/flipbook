@@ -182,7 +182,7 @@ export const canvaLayouts = {
 
     // Rumput Bunga Kiri & Kanan (Sama persis seperti halaman sebelumnya)
     flowersLeft:  { x: -0.49, y: 4.80, w: 2.51, h: 0.72, rotate: 15, zIndex: 8 },
-    flowersRight: { x: 6.22, y: 4.63, w: 2.53, h: 0.72, rotate: 13, flipH: true, zIndex: 8 },
+    flowersRight: { x: 6.23, y: 4.95, w: 2.53, h: 0.72, rotate: 13, flipH: true, zIndex: 8 },
 
     // Dedaunan Depan Bawah (Sama persis seperti halaman sebelumnya)
     foliage: { x: -0.05, y: 5.41, w: 8.19, h: 3.48, rotate: 0, zIndex: 9 },
@@ -209,7 +209,7 @@ export const canvaLayouts = {
 
     // Rumah Adat di Atas Bukit (Kiri ke Kanan)
     houseGadang: { x: 0.00, y: 3.50, w: 2.10, h: 1.24, rotate: 0, zIndex: 5 },
-    houseHonai:  { x: 2.30, y: 3.65, w: 1.30, h: 1.03, rotate: 0, zIndex: 5 },
+    houseHonai:  { x: 2.30, y: 3.65, w: 1.30, h: 1.03, rotate: 0, zIndex: 4 },
     houseJulang: { x: 4.90, y: 2.75, w: 1.55, h: 1.35, rotate: 0, zIndex: 5 },
     houseJateng: { x: 6.21, y: 2.82, w: 2.32, h: 1.12, rotate: 0, zIndex: 5 },
 
@@ -987,6 +987,82 @@ export const canvaLayouts = {
     // Judul & Subjudul Banner
     saatnyaLanjut:  { x:  1.62, y: 0.61, w: 4.78, h: 1.25, rotate: 0, zIndex: 16 },
     yukLanjut:      { x:  1.23, y: 1.70, w: 5.68, h: 0.72, rotate: 0, zIndex: 16 },
+  },
+
+  // ==========================================================
+  // HALAMAN 24 (TRANSISI: SAATNYA LANJUT KE CERITA 3)
+  // ==========================================================
+  page24: {
+    // Awan Kiri & Kanan Atas
+    awanLeft:       { x:  0.00, y: 0.29, w: 2.32, h: 1.59, rotate: 0, zIndex: 2 },
+    awanRight:      { x:  5.68, y: 0.14, w: 2.32, h: 1.59, rotate: 0, flipH: true, zIndex: 2 },
+
+    // Pohon Besar Kiri Belakang
+    pohonBesar:     { x: -0.19, y: 2.37, w: 1.75, h: 3.14, rotate: 0, zIndex: 4 },
+
+    // Jalan Setapak & Bukit Kuning
+    jalan:          { x:  0.00, y: 5.00, w: 8.00, h: 2.64, rotate: 0, zIndex: 5 },
+
+    // Pohon Kecil Kiri Depan
+    pohonKecil:     { x:  0.00, y: 3.62, w: 2.00, h: 2.39, rotate: 0, zIndex: 6 },
+
+    // Rumah Adat Bukit Kanan
+    rumahKanan:     { x:  6.37, y: 3.50, w: 1.64, h: 2.00, rotate: 0, zIndex: 6 },
+
+    // Genangan Air & Daun Teratai Kiri Bawah
+    genanganAir:    { x:  0.40, y: 5.70, w: 2.33, h: 0.82, rotate: 0, zIndex: 7 },
+
+    // Kawanan Burung Terbang di Atas Buku
+    burung:         { x:  2.55, y: 2.50, w: 3.05, h: 1.02, rotate: 0, zIndex: 8 },
+
+    // Buku Terbuka Bercahaya (Pusat Interaktif)
+    buku:           { x:  2.13, y: 4.00, w: 3.75, h: 2.07, rotate: 0, zIndex: 12 },
+
+    // Semak & Dedaunan Pojok Kiri & Kanan Bawah
+    daunBawahLeft:  { x: -0.20, y: 5.50, w: 2.75, h: 2.50, rotate: 0, flipH: true, zIndex: 14 },
+    daunBawahRight: { x:  5.13, y: 5.50, w: 2.89, h: 2.50, rotate: 0, zIndex: 14 },
+
+    // Judul & Subjudul Banner
+    saatnyaLanjut:  { x:  1.62, y: 0.61, w: 4.78, h: 1.25, rotate: 0, zIndex: 16 },
+    yukLanjut:      { x:  1.23, y: 1.70, w: 5.68, h: 0.72, rotate: 0, zIndex: 16 },
+  },
+
+  // ==========================================================
+  // HALAMAN 25 (CERITA 3: WARISAN YANG HARUS DIJAGA)
+  // ==========================================================
+  page25: {
+    // Awan Kiri & Kanan Atas
+    awanLeft:       { x: -0.10, y: 0.05, w: 4.14, h: 1.61, rotate: 0, flipH: true, zIndex: 2 },
+    awanRight:      { x:  3.96, y: 0.05, w: 4.14, h: 1.61, rotate: 0, zIndex: 2 },
+
+    // Rumah Adat Belakang (Kiri, Gadang, Honai, Kanan)
+    gadang:         { x:  1.02, y: 3.32, w: 2.34, h: 2.89, rotate: 0, zIndex: 4 },
+    rumahKiri:      { x: -0.25, y: 4.02, w: 3.21, h: 1.72, rotate: 0, zIndex: 5 },
+    pohon:          { x: -0.45, y: 2.82, w: 2.60, h: 3.08, rotate: 0, zIndex: 6 },
+    honai:          { x:  4.35, y: 3.90, w: 2.58, h: 2.05, rotate: 0, zIndex: 5 },
+    rumahKanan:     { x:  5.80, y: 3.55, w: 2.78, h: 2.44, rotate: 0, zIndex: 5 },
+
+    // Hamparan Padang Rumput Hijau
+    hamparanRumput: { x: -0.29, y: 5.20, w: 8.57, h: 2.96, rotate: 0, zIndex: 9 },
+
+    // 4 Segmen Pagar Kayu Bawah (tumpuk tiang ujung merata tanpa celah)
+    pagar1:         { x: -0.09, y: 6.86, w: 2.71, h: 1.44, rotate: 0, zIndex: 14 },
+    pagar2:         { x:  2.45, y: 6.86, w: 2.71, h: 1.44, rotate: 0, zIndex: 14 },
+    pagar3:         { x:  4.99, y: 6.86, w: 2.71, h: 1.44, rotate: 0, zIndex: 14 },
+    pagar4:         { x:  7.53, y: 6.86, w: 2.71, h: 1.44, rotate: 0, zIndex: 14 },
+
+    // 4 Tokoh Sahabat Nusantara (Naya, Rafi, Sinta, Danu)
+    charNaya:       { x:  0.69, y: 4.02, w: 1.60, h: 3.52, rotate: 0, zIndex: 15 },
+    charRafi:       { x:  2.42, y: 3.80, w: 1.51, h: 3.84, rotate: 0, zIndex: 15 },
+    charSinta:      { x:  4.06, y: 3.99, w: 1.57, h: 3.46, rotate: 0, zIndex: 15 },
+    charDanu:       { x:  5.52, y: 3.60, w: 1.80, h: 3.84, rotate: 0, zIndex: 15 },
+
+    // Kupu-kupu Kiri & Kanan Atas
+    kupuLeft:       { x:  0.04, y: 1.01, w: 1.53, h: 1.56, rotate: 0, zIndex: 16 },
+    kupuRight:      { x:  6.40, y: 1.01, w: 1.53, h: 1.56, rotate: 0, flipH: true, zIndex: 16 },
+
+    // Judul Utama: WARISAN YANG HARUS DIJAGA
+    warisanTitle:   { x:  1.44, y: 0.80, w: 5.20, h: 2.06, rotate: 0, zIndex: 18 },
   },
 
   // ==========================================================

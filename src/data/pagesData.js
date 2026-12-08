@@ -967,5 +967,44 @@ export const pagesData = [
       { id: 'btn-back', action: 'back', icon: '/icons/back.svg', label: 'Halaman Sebelumnya' },
       { id: 'btn-next', action: 'next', icon: '/icons/next.svg', label: 'Halaman Berikutnya' }
     ]
+  },
+  {
+    id: 25,
+    pageNumber: 25,
+    type: 'content-page-25',
+    title: 'Cerita 3: Warisan yang Harus Dijaga',
+    subtitle: 'Warisan Budaya Indonesia',
+    characters: [
+      { name: 'Naya', origin: 'Jawa Barat' },
+      { name: 'Rafi', origin: 'Sumatera Barat' },
+      { name: 'Sinta', origin: 'Jawa Tengah' },
+      { name: 'Danu', origin: 'Papua' }
+    ],
+    bodyParagraphs: [
+      'Warisan yang Harus Dijaga! Bersama Naya dari Jawa Barat, Rafi dari Sumatera Barat, Sinta dari Jawa Tengah, dan Danu dari Papua.'
+    ],
+    assets: {
+      background: '/pages/page-25/background.png',
+      awan: '/pages/page-25/awan.png',
+      pohon: '/pages/page-25/pohon.png',
+      rumahKiri: '/pages/page-25/rumah-kiri.png',
+      gadang: '/pages/page-25/gadang.png',
+      honai: '/pages/page-25/honai.png',
+      rumahKanan: '/pages/page-25/rumah-kanan.png',
+      hamparanRumput: '/pages/page-25/hamparan-rumput.png',
+      pagar: '/pages/page-25/pagar.png',
+      charNaya: '/pages/page-25/naya.png',
+      charRafi: '/pages/page-25/rafi.png',
+      charSinta: '/pages/page-25/sinta.png',
+      charDanu: '/pages/page-25/danu.png',
+      kupu: '/pages/page-25/kupu.png',
+      warisanTitle: '/pages/page-25/warisan.png'
+    },
+    controls: [
+      { id: 'btn-audio', action: 'audio', icon: '/icons/audio.svg', label: 'Audio' },
+      { id: 'btn-home', action: 'home', icon: '/icons/home.svg', label: 'Beranda' },
+      { id: 'btn-back', action: 'back', icon: '/icons/back.svg', label: 'Halaman Sebelumnya' },
+      { id: 'btn-next', action: 'next', icon: '/icons/next.svg', label: 'Halaman Berikutnya' }
+    ]
   }
 ];

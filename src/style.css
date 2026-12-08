@@ -2864,6 +2864,105 @@ body {
 }
 
 /* =========================================
+   PAGE 25 (CERITA 3: WARISAN YANG HARUS DIJAGA)
+   ========================================= */
+.page-25-canvas {
+  position: relative;
+  overflow: hidden;
+}
+
+.layer-p25-bg {
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.layer-p25-awan {
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0.72;
+  filter: brightness(1.38) saturate(0.75);
+}
+
+.layer-p25-awan-left {
+  animation: cloudFloatMirrored 18s ease-in-out infinite alternate;
+}
+
+.layer-p25-awan-right {
+  animation: cloudFloat 22s ease-in-out infinite alternate-reverse;
+}
+
+.layer-p25-house,
+.layer-p25-pohon {
+  pointer-events: none;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.15));
+}
+
+.layer-p25-hamparan,
+.layer-p25-pagar {
+  pointer-events: none;
+}
+
+.layer-p25-char {
+  z-index: 15;
+  cursor: pointer;
+  filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.2));
+  transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), filter 0.3s ease;
+}
+
+.layer-p25-char:hover {
+  transform: translateY(-8px) scale(1.03);
+  filter: drop-shadow(0 14px 24px rgba(0, 0, 0, 0.28));
+}
+
+.layer-p25-kupu {
+  z-index: 16;
+  pointer-events: none;
+}
+
+.layer-p25-kupu-left {
+  animation: bookFloat 5s ease-in-out infinite alternate;
+}
+
+.layer-p25-kupu-right {
+  animation: kupuFloatMirrored 5.5s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes kupuFloatMirrored {
+  0% {
+    transform: scaleX(-1) translateY(0px);
+  }
+  100% {
+    transform: scaleX(-1) translateY(-6px);
+  }
+}
+
+.layer-p25-title {
+  z-index: 18;
+  pointer-events: none;
+  filter:
+    drop-shadow(3px 0 0 #ffffff)
+    drop-shadow(-3px 0 0 #ffffff)
+    drop-shadow(0 3px 0 #ffffff)
+    drop-shadow(0 -3px 0 #ffffff)
+    drop-shadow(2px 2px 0 #ffffff)
+    drop-shadow(-2px 2px 0 #ffffff)
+    drop-shadow(2px -2px 0 #ffffff)
+    drop-shadow(-2px -2px 0 #ffffff)
+    drop-shadow(0 5px 12px rgba(0, 0, 0, 0.14));
+}
+
+.floating-nav-dock--p25 {
+  bottom: 1.2%;
+  gap: clamp(6px, 1.4cqw, 14px);
+  z-index: 25;
+}
+
+/* =========================================
    MISI 01 POP-UP MODAL LAYER CLASSES
    ========================================= */
 .layer-p10-bg {
