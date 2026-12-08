@@ -26,9 +26,16 @@ document.addEventListener('DOMContentLoaded', () => {
     if (e.key === 'ArrowRight' || e.key === 'PageDown') {
       const currentPage = pagesData[currentPageIndex];
       if (currentPage?.hasMission && currentPage?.missionId) {
-        openMissionModal(currentPage.missionId);
-      } else if (currentPageIndex < pagesData.length - 1) {
+        const answer = quizService.getAnswer(currentPage.missionId);
+        if (!answer || !answer.isCorrect) {
+          openMissionModal(currentPage.missionId);
+          return;
+        }
+      }
+      if (currentPageIndex < pagesData.length - 1) {
         goToPage(currentPageIndex + 2, 'forward');
+      } else {
+        showTemporaryNotice('Halaman berikutnya segera hadir!');
       }
     } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
       if (currentPageIndex > 0) {
@@ -747,8 +754,14 @@ function openMissionModal(missionId = 'misi-01') {
             continueBtn?.addEventListener('click', (ev) => {
               ev.stopPropagation();
               closeModal();
-              showTemporaryNotice('🎉 Hebat! Kamu telah menyelesaikan Misi 1!');
-              goToPage(10, 'forward');
+              const targetPage = missionData.nextPage || (missionData.triggerPage ? missionData.triggerPage + 1 : currentPageIndex + 2);
+              const missionNum = missionData.missionNumber || '';
+              if (targetPage <= pagesData.length) {
+                showTemporaryNotice(`🎉 Hebat! Kamu telah menyelesaikan Misi ${missionNum}!`);
+                goToPage(targetPage, 'forward');
+              } else {
+                showTemporaryNotice(`🎉 Hebat! Kamu telah menyelesaikan Misi ${missionNum}! Halaman berikutnya segera hadir!`);
+              }
             });
           }
         }, 650);

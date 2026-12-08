@@ -823,11 +823,65 @@ export const canvaLayouts = {
 
     // Tombol Interaktif "Coba Lagi"
     retryBtn: { x: 1.30, y: 5.69, w: 5.34, h: 0.91, rotate: 0, zIndex: 20 },
+  },
+
+  // ==========================================================
+  // MISI 02 / POP-UP MODAL (MISI 2: KERJA SAMA - TRADISI BEBIE)
+  // ==========================================================
+  mission02: {
+    // Hiasan Bendera Segitiga Atas Kiri & Kanan
+    warnaWarniLeft:  { x: -0.71, y: -0.05, w: 4.96, h: 1.29, rotate: 0, zIndex: 3 },
+    warnaWarniRight: { x: 4.11,  y: -0.11, w: 4.96, h: 1.29, rotate: 0, zIndex: 3 },
+
+    // Dedaunan Hias Kiri Atas & Kanan Atas
+    foliageTopLeft:  { x: -0.03, y: 0.00,  w: 1.68, h: 1.40, rotate: 0, zIndex: 12 },
+    foliageTopRight: { x: 6.41,  y: -0.03, w: 1.75, h: 1.46, rotate: 0, flipH: true, zIndex: 12 },
+
+    // Hamparan Bukit Hijau
+    hamparanBukit:   { x: -0.20, y: 5.75,  w: 8.66, h: 3.39, rotate: 0, zIndex: 4 },
+
+    // Pohon Rindang & Ayunan Kiri
+    pohon:           { x: -0.10, y: 3.42,  w: 2.38, h: 2.93, rotate: 0, zIndex: 5 },
+
+    // Bebatuan & Bunga
+    batu:            { x: 0.06,  y: 5.89,  w: 1.54, h: 0.53, rotate: 0, zIndex: 6 },
+    bungaLeft:       { x: 1.76,  y: 5.25,  w: 0.34, h: 0.48, rotate: 0, zIndex: 6 },
+    bungaRight:      { x: 7.59,  y: 5.79,  w: 0.42, h: 0.58, rotate: 0, zIndex: 6 },
+
+    // Pagar Kayu Bawah (4 segmen berjajar)
+    fence1:          { x: -0.07, y: 6.36,  w: 2.28, h: 1.64, rotate: 0, zIndex: 7 },
+    fence2:          { x: 1.98,  y: 6.46,  w: 2.20, h: 1.58, rotate: 0, zIndex: 7 },
+    fence3:          { x: 3.95,  y: 6.48,  w: 2.20, h: 1.58, rotate: 0, zIndex: 7 },
+    fence4:          { x: 5.85,  y: 6.51,  w: 2.15, h: 1.55, rotate: 0, flipH: true, zIndex: 7 },
+
+    // Semak Rumput Berbunga Kuning Bawah
+    rumput1:         { x: -0.12, y: 6.45,  w: 2.53, h: 2.53, rotate: 0, zIndex: 8 },
+    rumput2:         { x: 1.75,  y: 6.55,  w: 2.30, h: 2.30, rotate: 0, zIndex: 8 },
+    rumput3:         { x: 4.05,  y: 6.55,  w: 2.30, h: 2.30, rotate: 0, flipH: true, zIndex: 8 },
+    rumput4:         { x: 5.72,  y: 6.45,  w: 2.53, h: 2.53, rotate: 0, flipH: true, zIndex: 8 },
+
+    // Badge Judul MISI
+    misi:            { x: 3.08,  y: 0.62,  w: 2.19, h: 0.90, rotate: 0, zIndex: 15 },
+
+    // Banner Pengantar Masalah (Bintang Ungu)
+    teksBintang:     { x: 1.24,  y: 1.56,  w: 5.62, h: 0.99, rotate: 0, zIndex: 14 },
+
+    // Kartu Pertanyaan Ungu
+    questionCard:    { x: 2.04,  y: 2.56,  w: 4.02, h: 1.64, rotate: 0, zIndex: 13 },
+
+    // Kartu Putih Pilihan Jawaban
+    answerCard:      { x: 1.20,  y: 4.15,  w: 5.44, h: 2.99, rotate: 0, zIndex: 12 },
+
+    // Tombol Pilihan Jawaban Interaktif (PNG A, B, C)
+    optionA:         { x: 2.06,  y: 4.83,  w: 4.14, h: 0.56, rotate: 0, zIndex: 25 },
+    optionB:         { x: 2.06,  y: 5.45,  w: 4.14, h: 0.41, rotate: 0, zIndex: 25 },
+    optionC:         { x: 2.04,  y: 5.86,  w: 4.16, h: 0.56, rotate: 0, zIndex: 25 },
   }
 };
 
 
 canvaLayouts.misi01 = canvaLayouts.mission01;
+canvaLayouts.misi02 = canvaLayouts.mission02;
 
 /**
  * Helper untuk mengonversi data Canva { x, y, w, h, rotate, flipH, zIndex } ke inline CSS style

@@ -688,6 +688,8 @@ export const pagesData = [
       { name: 'Naya', role: 'Siswi (Jawa Barat)' },
       { name: 'Danu', role: 'Siswa (Papua)' }
     ],
+    hasMission: true,
+    missionId: 'misi-02',
     assets: {
       background: '/pages/page-18/background.png',
       warnaWarni: '/pages/page-18/warna-warni.png',
