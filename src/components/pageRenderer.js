@@ -64,6 +64,9 @@ export function renderPageHTML(pageData) {
   if (pageData.type === 'content-page-21') {
     return renderPage21(pageData);
   }
+  if (pageData.type === 'content-page-22') {
+    return renderPage22(pageData);
+  }
   return `<div class="page-canvas"><p>Halaman tidak ditemukan</p></div>`;
 }
 
@@ -1641,5 +1644,182 @@ function renderPage21(data) {
         <span>${data.pageNumber}</span>
       </div>
     </article>
+  `;
+}
+
+function renderPage22(data) {
+  const { assets, controls, title, subtitle, question } = data;
+  const controlsHTML = renderControlsHTML(controls);
+
+  return `
+    <article class="page-22-canvas page-canvas" data-page="${data.pageNumber}" aria-label="Halaman ${data.pageNumber}: ${title} ${subtitle || ''}">
+      <!-- Layer 1: Background Langit Ungu Lembut -->
+      <img src="${assets.background}" alt="" class="layer layer-p22-bg" draggable="false" />
+
+      <!-- Layer 2: Gedung Sekolah & Bendera Kiri -->
+      <img src="${assets.sekolah}" alt="Gedung Sekolah" class="layer layer-p22-sekolah" style="${getCanvaStyle('page22', 'sekolah')}" draggable="false" />
+
+      <!-- Layer 3: Hamparan Rumput & Semak Latar -->
+      <img src="${assets.hamparanRumput}" alt="" class="layer layer-p22-hamparan" style="${getCanvaStyle('page22', 'hamparanRumput')}" draggable="false" />
+
+      <!-- Layer 4: Pohon Buah Kuning Rindang Kanan -->
+      <img src="${assets.pohon}" alt="Pohon rindang" class="layer layer-p22-pohon" style="${getCanvaStyle('page22', 'pohon')}" draggable="false" />
+
+      <!-- Layer 5: Kartu Template Soal & Pilihan Kuis -->
+      <img src="${assets.kuisCard}" alt="${title} ${subtitle || ''} - ${question}" class="layer layer-p22-card" style="${getCanvaStyle('page22', 'kuisCard')}" draggable="false" />
+
+      <!-- Layer 6: Tombol Interaktif Pilihan Jawaban A, B, C -->
+      <div class="p22-quiz-options-container">
+        <button
+          type="button"
+          class="p22-quiz-option-btn p22-quiz-option-btn--a"
+          data-key="A"
+          style="${getCanvaStyle('page22', 'optionA')}"
+          aria-label="Pilihan A: Mengerjakan semua tugas sendiri"
+          title="Pilih Jawaban A"
+        >
+          <img src="${assets.optionA}" alt="Pilihan A" class="p22-quiz-option-img" draggable="false" />
+        </button>
+
+        <button
+          type="button"
+          class="p22-quiz-option-btn p22-quiz-option-btn--b"
+          data-key="B"
+          style="${getCanvaStyle('page22', 'optionB')}"
+          aria-label="Pilihan B: Membagi tugas dan saling membantu menyelesaikan panggung"
+          title="Pilih Jawaban B"
+        >
+          <img src="${assets.optionB}" alt="Pilihan B" class="p22-quiz-option-img" draggable="false" />
+        </button>
+
+        <button
+          type="button"
+          class="p22-quiz-option-btn p22-quiz-option-btn--c"
+          data-key="C"
+          style="${getCanvaStyle('page22', 'optionC')}"
+          aria-label="Pilihan C: Meninggalkan teman yang sedang kesulitan"
+          title="Pilih Jawaban C"
+        >
+          <img src="${assets.optionC}" alt="Pilihan C" class="p22-quiz-option-img" draggable="false" />
+        </button>
+      </div>
+
+      <!-- Layer 7: Rumput Bunga Aster Bawah -->
+      <img src="${assets.rumputBawah}" alt="" class="layer layer-p22-rumput-bawah" style="${getCanvaStyle('page22', 'rumputBawah')}" draggable="false" />
+
+      <!-- Layer 8: Kucing Pojok Kanan Bawah -->
+      <img src="${assets.kucing}" alt="Kucing lucu" class="layer layer-p22-kucing" style="${getCanvaStyle('page22', 'kucing')}" draggable="false" />
+
+      <!-- Layer 9: Layer Pop-up Feedback (Jawaban Benar / Salah) -->
+      <div id="p22-feedback-layer" class="p22-feedback-layer" aria-live="polite"></div>
+
+      <!-- Layer 10: Tombol Navigasi Floating (Audio, Home, Back, Next) -->
+      <nav class="floating-nav-dock floating-nav-dock--p22" id="floating-nav-dock" aria-label="Navigasi Halaman">
+        ${controlsHTML}
+      </nav>
+
+      <!-- Layer 11: Lingkaran Nomor Halaman (Kanan Bawah) -->
+      <div class="page-number-badge" aria-label="Halaman ${data.pageNumber}">
+        <span>${data.pageNumber}</span>
+      </div>
+    </article>
+  `;
+}
+
+export function renderP22FeedbackRightHTML(assets) {
+  const popupImg = assets?.feedbackRight?.popupFull || '/pages/page-22/feedback/page-benar.png';
+  return `
+    <div class="p22-feedback-modal-view p22-feedback-modal-view--right" id="p22-feedback-right-view">
+      <div class="p22-feedback-canvas">
+        <img
+          src="${popupImg}"
+          alt="Jawaban Benar! Kamu luar biasa!"
+          class="p22-feedback-bg-img"
+          draggable="false"
+        />
+
+        <!-- Tombol Lanjut Cerita -->
+        <button
+          type="button"
+          class="p22-feedback-btn p22-feedback-btn--continue"
+          id="btn-p22-feedback-continue"
+          aria-label="Lanjut Cerita"
+          title="Lanjut Cerita"
+        >
+          <span>Lanjut Cerita</span>
+          <svg class="p22-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </button>
+
+        <!-- Tombol Tutup (X) -->
+        <button
+          type="button"
+          class="p22-feedback-close-btn"
+          id="btn-p22-feedback-close"
+          aria-label="Tutup Pop-up"
+          title="Tutup"
+        >
+          ✕
+        </button>
+      </div>
+    </div>
+  `;
+}
+
+export function renderP22FeedbackWrongHTML(assets) {
+  const fw = assets?.feedbackWrong || {};
+  const bg = fw.background || '/pages/page-22/feedback/background.png';
+  const bunga = fw.bungaAtas || '/pages/page-22/feedback/bunga-atas.png';
+  const hamparan = fw.hamparanRumput || '/pages/page-22/feedback/hamparan-rumput.png';
+  const pohon = fw.pohon || '/pages/page-22/feedback/pohon.png';
+  const rumputBawah = fw.rumputBawah || '/pages/page-22/feedback/rumput-bawah.png';
+  const kucing = fw.kucing || '/pages/page-22/feedback/kucing.png';
+  const hasilKuis = fw.hasilKuis || '/pages/page-22/feedback/hasil-kuis-1.png';
+  const jawabanSalah = fw.jawabanSalah || '/pages/page-22/feedback/jawaban-salah.png';
+  const cobaLagiYa = fw.cobaLagiYa || '/pages/page-22/feedback/coba-lagi-ya.png';
+
+  // Komposisi layer individual dipakai karena feedback/page-salah.png identik dengan page-benar.png
+  return `
+    <div class="p22-feedback-modal-view p22-feedback-modal-view--wrong" id="p22-feedback-wrong-view">
+      <div class="p22-feedback-canvas p22-feedback-canvas--composed">
+        <img src="${bg}" alt="" class="layer layer-p22-fb-bg" draggable="false" />
+        <img src="${hamparan}" alt="" class="layer layer-p22-fb-hamparan" style="${getCanvaStyle('p22Feedback', 'hamparanRumput')}" draggable="false" />
+        <img src="${pohon}" alt="" class="layer layer-p22-fb-pohon" style="${getCanvaStyle('p22Feedback', 'pohon')}" draggable="false" />
+        <img src="${rumputBawah}" alt="" class="layer layer-p22-fb-rumput-bawah" style="${getCanvaStyle('p22Feedback', 'rumputBawah')}" draggable="false" />
+        <img src="${kucing}" alt="" class="layer layer-p22-fb-kucing" style="${getCanvaStyle('p22Feedback', 'kucing')}" draggable="false" />
+        <img src="${bunga}" alt="" class="layer layer-p22-fb-bunga" style="${getCanvaStyle('p22Feedback', 'bungaTopLeft')}" draggable="false" />
+        <img src="${bunga}" alt="" class="layer layer-p22-fb-bunga" style="${getCanvaStyle('p22Feedback', 'bungaTopRight')}" draggable="false" />
+        <img src="${hasilKuis}" alt="Hasil Kuis" class="layer layer-p22-fb-hasil" style="${getCanvaStyle('p22Feedback', 'hasilKuis')}" draggable="false" />
+        <img src="${jawabanSalah}" alt="Jawaban Salah" class="layer layer-p22-fb-pill" style="${getCanvaStyle('p22Feedback', 'statusPill')}" draggable="false" />
+        <img src="${cobaLagiYa}" alt="Coba lagi, ya! Kerja sama bukan berarti bekerja sendiri-sendiri tanpa peduli pada teman. Ingat, dalam cerita mereka saling membantu dan membagi tugas." class="layer layer-p22-fb-card" style="${getCanvaStyle('p22Feedback', 'cardPesanSalah')}" draggable="false" />
+
+        <!-- Tombol Coba Lagi -->
+        <button
+          type="button"
+          class="p22-feedback-btn p22-feedback-btn--retry"
+          id="btn-p22-feedback-retry"
+          aria-label="Coba Lagi"
+          title="Coba Lagi"
+        >
+          <svg class="p22-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="1 4 1 10 7 10"></polyline>
+            <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+          </svg>
+          <span>Coba Lagi</span>
+        </button>
+
+        <!-- Tombol Tutup (X) -->
+        <button
+          type="button"
+          class="p22-feedback-close-btn"
+          id="btn-p22-feedback-close"
+          aria-label="Tutup Pop-up"
+          title="Tutup"
+        >
+          ✕
+        </button>
+      </div>
+    </div>
   `;
 }

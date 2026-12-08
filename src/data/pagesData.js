@@ -824,5 +824,60 @@ export const pagesData = [
       { id: 'btn-back', action: 'back', icon: '/icons/back.svg', label: 'Halaman Sebelumnya' },
       { id: 'btn-next', action: 'next', icon: '/icons/next.svg', label: 'Halaman Berikutnya' }
     ]
+  },
+  {
+    id: 22,
+    pageNumber: 22,
+    type: 'content-page-22',
+    title: 'Kuis Cerita 2',
+    subtitle: 'Soal 1',
+    question: 'Manakah contoh kerja sama yang dilakukan Sinta, Naya, dan Danu dalam cerita?',
+    options: [
+      { key: 'A', text: 'Mengerjakan semua tugas sendiri.', isCorrect: false },
+      { key: 'B', text: 'Membagi tugas dan saling membantu menyelesaikan panggung.', isCorrect: true },
+      { key: 'C', text: 'Meninggalkan teman yang sedang kesulitan.', isCorrect: false }
+    ],
+    correctAnswer: 'B',
+    assets: {
+      background: '/pages/page-22/background.png',
+      sekolah: '/pages/page-22/sekolah.png',
+      hamparanRumput: '/pages/page-22/hamparan-rumput.png',
+      pohon: '/pages/page-22/pohon.png',
+      rumputBawah: '/pages/page-22/feedback/rumput-bawah.png',
+      kucing: '/pages/page-22/kucing.png',
+      kuisCard: '/pages/page-22/kuis-1.png',
+      optionA: '/pages/page-22/option-a.png',
+      optionB: '/pages/page-22/option-b.png',
+      optionC: '/pages/page-22/option-c.png',
+      feedbackRight: {
+        popupFull: '/pages/page-22/feedback/page-benar.png',
+        background: '/pages/page-22/feedback/background.png',
+        bungaAtas: '/pages/page-22/feedback/bunga-atas.png',
+        hamparanRumput: '/pages/page-22/feedback/hamparan-rumput.png',
+        pohon: '/pages/page-22/feedback/pohon.png',
+        rumputBawah: '/pages/page-22/feedback/rumput-bawah.png',
+        kucing: '/pages/page-22/feedback/kucing.png',
+        hasilKuis: '/pages/page-22/feedback/hasil-kuis-1.png',
+        jawabanBenar: '/pages/page-22/feedback/jawaban-benar.png',
+        kamuLuarBiasa: '/pages/page-22/feedback/kamu-luar-biasa.png'
+      },
+      feedbackWrong: {
+        background: '/pages/page-22/feedback/background.png',
+        bungaAtas: '/pages/page-22/feedback/bunga-atas.png',
+        hamparanRumput: '/pages/page-22/feedback/hamparan-rumput.png',
+        pohon: '/pages/page-22/feedback/pohon.png',
+        rumputBawah: '/pages/page-22/feedback/rumput-bawah.png',
+        kucing: '/pages/page-22/feedback/kucing.png',
+        hasilKuis: '/pages/page-22/feedback/hasil-kuis-1.png',
+        jawabanSalah: '/pages/page-22/feedback/jawaban-salah.png',
+        cobaLagiYa: '/pages/page-22/feedback/coba-lagi-ya.png'
+      }
+    },
+    controls: [
+      { id: 'btn-audio', action: 'audio', icon: '/icons/audio.svg', label: 'Audio' },
+      { id: 'btn-home', action: 'home', icon: '/icons/home.svg', label: 'Beranda' },
+      { id: 'btn-back', action: 'back', icon: '/icons/back.svg', label: 'Halaman Sebelumnya' },
+      { id: 'btn-next', action: 'next', icon: '/icons/next.svg', label: 'Halaman Berikutnya' }
+    ]
   }
 ];

@@ -1548,7 +1548,8 @@ body {
 }
 
 .p13-quiz-options-container,
-.p14-quiz-options-container {
+.p14-quiz-options-container,
+.p22-quiz-options-container {
   position: absolute;
   top: 0;
   left: 0;
@@ -1559,7 +1560,8 @@ body {
 }
 
 .p13-quiz-option-btn,
-.p14-quiz-option-btn {
+.p14-quiz-option-btn,
+.p22-quiz-option-btn {
   position: absolute;
   pointer-events: auto;
   background: transparent;
@@ -1576,7 +1578,8 @@ body {
 }
 
 .p13-quiz-option-img,
-.p14-quiz-option-img {
+.p14-quiz-option-img,
+.p22-quiz-option-img {
   width: 100%;
   height: 100%;
   pointer-events: none;
@@ -1585,28 +1588,33 @@ body {
 }
 
 .p13-quiz-option-btn:hover,
-.p14-quiz-option-btn:hover {
+.p14-quiz-option-btn:hover,
+.p22-quiz-option-btn:hover {
   transform: translateY(-2px) scale(1.02);
   filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.15));
 }
 
 .p13-quiz-option-btn:active,
-.p14-quiz-option-btn:active {
+.p14-quiz-option-btn:active,
+.p22-quiz-option-btn:active {
   transform: scale(0.98);
 }
 
 .p13-quiz-option-btn.is-correct,
-.p14-quiz-option-btn.is-correct {
+.p14-quiz-option-btn.is-correct,
+.p22-quiz-option-btn.is-correct {
   filter: drop-shadow(0 0 12px rgba(34, 197, 94, 0.65));
 }
 
 .p13-quiz-option-btn.is-wrong,
-.p14-quiz-option-btn.is-wrong {
+.p14-quiz-option-btn.is-wrong,
+.p22-quiz-option-btn.is-wrong {
   filter: drop-shadow(0 0 12px rgba(239, 68, 68, 0.65));
 }
 
 .p13-feedback-layer,
-.p14-feedback-layer {
+.p14-feedback-layer,
+.p22-feedback-layer {
   position: absolute;
   top: 0;
   left: 0;
@@ -1619,13 +1627,15 @@ body {
 }
 
 .p13-feedback-layer.is-active,
-.p14-feedback-layer.is-active {
+.p14-feedback-layer.is-active,
+.p22-feedback-layer.is-active {
   pointer-events: auto;
   opacity: 1;
 }
 
 .p13-feedback-modal-view,
-.p14-feedback-modal-view {
+.p14-feedback-modal-view,
+.p22-feedback-modal-view {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -1639,7 +1649,8 @@ body {
 }
 
 .p13-feedback-canvas,
-.p14-feedback-canvas {
+.p14-feedback-canvas,
+.p22-feedback-canvas {
   position: relative;
   width: 100%;
   height: 100%;
@@ -1650,7 +1661,8 @@ body {
 }
 
 .p13-feedback-bg-img,
-.p14-feedback-bg-img {
+.p14-feedback-bg-img,
+.p22-feedback-bg-img {
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -1658,7 +1670,8 @@ body {
 }
 
 .p13-feedback-btn,
-.p14-feedback-btn {
+.p14-feedback-btn,
+.p22-feedback-btn {
   position: absolute;
   left: 50%;
   bottom: 8.5%;
@@ -1680,44 +1693,51 @@ body {
 }
 
 .p13-feedback-btn--continue,
-.p14-feedback-btn--continue {
+.p14-feedback-btn--continue,
+.p22-feedback-btn--continue {
   background: linear-gradient(135deg, #10b981 0%, #059669 100%);
   color: #ffffff;
   border: 2px solid #34d399;
 }
 
 .p13-feedback-btn--continue:hover,
-.p14-feedback-btn--continue:hover {
+.p14-feedback-btn--continue:hover,
+.p22-feedback-btn--continue:hover {
   transform: translateX(-50%) translateY(-2px) scale(1.04);
   box-shadow: 0 12px 24px rgba(16, 185, 129, 0.4);
 }
 
 .p13-feedback-btn--retry,
-.p14-feedback-btn--retry {
+.p14-feedback-btn--retry,
+.p22-feedback-btn--retry {
   background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
   color: #ffffff;
   border: 2px solid #fbbf24;
 }
 
 .p13-feedback-btn--retry:hover,
-.p14-feedback-btn--retry:hover {
+.p14-feedback-btn--retry:hover,
+.p22-feedback-btn--retry:hover {
   transform: translateX(-50%) translateY(-2px) scale(1.04);
   box-shadow: 0 12px 24px rgba(245, 158, 11, 0.4);
 }
 
 .p13-feedback-btn:active,
-.p14-feedback-btn:active {
+.p14-feedback-btn:active,
+.p22-feedback-btn:active {
   transform: translateX(-50%) scale(0.97);
 }
 
 .p13-btn-icon,
-.p14-btn-icon {
+.p14-btn-icon,
+.p22-btn-icon {
   width: 20px;
   height: 20px;
 }
 
 .p13-feedback-close-btn,
-.p14-feedback-close-btn {
+.p14-feedback-close-btn,
+.p22-feedback-close-btn {
   position: absolute;
   top: 14px;
   right: 14px;
@@ -1739,7 +1759,8 @@ body {
 }
 
 .p13-feedback-close-btn:hover,
-.p14-feedback-close-btn:hover {
+.p14-feedback-close-btn:hover,
+.p22-feedback-close-btn:hover {
   background: #ffffff;
   color: #ef4444;
   transform: scale(1.1);
@@ -2638,6 +2659,58 @@ body {
 }
 
 .floating-nav-dock--p21 {
+  bottom: 1.2%;
+  gap: clamp(6px, 1.4cqw, 14px);
+  z-index: 25;
+}
+
+/* =========================================
+   PAGE 22 (KUIS CERITA 2 - SOAL 1)
+   ========================================= */
+.page-22-canvas {
+  position: relative;
+  overflow: hidden;
+  background: #ffffff;
+}
+
+.layer-p22-bg,
+.layer-p22-fb-bg {
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.62;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.layer-p22-sekolah,
+.layer-p22-hamparan,
+.layer-p22-pohon,
+.layer-p22-card,
+.layer-p22-rumput-bawah,
+.layer-p22-kucing,
+.layer-p22-fb-hamparan,
+.layer-p22-fb-pohon,
+.layer-p22-fb-rumput-bawah,
+.layer-p22-fb-kucing,
+.layer-p22-fb-bunga,
+.layer-p22-fb-hasil,
+.layer-p22-fb-pill,
+.layer-p22-fb-card {
+  pointer-events: none;
+}
+
+.layer-p22-card {
+  filter: drop-shadow(0 8px 24px rgba(0, 0, 0, 0.14));
+}
+
+.p22-feedback-canvas--composed {
+  background: #ffffff;
+}
+
+.floating-nav-dock--p22 {
   bottom: 1.2%;
   gap: clamp(6px, 1.4cqw, 14px);
   z-index: 25;

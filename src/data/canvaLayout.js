@@ -881,6 +881,49 @@ export const canvaLayouts = {
   },
 
   // ==========================================================
+  // HALAMAN 22 (KUIS CERITA 2 - SOAL 1)
+  // ==========================================================
+  page22: {
+    // Sekolah & Bendera Latar Kiri (dibelakang hamparan rumput)
+    sekolah:        { x: -1.67, y: 3.78, w: 3.99, h: 2.55, rotate: 0, zIndex: 3 },
+
+    // Hamparan Rumput & Semak Latar
+    hamparanRumput: { x: -0.14, y: 4.68, w: 8.14, h: 3.49, rotate: 0, zIndex: 5 },
+
+    // Pohon Buah Kuning Rindang Kanan
+    pohon:          { x:  6.20, y: 3.12, w: 3.40, h: 3.67, rotate: 0, zIndex: 8 },
+
+    // Kartu Kuis Cerita 2 - Soal 1 (Kucing Intip + Header + Pertanyaan + Awan)
+    kuisCard:       { x:  1.47, y: 0.50, w: 5.17, h: 6.80, rotate: 0, zIndex: 10 },
+
+    // Pilihan Jawaban Interaktif (PNG Canva)
+    optionA:        { x:  2.01, y: 3.44, w: 4.04, h: 0.79, rotate: 0, zIndex: 12 },
+    optionB:        { x:  2.03, y: 4.04, w: 4.03, h: 0.79, rotate: 0, zIndex: 12 },
+    optionC:        { x:  2.03, y: 4.67, w: 4.05, h: 0.79, rotate: 0, zIndex: 12 },
+
+    // Rumput Bunga Aster Bawah (memanfaatkan aset rumput-bawah dari folder feedback)
+    rumputBawah:    { x: -0.20, y: 7.08, w: 8.91, h: 0.94, rotate: 0, zIndex: 14 },
+
+    // Kucing Oranye di Pojok Kanan Bawah
+    kucing:         { x:  7.24, y: 6.88, w: 0.72, h: 0.57, rotate: 0, zIndex: 15 },
+  },
+
+  // ==========================================================
+  // FEEDBACK HALAMAN 22 (KUIS CERITA 2 - SOAL 1)
+  // ==========================================================
+  p22Feedback: {
+    hamparanRumput: { x: -0.24, y: 4.95, w: 8.48, h: 3.20, rotate: 0, zIndex: 2 },
+    pohon:          { x:  6.20, y: 3.25, w: 3.40, h: 3.67, rotate: 0, zIndex: 3 },
+    rumputBawah:    { x: -0.20, y: 7.08, w: 8.91, h: 0.94, rotate: 0, zIndex: 4 },
+    kucing:         { x:  7.24, y: 6.88, w: 0.72, h: 0.57, rotate: 0, zIndex: 5 },
+    bungaTopLeft:   { x: -0.55, y: -0.48, w: 3.40, h: 3.40, rotate: 0, zIndex: 6 },
+    bungaTopRight:  { x:  5.15, y: -0.48, w: 3.40, h: 3.40, rotate: 0, flipH: true, zIndex: 6 },
+    hasilKuis:      { x:  2.06, y: 0.02, w: 3.81, h: 1.05, rotate: 0, zIndex: 8 },
+    statusPill:     { x:  2.40, y: 1.98, w: 3.21, h: 0.94, rotate: 0, zIndex: 9 },
+    cardPesanSalah: { x:  1.00, y: 3.22, w: 6.24, h: 3.67, rotate: 0, zIndex: 10 },
+  },
+
+  // ==========================================================
   // MISI 01 / POP-UP MODAL (MISI 1: PEMECAHAN MASALAH)
   // ==========================================================
   mission01: {

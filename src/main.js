@@ -1,5 +1,5 @@
 import { pagesData } from './data/pagesData.js';
-import { renderPageHTML, renderP13FeedbackRightHTML, renderP13FeedbackWrongHTML, renderP14FeedbackRightHTML, renderP14FeedbackWrongHTML } from './components/pageRenderer.js';
+import { renderPageHTML, renderP13FeedbackRightHTML, renderP13FeedbackWrongHTML, renderP14FeedbackRightHTML, renderP14FeedbackWrongHTML, renderP22FeedbackRightHTML, renderP22FeedbackWrongHTML } from './components/pageRenderer.js';
 import { audioService } from './services/audioService.js';
 import { quizService } from './services/quizService.js';
 import { getMissionById } from './data/missionsData.js';
@@ -373,6 +373,87 @@ function setupInteractions() {
     });
   }
 
+  // Interactive Quiz Option Buttons on Page 22 (Kuis Cerita 2 Soal 1)
+  const p22QuizOptionBtns = stage.querySelectorAll('.p22-quiz-option-btn');
+  if (p22QuizOptionBtns.length > 0) {
+    const preloadImg = (src) => {
+      if (!src) return;
+      const img = new Image();
+      img.src = src;
+      if (img.decode) img.decode().catch(() => {});
+    };
+    preloadImg(currentPage.assets?.feedbackRight?.popupFull || '/pages/page-22/feedback/page-benar.png');
+    Object.values(currentPage.assets?.feedbackWrong || {}).forEach(preloadImg);
+
+    const feedbackLayer = stage.querySelector('#p22-feedback-layer');
+
+    p22QuizOptionBtns.forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const key = btn.dataset.key;
+        const isCorrect = (key === (currentPage.correctAnswer || 'B'));
+
+        p22QuizOptionBtns.forEach((b) => b.classList.remove('is-correct', 'is-wrong'));
+        btn.classList.add(isCorrect ? 'is-correct' : 'is-wrong');
+
+        quizService.submitAnswer(22, key, 'B');
+        showTemporaryNotice(
+          isCorrect
+            ? '🎉 Luar biasa! Jawabanmu benar!'
+            : 'Belum tepat, yuk coba lagi!'
+        );
+
+        setTimeout(() => {
+          if (!feedbackLayer) return;
+
+          if (isCorrect) {
+            feedbackLayer.innerHTML = renderP22FeedbackRightHTML(currentPage.assets);
+            feedbackLayer.classList.add('is-active');
+
+            audioService.speak('Jawaban benar! Kamu luar biasa! Sinta, Naya, dan Danu membagi tugas dan saling membantu. Jika semua mau membantu dan bertanggung jawab, tujuan lebih mudah tercapai.');
+
+            const continueBtn = feedbackLayer.querySelector('#btn-p22-feedback-continue');
+            continueBtn?.addEventListener('click', (ev) => {
+              ev.stopPropagation();
+              audioService.stop();
+              feedbackLayer.classList.remove('is-active');
+              feedbackLayer.innerHTML = '';
+              if (currentPageIndex + 1 < pagesData.length) {
+                goToPage(currentPageIndex + 2, 'forward');
+              } else {
+                showTemporaryNotice('🎉 Kuis Cerita 2 Soal 1 selesai! Halaman berikutnya segera hadir.');
+              }
+            });
+
+            const closeBtn = feedbackLayer.querySelector('#btn-p22-feedback-close');
+            closeBtn?.addEventListener('click', (ev) => {
+              ev.stopPropagation();
+              audioService.stop();
+              feedbackLayer.classList.remove('is-active');
+              feedbackLayer.innerHTML = '';
+            });
+          } else {
+            feedbackLayer.innerHTML = renderP22FeedbackWrongHTML(currentPage.assets);
+            feedbackLayer.classList.add('is-active');
+
+            audioService.speak('Jawaban belum tepat. Coba lagi, ya! Kerja sama bukan berarti bekerja sendiri-sendiri tanpa peduli pada teman. Ingat, dalam cerita mereka saling membantu dan membagi tugas.');
+
+            const resetWrong = (ev) => {
+              ev.stopPropagation();
+              audioService.stop();
+              feedbackLayer.classList.remove('is-active');
+              feedbackLayer.innerHTML = '';
+              p22QuizOptionBtns.forEach((b) => b.classList.remove('is-correct', 'is-wrong'));
+            };
+
+            feedbackLayer.querySelector('#btn-p22-feedback-retry')?.addEventListener('click', resetWrong);
+            feedbackLayer.querySelector('#btn-p22-feedback-close')?.addEventListener('click', resetWrong);
+          }
+        }, 450);
+      });
+    });
+  }
+
   // Interactive Book Illustration on Page 15 (Saatnya Lanjut)
   const p15BukuPeta = stage.querySelector('#btn-p15-buku-peta');
   if (p15BukuPeta) {
@@ -474,6 +555,8 @@ function toggleAudioNarration(audioBtn) {
     textToRead = currentPage.bodyParagraphs && currentPage.bodyParagraphs.length > 0
       ? currentPage.bodyParagraphs.join(' ')
       : `Sinta mulai menggambar atap Rumah Joglo. Naya menghias papan panggung. Danu mencari informasi tentang budaya Papua. Sinta kesulitan menggambar atap Joglo. Naya belum selesai menghias. Danu bingung menyusun informasi. Bu Guru bercerita tentang Bebie di Muara Enim, Sumatera Selatan. Masyarakat menanam padi bersama agar panen cepat selesai. Setelah panen, mereka bersyukur bersama.`;
+  } else if (currentPage.type === 'content-page-22') {
+    textToRead = `Kuis Cerita 2. Soal satu. Manakah contoh kerja sama yang dilakukan Sinta, Naya, dan Danu dalam cerita? Pilihan A: Mengerjakan semua tugas sendiri. Pilihan B: Membagi tugas dan saling membantu menyelesaikan panggung. Pilihan C: Meninggalkan teman yang sedang kesulitan. Tekan salah satu pilihan jawabanmu.`;
   }
 
   isAudioSpeaking = true;
