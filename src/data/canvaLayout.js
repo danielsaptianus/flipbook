@@ -329,8 +329,7 @@ export const canvaLayouts = {
   // ==========================================================
   page09: {
     // Teks Narasi Cerita (teks-cerita.png dari Canva)
-    storyText: { x: 0.76, y: 1.46, w: 5.70, h: 1.48, rotate: 0, zIndex: 15 },
-    storyBox: { x: 0.76, y: 1.46, w: 5.70, h: 1.48, rotate: 0, zIndex: 15 },
+    storyText: { x: 0.65, y: 1.84, w: 6.71, h: 1.86, rotate: 0, zIndex: 15 },
 
     // Dedaunan Hias Atas Kiri & Kanan
     foliageLeft: { x: -0.28, y: -0.09, w: 2.88, h: 2.40, rotate: 0, zIndex: 14 },
