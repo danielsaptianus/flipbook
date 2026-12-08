@@ -879,5 +879,63 @@ export const pagesData = [
       { id: 'btn-back', action: 'back', icon: '/icons/back.svg', label: 'Halaman Sebelumnya' },
       { id: 'btn-next', action: 'next', icon: '/icons/next.svg', label: 'Halaman Berikutnya' }
     ]
+  },
+  {
+    id: 23,
+    pageNumber: 23,
+    type: 'content-page-23',
+    title: 'Kuis Cerita 2',
+    subtitle: 'Soal 2',
+    question: 'Masyarakat Muara Enim, Sumatera Selatan, menanam padi bersama-sama dalam tradisi Bebie. Tujuan tradisi ini adalah ...',
+    options: [
+      { key: 'A', text: 'Agar tidak ada yang perlu bekerja.', isCorrect: false },
+      { key: 'B', text: 'Agar sawah tidak ditanami.', isCorrect: false },
+      { key: 'C', text: 'Agar proses panen lebih cepat selesai dan dirayakan dengan rasa syukur.', isCorrect: true }
+    ],
+    correctAnswer: 'C',
+    assets: {
+      background: '/pages/page-23/background.png',
+      awan: '/pages/page-23/awan.png',
+      sekolah: '/pages/page-23/sekolah.png',
+      hamparanRumput: '/pages/page-23/hamparan-rumput.png',
+      pohon: '/pages/page-23/pohon.png',
+      teksKuis: '/pages/page-23/teks-kuis.png',
+      optionA: '/pages/page-23/option-a.png',
+      optionB: '/pages/page-23/option-b.png',
+      optionC: '/pages/page-23/option-c.png',
+      rumputBawah: '/pages/page-23/rumput-bawah.png',
+      feedbackRight: {
+        popupFull: '/pages/page-23/feedback/page-benar.png',
+        background: '/pages/page-23/feedback/background.png',
+        awan: '/pages/page-23/feedback/awan.png',
+        daunAtas: '/pages/page-23/feedback/daun-atas.png',
+        daunBawah: '/pages/page-23/feedback/daun-bawah.png',
+        hamparanRumput: '/pages/page-23/feedback/hamparan-rumput.png',
+        pohon: '/pages/page-23/feedback/pohon.png',
+        rumputBawah: '/pages/page-23/feedback/rumput-bawah.png',
+        hasilKuis: '/pages/page-23/feedback/hasil-kuis-2.png',
+        jawabanBenar: '/pages/page-23/feedback/jawaban-benar.png',
+        kamuLuarBiasa: '/pages/page-23/feedback/kamu-luar-biasa.png'
+      },
+      feedbackWrong: {
+        popupFull: '/pages/page-23/feedback/page-salah.png',
+        background: '/pages/page-23/feedback/background.png',
+        awan: '/pages/page-23/feedback/awan.png',
+        bungaAtasSalah: '/pages/page-23/feedback/bunga-atas-salah.png',
+        hamparanRumput: '/pages/page-23/feedback/hamparan-rumput.png',
+        pohon: '/pages/page-23/feedback/pohon.png',
+        rumputBawah: '/pages/page-23/feedback/rumput-bawah.png',
+        kucing: '/pages/page-23/feedback/kucing.png',
+        hasilKuis: '/pages/page-23/feedback/hasil-kuis-2.png',
+        jawabanSalah: '/pages/page-23/feedback/jawaban-salah.png',
+        cobaLagiYa: '/pages/page-23/feedback/coba-lagi-ya.png'
+      }
+    },
+    controls: [
+      { id: 'btn-audio', action: 'audio', icon: '/icons/audio.svg', label: 'Audio' },
+      { id: 'btn-home', action: 'home', icon: '/icons/home.svg', label: 'Beranda' },
+      { id: 'btn-back', action: 'back', icon: '/icons/back.svg', label: 'Halaman Sebelumnya' },
+      { id: 'btn-next', action: 'next', icon: '/icons/next.svg', label: 'Halaman Berikutnya' }
+    ]
   }
 ];

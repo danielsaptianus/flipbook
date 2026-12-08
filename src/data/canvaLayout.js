@@ -924,6 +924,34 @@ export const canvaLayouts = {
   },
 
   // ==========================================================
+  // HALAMAN 23 (KUIS CERITA 2 - SOAL 2)
+  // ==========================================================
+  page23: {
+    // Awan Tipis Langit Kiri Atas
+    awan:           { x: -0.35, y: 0.05, w: 5.70, h: 5.29, rotate: 0, zIndex: 2 },
+
+    // Sekolah & Bendera Latar Kiri (dibelakang hamparan rumput)
+    sekolah:        { x: -1.67, y: 3.78, w: 3.99, h: 2.55, rotate: 0, zIndex: 3 },
+
+    // Hamparan Rumput & Semak Latar
+    hamparanRumput: { x: -0.14, y: 4.68, w: 8.14, h: 3.49, rotate: 0, zIndex: 5 },
+
+    // Pohon Buah Kuning Rindang Kanan
+    pohon:          { x:  6.20, y: 3.12, w: 3.40, h: 3.67, rotate: 0, zIndex: 8 },
+
+    // Kartu Kuis Cerita 2 - Soal 2 (Kucing Intip + Header + Pertanyaan + Awan)
+    teksKuis:       { x:  1.47, y: 0.50, w: 5.17, h: 6.80, rotate: 0, zIndex: 10 },
+
+    // Pilihan Jawaban Interaktif (PNG Canva)
+    optionA:        { x:  2.03, y: 3.55, w: 3.95, h: 0.79, rotate: 0, zIndex: 12 },
+    optionB:        { x:  2.03, y: 4.25, w: 3.95, h: 0.79, rotate: 0, zIndex: 12 },
+    optionC:        { x:  2.03, y: 4.95, w: 3.95, h: 0.85, rotate: 0, zIndex: 12 },
+
+    // Rumput Bunga Aster Kiri & Kanan Bawah
+    rumputBawah:    { x: -0.46, y: 7.08, w: 8.93, h: 0.94, rotate: 0, zIndex: 14 },
+  },
+
+  // ==========================================================
   // MISI 01 / POP-UP MODAL (MISI 1: PEMECAHAN MASALAH)
   // ==========================================================
   mission01: {

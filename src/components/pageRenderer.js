@@ -67,6 +67,9 @@ export function renderPageHTML(pageData) {
   if (pageData.type === 'content-page-22') {
     return renderPage22(pageData);
   }
+  if (pageData.type === 'content-page-23') {
+    return renderPage23(pageData);
+  }
   return `<div class="page-canvas"><p>Halaman tidak ditemukan</p></div>`;
 }
 
@@ -1822,4 +1825,131 @@ export function renderP22FeedbackWrongHTML(assets) {
       </div>
     </div>
   `;
+}
+
+function renderPage23(data) {
+  const { assets, controls, title, subtitle, question } = data;
+  const controlsHTML = renderControlsHTML(controls);
+
+  return `
+    <article class="page-23-canvas page-canvas" data-page="${data.pageNumber}" aria-label="Halaman ${data.pageNumber}: ${title} ${subtitle || ''}">
+      <!-- Layer 1: Background Langit Ungu Lembut -->
+      <img src="${assets.background}" alt="" class="layer layer-p23-bg" draggable="false" />
+
+      <!-- Layer 2: Awan Tipis Langit Kiri Atas -->
+      <img src="${assets.awan}" alt="" class="layer layer-p23-awan" style="${getCanvaStyle('page23', 'awan')}" draggable="false" />
+
+      <!-- Layer 3: Gedung Sekolah & Bendera Kiri -->
+      <img src="${assets.sekolah}" alt="Gedung Sekolah" class="layer layer-p23-sekolah" style="${getCanvaStyle('page23', 'sekolah')}" draggable="false" />
+
+      <!-- Layer 4: Hamparan Rumput & Semak Latar -->
+      <img src="${assets.hamparanRumput}" alt="" class="layer layer-p23-hamparan" style="${getCanvaStyle('page23', 'hamparanRumput')}" draggable="false" />
+
+      <!-- Layer 5: Pohon Buah Kuning Rindang Kanan -->
+      <img src="${assets.pohon}" alt="Pohon rindang" class="layer layer-p23-pohon" style="${getCanvaStyle('page23', 'pohon')}" draggable="false" />
+
+      <!-- Layer 6: Kartu Template Soal & Pertanyaan Kuis -->
+      <img src="${assets.teksKuis}" alt="${title} ${subtitle || ''} - ${question}" class="layer layer-p23-card" style="${getCanvaStyle('page23', 'teksKuis')}" draggable="false" />
+
+      <!-- Layer 7: Tombol Interaktif Pilihan Jawaban A, B, C -->
+      <div class="p23-quiz-options-container">
+        <button
+          type="button"
+          class="p23-quiz-option-btn p23-quiz-option-btn--a"
+          data-key="A"
+          style="${getCanvaStyle('page23', 'optionA')}"
+          aria-label="Pilihan A: Agar tidak ada yang perlu bekerja"
+          title="Pilih Jawaban A"
+        >
+          <img src="${assets.optionA}" alt="Pilihan A" class="p23-quiz-option-img" draggable="false" />
+        </button>
+
+        <button
+          type="button"
+          class="p23-quiz-option-btn p23-quiz-option-btn--b"
+          data-key="B"
+          style="${getCanvaStyle('page23', 'optionB')}"
+          aria-label="Pilihan B: Agar sawah tidak ditanami"
+          title="Pilih Jawaban B"
+        >
+          <img src="${assets.optionB}" alt="Pilihan B" class="p23-quiz-option-img" draggable="false" />
+        </button>
+
+        <button
+          type="button"
+          class="p23-quiz-option-btn p23-quiz-option-btn--c"
+          data-key="C"
+          style="${getCanvaStyle('page23', 'optionC')}"
+          aria-label="Pilihan C: Agar proses panen lebih cepat selesai dan dirayakan dengan rasa syukur"
+          title="Pilih Jawaban C"
+        >
+          <img src="${assets.optionC}" alt="Pilihan C" class="p23-quiz-option-img" draggable="false" />
+        </button>
+      </div>
+
+      <!-- Layer 8: Rumput Bunga Aster Bawah -->
+      <img src="${assets.rumputBawah}" alt="" class="layer layer-p23-rumput-bawah" style="${getCanvaStyle('page23', 'rumputBawah')}" draggable="false" />
+
+      <!-- Layer 9: Layer Pop-up Feedback (Jawaban Benar / Salah) -->
+      <div id="p23-feedback-layer" class="p23-feedback-layer" aria-live="polite"></div>
+
+      <!-- Layer 10: Tombol Navigasi Floating (Audio, Home, Back, Next) -->
+      <nav class="floating-nav-dock floating-nav-dock--p23" id="floating-nav-dock" aria-label="Navigasi Halaman">
+        ${controlsHTML}
+      </nav>
+
+      <!-- Layer 11: Lingkaran Nomor Halaman (Kanan Bawah) -->
+      <div class="page-number-badge" aria-label="Halaman ${data.pageNumber}">
+        <span>${data.pageNumber}</span>
+      </div>
+    </article>
+  `;
+}
+
+function renderFullFeedbackPopupHTML({ viewClass, viewId, popupImg, alt, btnClass, btnId, label, closeId, isContinue }) {
+  const iconSvg = isContinue
+    ? `<svg class="p23-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>`
+    : `<svg class="p23-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"></polyline><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path></svg>`;
+
+  const btnInner = isContinue ? `<span>${label}</span>${iconSvg}` : `${iconSvg}<span>${label}</span>`;
+
+  return `
+    <div class="p23-feedback-modal-view ${viewClass}" id="${viewId}">
+      <div class="p23-feedback-canvas">
+        <img src="${popupImg}" alt="${alt}" class="p23-feedback-bg-img" draggable="false" />
+        <button type="button" class="p23-feedback-btn ${btnClass}" id="${btnId}" aria-label="${label}" title="${label}">
+          ${btnInner}
+        </button>
+        <button type="button" class="p23-feedback-close-btn" id="${closeId}" aria-label="Tutup Pop-up" title="Tutup">✕</button>
+      </div>
+    </div>
+  `;
+}
+
+export function renderP23FeedbackRightHTML(assets) {
+  return renderFullFeedbackPopupHTML({
+    viewClass: 'p23-feedback-modal-view--right',
+    viewId: 'p23-feedback-right-view',
+    popupImg: assets?.feedbackRight?.popupFull || '/pages/page-23/feedback/page-benar.png',
+    alt: 'Jawaban Benar! Bebie adalah kearifan lokal berupa gotong royong menanam padi.',
+    btnClass: 'p23-feedback-btn--continue',
+    btnId: 'btn-p23-feedback-continue',
+    label: 'Lanjut Cerita',
+    closeId: 'btn-p23-feedback-close',
+    isContinue: true
+  });
+}
+
+export function renderP23FeedbackWrongHTML(assets) {
+  return renderFullFeedbackPopupHTML({
+    viewClass: 'p23-feedback-modal-view--wrong',
+    viewId: 'p23-feedback-wrong-view',
+    popupImg: assets?.feedbackWrong?.popupFull || '/pages/page-23/feedback/page-salah.png',
+    alt: 'Jawaban Belum Tepat! Coba lagi, ya! Ingat tradisi Bebie.',
+    btnClass: 'p23-feedback-btn--retry',
+    btnId: 'btn-p23-feedback-retry',
+    label: 'Coba Lagi',
+    closeId: 'btn-p23-feedback-close',
+    isContinue: false
+  });
 }
