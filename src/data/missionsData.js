@@ -47,6 +47,7 @@ export const missionsData = {
     id: 'misi-02',
     missionNumber: 2,
     triggerPage: 18,
+    nextPage: 19,
     layoutType: 'canva-image-options',
     title: 'Misi 2: Kerja Sama Tradisi Bebie',
     introText: 'Sinta kesulitan menggambar atap Joglo. Naya belum selesai menghias papan. Danu bingung menyusun informasi.',

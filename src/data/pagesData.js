@@ -715,5 +715,40 @@ export const pagesData = [
       { id: 'btn-back', action: 'back', icon: '/icons/back.svg', label: 'Halaman Sebelumnya' },
       { id: 'btn-next', action: 'next', icon: '/icons/next.svg', label: 'Halaman Berikutnya' }
     ]
+  },
+  {
+    id: 19,
+    pageNumber: 19,
+    type: 'content-page-19',
+    title: 'Cerita 2: Gotong Royong Membuat Pekerjaan Ringan',
+    bodyParagraphs: [
+      'Naya membantu Sinta menggambar atap Joglo. Sinta membantu Naya menghias papan. Danu menyiapkan bagian tulisan.',
+      'Mereka membagi tugas: menggambar, menghias, menulis, dan menata panggung. Semua bekerja bersama seperti Bebie.',
+      'Itulah gotong royong. Pekerjaan berat jadi lebih ringan.'
+    ],
+    characters: [
+      { name: 'Naya', role: 'Siswi (Jawa Barat)' },
+      { name: 'Sinta', role: 'Siswi (Jawa Tengah)' },
+      { name: 'Danu', role: 'Siswa (Papua)' }
+    ],
+    assets: {
+      background: '/pages/page-19/background.png',
+      awan: '/pages/page-19/awan.png',
+      warnaWarni: '/pages/page-19/warna-warni.png',
+      teksCerita: '/pages/page-19/teks-cerita.png',
+      hamparanRumput: '/pages/page-19/hamparan-rumput.png',
+      sekolah: '/pages/page-19/sekolah.png',
+      operaMini: '/pages/page-19/opera-mini.png',
+      tigaAnak: '/pages/page-19/3-anak.png',
+      duaAnak: '/pages/page-19/2-anak.png',
+      kucing: '/pages/page-19/kucing.png',
+      daunPohonBawah: '/pages/page-19/daun-pohon-bawah.png'
+    },
+    controls: [
+      { id: 'btn-audio', action: 'audio', icon: '/icons/audio.svg', label: 'Audio' },
+      { id: 'btn-home', action: 'home', icon: '/icons/home.svg', label: 'Beranda' },
+      { id: 'btn-back', action: 'back', icon: '/icons/back.svg', label: 'Halaman Sebelumnya' },
+      { id: 'btn-next', action: 'next', icon: '/icons/next.svg', label: 'Halaman Berikutnya' }
+    ]
   }
 ];

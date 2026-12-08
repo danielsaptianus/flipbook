@@ -767,6 +767,40 @@ export const canvaLayouts = {
   },
 
   // ==========================================================
+  // HALAMAN 19 (CERITA 2: GOTONG ROYONG BEBIE)
+  // ==========================================================
+  page19: {
+    // Awan Tipis Langit Kiri Atas
+    awan:            { x: -0.35, y: 0.05,  w: 5.70, h: 5.29, rotate: 0, zIndex: 2 },
+
+    // Hamparan Rumput & Semak Latar Belakang
+    hamparanRumput:  { x: -0.37, y: 4.30,  w: 8.40, h: 3.70, rotate: 0, zIndex: 4 },
+
+    // Gedung Sekolah & Tiang Bendera Kiri
+    sekolah:         { x: -0.60, y: 3.93,  w: 3.98, h: 2.55, rotate: 0, zIndex: 5 },
+
+    // Panggung Pertunjukan Mini & Karpet Merah Tengah
+    operaMini:       { x: 3.17,  y: 3.93,  w: 3.52, h: 2.72, rotate: 0, zIndex: 6 },
+
+    // 3 Karakter Sahabat Bekerja Sama di Tikar Kuning (Naya, Sinta, Danu)
+    tigaAnak:        { x: 0.87,  y: 5.87,  w: 2.53, h: 1.16, rotate: 0, zIndex: 10 },
+
+    // 2 Anak Menari / Bersorak Kanan & Kucing Oranye
+    duaAnak:         { x: 6.18,  y: 5.47,  w: 0.72, h: 0.92, rotate: 0, zIndex: 10 },
+    kucing:          { x: 6.88,  y: 5.51,  w: 0.72, h: 0.57, rotate: 0, zIndex: 10 },
+
+    // Dedaunan & Bebatuan Bawah Kiri (flipH) dan Kanan
+    daunPohonKiri:   { x: 0.00,  y: 6.48,  w: 4.50, h: 1.53, rotate: 0, flipH: true, zIndex: 12 },
+    daunPohonKanan:  { x: 3.52,  y: 6.43,  w: 4.68, h: 1.59, rotate: 0, zIndex: 12 },
+
+    // Untaian Bendera Warna-Warni Atas
+    warnaWarni:      { x: -0.60, y: -0.40, w: 9.16, h: 1.16, rotate: 0, zIndex: 15 },
+
+    // Teks Cerita Narasi Utama (Gambar dari Canva)
+    teksCerita:      { x: 0.88,  y: 1.66,  w: 6.17, h: 2.24, rotate: 0, zIndex: 20 },
+  },
+
+  // ==========================================================
   // MISI 01 / POP-UP MODAL (MISI 1: PEMECAHAN MASALAH)
   // ==========================================================
   mission01: {
