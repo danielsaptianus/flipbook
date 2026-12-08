@@ -1547,6 +1547,11 @@ body {
   filter: drop-shadow(0 8px 24px rgba(0, 0, 0, 0.15));
 }
 
+.layer-quiz-badge {
+  pointer-events: none;
+  filter: drop-shadow(0 2px 6px rgba(112, 15, 181, 0.18));
+}
+
 .p13-quiz-options-container,
 .p14-quiz-options-container,
 .p22-quiz-options-container,

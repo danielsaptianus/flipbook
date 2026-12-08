@@ -924,6 +924,9 @@ function renderPage13(data) {
       <!-- Layer 3: Kartu Template Soal & Pilihan Kuis -->
       <img src="${assets.teksKuis}" alt="${title} - ${question}" class="layer layer-p13-quiz-card" style="${getCanvaStyle('page13', 'teksKuis')}" draggable="false" />
 
+      <!-- Tanda Kuis Pojok Kanan Atas -->
+      <img src="${assets.tandaKuis || '/pages/page-13/tanda-kuis.png'}" alt="" class="layer layer-quiz-badge" style="${getCanvaStyle('page13', 'tandaKuis')}" draggable="false" />
+
       <!-- Layer 4: Tombol Interaktif Pilihan Jawaban A, B, C (Aset Gambar PNG) -->
       <div class="p13-quiz-options-container">
         <button
@@ -1073,6 +1076,9 @@ function renderPage14(data) {
 
       <!-- Layer 3: Kartu Template Soal & Pilihan Kuis -->
       <img src="${assets.kartuKuis}" alt="${title} - ${question}" class="layer layer-p14-quiz-card" style="${getCanvaStyle('page14', 'kartuKuis')}" draggable="false" />
+
+      <!-- Tanda Kuis Pojok Kanan Atas -->
+      <img src="${assets.tandaKuis || '/pages/page-13/tanda-kuis.png'}" alt="" class="layer layer-quiz-badge" style="${getCanvaStyle('page14', 'tandaKuis')}" draggable="false" />
 
       <!-- Layer 4: Tombol Interaktif Pilihan Jawaban A, B, C (Aset Gambar PNG) -->
       <div class="p14-quiz-options-container">
@@ -1677,6 +1683,9 @@ function renderPage22(data) {
       <!-- Layer 5: Kartu Template Soal & Pilihan Kuis -->
       <img src="${assets.kuisCard}" alt="${title} ${subtitle || ''} - ${question}" class="layer layer-p22-card" style="${getCanvaStyle('page22', 'kuisCard')}" draggable="false" />
 
+      <!-- Tanda Kuis Pojok Kanan Atas -->
+      <img src="${assets.tandaKuis || '/pages/page-13/tanda-kuis.png'}" alt="" class="layer layer-quiz-badge" style="${getCanvaStyle('page22', 'tandaKuis')}" draggable="false" />
+
       <!-- Layer 6: Tombol Interaktif Pilihan Jawaban A, B, C -->
       <div class="p22-quiz-options-container">
         <button
@@ -1856,6 +1865,9 @@ function renderPage23(data) {
 
       <!-- Layer 6: Kartu Template Soal & Pertanyaan Kuis -->
       <img src="${assets.teksKuis}" alt="${title} ${subtitle || ''} - ${question}" class="layer layer-p23-card" style="${getCanvaStyle('page23', 'teksKuis')}" draggable="false" />
+
+      <!-- Tanda Kuis Pojok Kanan Atas -->
+      <img src="${assets.tandaKuis || '/pages/page-13/tanda-kuis.png'}" alt="" class="layer layer-quiz-badge" style="${getCanvaStyle('page23', 'tandaKuis')}" draggable="false" />
 
       <!-- Layer 7: Tombol Interaktif Pilihan Jawaban A, B, C -->
       <div class="p23-quiz-options-container">

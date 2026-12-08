@@ -329,7 +329,7 @@ export const canvaLayouts = {
   // ==========================================================
   page09: {
     // Teks Narasi Cerita (teks-cerita.png dari Canva)
-    storyText: { x: 0.65, y: 1.84, w: 6.71, h: 1.86, rotate: 0, zIndex: 15 },
+    storyText: { x: 0.73, y: 1.92, w: 6.55, h: 1.71, rotate: 0, zIndex: 15 },
 
     // Dedaunan Hias Atas Kiri & Kanan
     foliageLeft: { x: -0.28, y: -0.09, w: 2.88, h: 2.40, rotate: 0, zIndex: 14 },
@@ -361,7 +361,7 @@ export const canvaLayouts = {
   // ==========================================================
   page10: {
     // Teks Narasi Cerita (teks-cerita.png dari Canva)
-    storyText: { x: 0.81, y: 1.63, w: 6.36, h: 1.65, rotate: 0, zIndex: 15 },
+    storyText: { x: 0.81, y: 1.63, w: 6.65, h: 2.58, rotate: 0, zIndex: 15 },
 
     // Mentari Kanan Atas
     sun: { x: 3.45, y: -1.48, w: 4.55, h: 4.55, rotate: 0, zIndex: 3 },
@@ -494,6 +494,9 @@ export const canvaLayouts = {
     // Kartu Soal Kuis (teks-kuis.png)
     teksKuis: { x: 1.17, y: 0.32, w: 6.38, h: 7.34, rotate: 0, zIndex: 5 },
 
+    // Tanda Ikon Kuis Kanan Atas (tanda-kuis.png)
+    tandaKuis: { x: 6.90, y: 0.32, w: 0.60, h: 0.60, rotate: 0, zIndex: 18 },
+
     // Pilihan Jawaban Gambar PNG (option-A.png, option-B.png, option-C.png)
     optionA: { x: 1.80, y: 3.37, w: 4.30, h: 0.79, rotate: 0, zIndex: 10 },
     optionB: { x: 1.80, y: 4.14, w: 4.30, h: 0.79, rotate: 0, zIndex: 10 },
@@ -534,6 +537,9 @@ export const canvaLayouts = {
     // Kartu Soal Kuis (kartu-kuis.png)
     kartuKuis: { x: 1.17, y: 0.32, w: 6.38, h: 7.34, rotate: 0, zIndex: 5 },
 
+    // Tanda Ikon Kuis Kanan Atas (tanda-kuis.png)
+    tandaKuis: { x: 6.90, y: 0.32, w: 0.60, h: 0.60, rotate: 0, zIndex: 18 },
+
     // Pilihan Jawaban Gambar PNG (option-A.png, option-B.png, option-C.png)
     optionA: { x: 1.90, y: 3.59, w: 4.38, h: 0.79, rotate: 0, zIndex: 10 },
     optionB: { x: 1.90, y: 4.21, w: 4.24, h: 0.79, rotate: 0, zIndex: 10 },
@@ -569,7 +575,7 @@ export const canvaLayouts = {
   // ==========================================================
   page15: {
     // Efek Cahaya / Sinar Mentari Lembut
-    matahari: { x: 0.77, y: 0.88, w: 6.03, h: 6.03, rotate: 0, zIndex: 2 },
+    matahari: { x: 0.73, y: 0.98, w: 6.03, h: 6.03, rotate: 0, zIndex: 15 },
 
     // Awan-awan Kiri & Kanan
     cloudsLeft: { x: 0.00, y: 0.00, w: 4.48, h: 1.71, rotate: 0, zIndex: 3 },
@@ -895,6 +901,9 @@ export const canvaLayouts = {
     // Kartu Kuis Cerita 2 - Soal 1 (Kucing Intip + Header + Pertanyaan + Awan)
     kuisCard:       { x:  1.47, y: 0.50, w: 5.17, h: 6.80, rotate: 0, zIndex: 10 },
 
+    // Tanda Ikon Kuis Kanan Atas (tanda-kuis.png)
+    tandaKuis:      { x:  6.90, y: 0.32, w: 0.60, h: 0.60, rotate: 0, zIndex: 18 },
+
     // Pilihan Jawaban Interaktif (PNG Canva)
     optionA:        { x:  2.01, y: 3.44, w: 4.04, h: 0.79, rotate: 0, zIndex: 12 },
     optionB:        { x:  2.03, y: 4.04, w: 4.03, h: 0.79, rotate: 0, zIndex: 12 },
@@ -940,6 +949,9 @@ export const canvaLayouts = {
 
     // Kartu Kuis Cerita 2 - Soal 2 (Kucing Intip + Header + Pertanyaan + Awan)
     teksKuis:       { x:  1.47, y: 0.50, w: 5.17, h: 6.80, rotate: 0, zIndex: 10 },
+
+    // Tanda Ikon Kuis Kanan Atas (tanda-kuis.png)
+    tandaKuis:      { x:  6.90, y: 0.32, w: 0.60, h: 0.60, rotate: 0, zIndex: 18 },
 
     // Pilihan Jawaban Interaktif (PNG Canva)
     optionA:        { x:  2.09, y: 3.50, w: 3.95, h: 0.79, rotate: 0, zIndex: 12 },
@@ -1024,6 +1036,44 @@ export const canvaLayouts = {
     // Judul & Subjudul Banner
     saatnyaLanjut:  { x:  1.62, y: 0.61, w: 4.78, h: 1.25, rotate: 0, zIndex: 16 },
     yukLanjut:      { x:  1.23, y: 1.70, w: 5.68, h: 0.72, rotate: 0, zIndex: 16 },
+  },
+
+  // ==========================================================
+  // HALAMAN 25 (CERITA 3: WARISAN YANG HARUS DIJAGA)
+  // ==========================================================
+  page25: {
+    // Awan Kiri & Kanan Atas
+    awanLeft:       { x: -0.10, y: 0.05, w: 4.14, h: 1.61, rotate: 0, flipH: true, zIndex: 2 },
+    awanRight:      { x:  3.96, y: 0.05, w: 4.14, h: 1.61, rotate: 0, zIndex: 2 },
+
+    // Rumah Adat Belakang (Kiri, Gadang, Honai, Kanan)
+    gadang:         { x:  1.02, y: 3.32, w: 2.34, h: 2.89, rotate: 0, zIndex: 4 },
+    rumahKiri:      { x: -0.25, y: 4.02, w: 3.21, h: 1.72, rotate: 0, zIndex: 5 },
+    pohon:          { x: -0.45, y: 2.82, w: 2.60, h: 3.08, rotate: 0, zIndex: 6 },
+    honai:          { x:  4.35, y: 3.90, w: 2.58, h: 2.05, rotate: 0, zIndex: 5 },
+    rumahKanan:     { x:  5.80, y: 3.55, w: 2.78, h: 2.44, rotate: 0, zIndex: 5 },
+
+    // Hamparan Padang Rumput Hijau
+    hamparanRumput: { x: -0.29, y: 5.20, w: 8.57, h: 2.96, rotate: 0, zIndex: 9 },
+
+    // 4 Segmen Pagar Kayu Bawah (tumpuk tiang ujung merata tanpa celah)
+    pagar1:         { x: -0.09, y: 6.86, w: 2.71, h: 1.44, rotate: 0, zIndex: 14 },
+    pagar2:         { x:  2.45, y: 6.86, w: 2.71, h: 1.44, rotate: 0, zIndex: 14 },
+    pagar3:         { x:  4.99, y: 6.86, w: 2.71, h: 1.44, rotate: 0, zIndex: 14 },
+    pagar4:         { x:  7.53, y: 6.86, w: 2.71, h: 1.44, rotate: 0, zIndex: 14 },
+
+    // 4 Tokoh Sahabat Nusantara (Naya, Rafi, Sinta, Danu)
+    charNaya:       { x:  0.69, y: 4.02, w: 1.60, h: 3.52, rotate: 0, zIndex: 15 },
+    charRafi:       { x:  2.42, y: 3.80, w: 1.51, h: 3.84, rotate: 0, zIndex: 15 },
+    charSinta:      { x:  4.06, y: 3.99, w: 1.57, h: 3.46, rotate: 0, zIndex: 15 },
+    charDanu:       { x:  5.52, y: 3.60, w: 1.80, h: 3.84, rotate: 0, zIndex: 15 },
+
+    // Kupu-kupu Kiri & Kanan Atas
+    kupuLeft:       { x:  0.04, y: 1.01, w: 1.53, h: 1.56, rotate: 0, zIndex: 16 },
+    kupuRight:      { x:  6.40, y: 1.01, w: 1.53, h: 1.56, rotate: 0, flipH: true, zIndex: 16 },
+
+    // Judul Utama: WARISAN YANG HARUS DIJAGA
+    warisanTitle:   { x:  1.44, y: 0.80, w: 5.20, h: 2.06, rotate: 0, zIndex: 18 },
   },
 
   // ==========================================================
