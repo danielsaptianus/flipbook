@@ -1299,6 +1299,11 @@ function renderPage16(data) {
       <img src="${assets.charNaya}" alt="${characters[1].name} (${characters[1].origin})" class="layer layer-p16-char layer-p16-char-naya" style="${getCanvaStyle('page16', 'charNaya')}" draggable="false" />
       <img src="${assets.charDanu}" alt="${characters[2].name} (${characters[2].origin})" class="layer layer-p16-char layer-p16-char-danu" style="${getCanvaStyle('page16', 'charDanu')}" draggable="false" />
 
+      <!-- Layer 11B: Label Nama Karakter Terpisah (Sinta, Naya, Danu) -->
+      <img src="${assets.namaSinta}" alt="" class="layer layer-p16-name layer-p16-name-sinta" style="${getCanvaStyle('page16', 'namaSinta')}" draggable="false" />
+      <img src="${assets.namaNaya}" alt="" class="layer layer-p16-name layer-p16-name-naya" style="${getCanvaStyle('page16', 'namaNaya')}" draggable="false" />
+      <img src="${assets.namaDanu}" alt="" class="layer layer-p16-name layer-p16-name-danu" style="${getCanvaStyle('page16', 'namaDanu')}" draggable="false" />
+
       <!-- Layer 12: Hamparan Rumput Bawah Depan -->
       <img src="${assets.rumputBawah}" alt="" class="layer layer-p16-rumput-bawah" style="${getCanvaStyle('page16', 'rumputBawah')}" draggable="false" />
 

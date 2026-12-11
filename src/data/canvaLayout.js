@@ -658,9 +658,14 @@ export const canvaLayouts = {
     seruling: { x: 0.72, y: 6.22, w: 0.93, h: 0.93, rotate: 0, zIndex: 11 },
 
     // 3 Karakter Cerita 2 (Sinta, Naya, Danu)
-    charSinta: { x: 1.64, y: 4.39, w: 1.75, h: 3.33, rotate: 0, zIndex: 15 },
-    charNaya: { x: 3.28, y: 4.34, w: 1.51, h: 3.34, rotate: 0, zIndex: 15 },
-    charDanu: { x: 4.84, y: 3.85, w: 1.70, h: 3.97, rotate: 0, zIndex: 15 },
+    charSinta: { x: 1.58, y: 4.40, w: 1.64, h: 3.34, rotate: 0, zIndex: 19 },
+    charNaya: { x: 3.46, y: 4.35, w: 1.27, h: 3.34, rotate: 0, zIndex: 19 },
+    charDanu: { x: 4.84, y: 3.86, w: 1.44, h: 3.95, rotate: 0, zIndex: 19 },
+
+    // Label Nama Karakter Terpisah (di atas karakter & rumput)
+    namaSinta: { x: 1.65, y: 6.36, w: 1.50, h: 0.57, rotate: 0, zIndex: 21 },
+    namaNaya: { x: 3.28, y: 6.36, w: 1.50, h: 0.57, rotate: 0, zIndex: 21 },
+    namaDanu: { x: 5.04, y: 6.38, w: 1.47, h: 0.56, rotate: 0, zIndex: 21 },
 
     // Rumput Hamparan Depan Bawah
     rumputBawah: { x: 0.00, y: 6.30, w: 9.78, h: 3.03, rotate: 0, zIndex: 18 },
