@@ -615,6 +615,7 @@ export const pagesData = [
       treeLeft: '/pages/page-16/pohon-kiri.png',
       hamparanBawah: '/pages/page-16/hamparan-bawah.png',
       batu: '/pages/page-16/batu.png',
+      rumputTengah: '/pages/page-16/rumput-tengah.png',
       seruling: '/pages/page-16/seruling.png',
       charSinta: '/pages/page-16/sinta.png',
       charNaya: '/pages/page-16/naya.png',

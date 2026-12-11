@@ -646,7 +646,7 @@ export const canvaLayouts = {
     honai: { x: 0.88, y: 4.40, w: 1.45, h: 1.05, rotate: 0, zIndex: 7 },
 
     // Pohon Kiri
-    treeLeft: { x: -0.38, y: 3.93, w: 2.23, h: 3.93, rotate: 0, zIndex: 10 },
+    treeLeft: { x: -0.38, y: 3.93, w: 2.23, h: 3.93, rotate: 0, zIndex: 14 },
 
     // Hamparan Bawah Depan
     hamparanBawah: { x: -0.81, y: 4.68, w: 8.8, h: 4.72, rotate: 0, zIndex: 9 },
@@ -654,8 +654,11 @@ export const canvaLayouts = {
     // Bebatuan Kiri Bawah
     batu: { x: 3.2, y: 5.76, w: 0.68, h: 0.37, rotate: 0, zIndex: 10 },
 
+    // Rumput Bunga Tengah (horizon di atas hamparan bawah & di belakang karakter)
+    rumputTengah: { x: -0.66, y: 5.50, w: 9.32, h: 0.85, rotate: 0, zIndex: 12 },
+
     // Seruling Kanan
-    seruling: { x: 0.72, y: 6.22, w: 0.93, h: 0.93, rotate: 0, zIndex: 11 },
+    seruling: { x: 0.72, y: 6.22, w: 0.93, h: 0.93, rotate: 0, zIndex: 15 },
 
     // 3 Karakter Cerita 2 (Sinta, Naya, Danu)
     charSinta: { x: 1.58, y: 4.40, w: 1.64, h: 3.34, rotate: 0, zIndex: 19 },

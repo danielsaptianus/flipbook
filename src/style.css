@@ -2021,6 +2021,11 @@ body {
   filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.14));
 }
 
+.layer-p16-rumput-tengah {
+  pointer-events: none;
+  z-index: 12;
+}
+
 .layer-p16-seruling {
   pointer-events: none;
   z-index: 11;

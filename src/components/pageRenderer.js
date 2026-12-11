@@ -1291,6 +1291,9 @@ function renderPage16(data) {
       <!-- Layer 9: Bebatuan Kiri Bawah -->
       <img src="${assets.batu}" alt="" class="layer layer-p16-batu" style="${getCanvaStyle('page16', 'batu')}" draggable="false" />
 
+      <!-- Layer 9B: Rumput Bunga Tengah -->
+      <img src="${assets.rumputTengah}" alt="" class="layer layer-p16-rumput-tengah" style="${getCanvaStyle('page16', 'rumputTengah')}" draggable="false" />
+
       <!-- Layer 10: Alat Musik Seruling Kanan -->
       <img src="${assets.seruling}" alt="Seruling Tradisional" class="layer layer-p16-seruling" style="${getCanvaStyle('page16', 'seruling')}" draggable="false" />
 
