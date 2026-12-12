@@ -1163,8 +1163,8 @@ export const canvaLayouts = {
     bungaLeft:      { x: -0.20, y: 6.68, w: 2.02, h: 1.33, rotate: 0, zIndex: 15 },
     bungaRight:     { x:  6.41, y: 6.69, w: 1.98, h: 1.31, rotate: 0, zIndex: 15 },
 
-    // Blok Teks Narasi Cerita Atas
-    storyText:      { x:  0.66, y: 1.40, w: 6.84, h: 2.35, rotate: 0, zIndex: 20 },
+    // Teks Narasi Cerita (Gambar Canva teks-cerita.png)
+    teksCerita:     { x:  0.59, y: 1.44, w: 7.05, h: 2.75, rotate: 0, zIndex: 20 },
   },
 
   // ==========================================================

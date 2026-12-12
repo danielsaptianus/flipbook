@@ -3005,21 +3005,6 @@ body {
 .layer-p26-story-text {
   z-index: 20;
   pointer-events: none;
-  display: flex;
-  flex-direction: column;
-  gap: 0;
-}
-
-.p26-story-p {
-  margin: 0;
-  font-family: 'Fredoka', 'Nunito', sans-serif;
-  font-weight: 600;
-  font-size: 2.94cqw;
-  line-height: 1.23;
-  letter-spacing: 0.005em;
-  color: #5d2c1d;
-  text-align: justify;
-  text-align-last: left;
 }
 
 .floating-nav-dock--p26 {

@@ -2054,10 +2054,6 @@ function renderPage26(data) {
   const { assets, controls, title, bodyParagraphs = [] } = data;
   const controlsHTML = renderControlsHTML(controls);
 
-  const paragraphsHTML = bodyParagraphs
-    .map((p) => `<p class="p26-story-p">${p}</p>`)
-    .join('');
-
   return `
     <article class="page-26-canvas page-canvas" data-page="${data.pageNumber}" aria-label="Halaman ${data.pageNumber}: ${title}">
       <!-- Layer 1: Background Langit Senja Pink Hangat -->
@@ -2092,10 +2088,11 @@ function renderPage26(data) {
       <img src="${assets.bungaBawah}" alt="" class="layer layer-p26-bunga" style="${getCanvaStyle('page26', 'bungaLeft')}" draggable="false" />
       <img src="${assets.bungaBawah}" alt="" class="layer layer-p26-bunga" style="${getCanvaStyle('page26', 'bungaRight')}" draggable="false" />
 
-      <!-- Layer 9: Teks Narasi Cerita -->
-      <div class="layer layer-p26-story-text" style="${getCanvaStyle('page26', 'storyText')}">
-        <h1 class="sr-only">${title}</h1>
-        ${paragraphsHTML}
+      <!-- Layer 9: Teks Narasi Cerita (Gambar Canva) -->
+      <img src="${assets.teksCerita}" alt="${bodyParagraphs.join(' ')}" class="layer layer-p26-story-text" style="${getCanvaStyle('page26', 'teksCerita')}" draggable="false" />
+      <div class="sr-only">
+        <h1>${title}</h1>
+        ${bodyParagraphs.map((p) => `<p>${p}</p>`).join('')}
       </div>
 
       <!-- Layer 10: Tombol Navigasi Floating (Audio, Home, Back, Next) -->

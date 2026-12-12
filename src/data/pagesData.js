@@ -1037,7 +1037,8 @@ export const pagesData = [
       pagar: '/pages/page-26/pagar.png',
       karpet: '/pages/page-26/karpet.png',
       empatAnak: '/pages/page-26/4-anak.png',
-      bungaBawah: '/pages/page-26/bunga-bawah.png'
+      bungaBawah: '/pages/page-26/bunga-bawah.png',
+      teksCerita: '/pages/page-26/teks-cerita.png'
     },
     controls: [
       { id: 'btn-audio', action: 'audio', icon: '/icons/audio.svg', label: 'Audio' },
