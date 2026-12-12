@@ -79,6 +79,9 @@ export function renderPageHTML(pageData) {
   if (pageData.type === 'content-page-26') {
     return renderPage26(pageData);
   }
+  if (pageData.type === 'content-page-27') {
+    return renderPage27(pageData);
+  }
   return `<div class="page-canvas"><p>Halaman tidak ditemukan</p></div>`;
 }
 
@@ -2101,6 +2104,63 @@ function renderPage26(data) {
       </nav>
 
       <!-- Layer 11: Lingkaran Nomor Halaman (Kanan Bawah) -->
+      <div class="page-number-badge" aria-label="Halaman ${data.pageNumber}">
+        <span>${data.pageNumber}</span>
+      </div>
+    </article>
+  `;
+}
+
+function renderPage27(data) {
+  const { assets, controls, title, bodyParagraphs = [] } = data;
+  const controlsHTML = renderControlsHTML(controls);
+
+  return `
+    <article class="page-27-canvas page-canvas" data-page="${data.pageNumber}" aria-label="Halaman ${data.pageNumber}: ${title}">
+      <!-- Layer 1: Background Langit Senja Pink Hangat -->
+      <img src="${assets.background}" alt="" class="layer layer-p27-bg" draggable="false" />
+
+      <!-- Layer 2: Awan Kiri & Kanan Atas -->
+      <img src="${assets.awan}" alt="" class="layer layer-p27-awan layer-p27-awan-left" style="${getCanvaStyle('page27', 'awanLeft')}" draggable="false" />
+      <img src="${assets.awan}" alt="" class="layer layer-p27-awan layer-p27-awan-right" style="${getCanvaStyle('page27', 'awanRight')}" draggable="false" />
+
+      <!-- Layer 3: Hamparan Padang Rumput Hijau -->
+      <img src="${assets.hamparanRumput}" alt="" class="layer layer-p27-hamparan" style="${getCanvaStyle('page27', 'hamparanRumput')}" draggable="false" />
+
+      <!-- Layer 4: Rumah Adat Kiri & Kanan, Pohon Kanan & Semak Bunga -->
+      <img src="${assets.gadang}" alt="Rumah Gadang (Sumatera Barat)" class="layer layer-p27-house layer-p27-gadang" style="${getCanvaStyle('page27', 'gadang')}" draggable="false" />
+      <img src="${assets.rumahKiri}" alt="Rumah Adat Kiri" class="layer layer-p27-house layer-p27-rumah-kiri" style="${getCanvaStyle('page27', 'rumahKiri')}" draggable="false" />
+      <img src="${assets.honai}" alt="Rumah Honai (Papua)" class="layer layer-p27-house layer-p27-honai" style="${getCanvaStyle('page27', 'honai')}" draggable="false" />
+      <img src="${assets.rumahKanan}" alt="Rumah Adat Kanan" class="layer layer-p27-house layer-p27-rumah-kanan" style="${getCanvaStyle('page27', 'rumahKanan')}" draggable="false" />
+      <img src="${assets.pohon}" alt="Pohon Rindang" class="layer layer-p27-pohon" style="${getCanvaStyle('page27', 'pohon')}" draggable="false" />
+      <img src="${assets.rumputKanan}" alt="" class="layer layer-p27-rumput-kanan" style="${getCanvaStyle('page27', 'rumputKanan')}" draggable="false" />
+
+      <!-- Layer 5: Pagar Kayu Kiri & Kanan -->
+      <img src="${assets.pagar}" alt="" class="layer layer-p27-pagar" style="${getCanvaStyle('page27', 'pagarLeft1')}" draggable="false" />
+      <img src="${assets.pagar}" alt="" class="layer layer-p27-pagar" style="${getCanvaStyle('page27', 'pagarLeft2')}" draggable="false" />
+      <img src="${assets.pagar}" alt="" class="layer layer-p27-pagar" style="${getCanvaStyle('page27', 'pagarRight')}" draggable="false" />
+
+      <!-- Layer 6: Tikar Kotak Kuning & Empat Sahabat Berdiskusi -->
+      <img src="${assets.karpet}" alt="" class="layer layer-p27-karpet" style="${getCanvaStyle('page27', 'karpet')}" draggable="false" />
+      <img src="${assets.empatAnak}" alt="Naya, Rafi, Sinta, dan Danu berdiskusi mengenai cara menjaga warisan budaya" class="layer layer-p27-kids" style="${getCanvaStyle('page27', 'empatAnak')}" draggable="false" />
+
+      <!-- Layer 7: Semak Bunga Lili Kiri & Kanan Bawah -->
+      <img src="${assets.bunga}" alt="" class="layer layer-p27-bunga" style="${getCanvaStyle('page27', 'bungaLeft')}" draggable="false" />
+      <img src="${assets.bunga}" alt="" class="layer layer-p27-bunga" style="${getCanvaStyle('page27', 'bungaRight')}" draggable="false" />
+
+      <!-- Layer 8: Teks Narasi Cerita (Gambar Canva) -->
+      <img src="${assets.teksCerita}" alt="${bodyParagraphs.join(' ')}" class="layer layer-p27-story-text" style="${getCanvaStyle('page27', 'teksCerita')}" draggable="false" />
+      <div class="sr-only">
+        <h1>${title}</h1>
+        ${bodyParagraphs.map((p) => `<p>${p}</p>`).join('')}
+      </div>
+
+      <!-- Layer 9: Tombol Navigasi Floating (Audio, Home, Back, Next) -->
+      <nav class="floating-nav-dock floating-nav-dock--p27" id="floating-nav-dock" aria-label="Navigasi Halaman">
+        ${controlsHTML}
+      </nav>
+
+      <!-- Layer 10: Lingkaran Nomor Halaman (Kanan Bawah) -->
       <div class="page-number-badge" aria-label="Halaman ${data.pageNumber}">
         <span>${data.pageNumber}</span>
       </div>

@@ -597,6 +597,10 @@ function toggleAudioNarration(audioBtn) {
     textToRead = currentPage.bodyParagraphs && currentPage.bodyParagraphs.length > 0
       ? currentPage.bodyParagraphs.join(' ')
       : `Naya, Rafi, Sinta, dan Danu mengerjakan tugas tentang keberagaman budaya. Mereka melihat banyak gambar rumah adat dan pakaian adat. Naya mengenalkan Alat musik Angklung. Rafi menunjukkan Rumah Gadang. Sinta menunjukkan alat musik bonang dari jawa tengah. Dan Danu memperlihatkan Rumah Honai. Mereka kagum karena setiap warisan budaya memiliki bentuk dan ciri berbeda.`;
+  } else if (currentPage.type === 'content-page-27') {
+    textToRead = currentPage.bodyParagraphs && currentPage.bodyParagraphs.length > 0
+      ? currentPage.bodyParagraphs.join(' ')
+      : `Danu berkata, "Budaya kita banyak sekali. Bagaimana kalau suatu hari anak-anak tidak mengenalnya?" Naya terdiam. Ia sadar mengenal budaya tidak cukup saat tugas sekolah saja. Rafi dan Sinta saling berpandangan. Sinta bertanya, "Lalu, apa yang bisa kita lakukan?" Mereka mulai berpikir.`;
   }
 
   isAudioSpeaking = true;

@@ -1168,6 +1168,42 @@ export const canvaLayouts = {
   },
 
   // ==========================================================
+  // HALAMAN 27 (CERITA 3: MULAI BERPIKIR MENJAGA BUDAYA)
+  // ==========================================================
+  page27: {
+    // Awan Kiri & Kanan Atas
+    awanLeft:       { x: -1.10, y: -0.02, w: 3.85, h: 1.50, rotate: 0, flipH: true, zIndex: 2 },
+    awanRight:      { x:  4.70, y:  0.14, w: 4.14, h: 1.62, rotate: 0, zIndex: 2 },
+
+    // Hamparan Padang Rumput Hijau
+    hamparanRumput: { x: -0.29, y:  5.26, w: 8.57, h: 2.96, rotate: 0, zIndex: 4 },
+
+    // Rumah Adat Kiri & Kanan + Pohon Kanan
+    gadang:         { x:  0.18, y:  3.68, w: 1.63, h: 2.01, rotate: 0, zIndex: 5 },
+    rumahKiri:      { x: -0.49, y:  4.30, w: 1.73, h: 1.51, rotate: 0, zIndex: 6 },
+    honai:          { x:  5.01, y:  4.24, w: 1.54, h: 1.22, rotate: 0, zIndex: 5 },
+    rumahKanan:     { x:  5.72, y:  4.00, w: 3.20, h: 1.72, rotate: 0, zIndex: 6 },
+    pohon:          { x:  6.54, y:  3.22, w: 2.46, h: 2.92, rotate: 0, zIndex: 7 },
+    rumputKanan:    { x:  4.55, y:  5.36, w: 3.55, h: 1.25, rotate: 0, zIndex: 8 },
+
+    // Pagar Kayu Kiri (2 segmen sambung) & Kanan
+    pagarLeft1:     { x: -0.08, y:  5.48, w: 1.43, h: 0.76, rotate: 0, zIndex: 10 },
+    pagarLeft2:     { x:  1.16, y:  5.48, w: 1.43, h: 0.76, rotate: 0, zIndex: 10 },
+    pagarRight:     { x:  6.46, y:  6.14, w: 1.60, h: 0.85, rotate: 0, zIndex: 10 },
+
+    // Tikar Kotak Kuning & 4 Anak Berdiskusi
+    karpet:         { x:  2.62, y:  5.78, w: 3.44, h: 1.08, rotate: 0, zIndex: 11 },
+    empatAnak:      { x:  2.66, y:  5.05, w: 3.07, h: 1.72, rotate: 0, zIndex: 12 },
+
+    // Bunga Lili Bawah Kiri & Kanan
+    bungaLeft:      { x: -0.21, y:  6.68, w: 2.02, h: 1.33, rotate: 0, zIndex: 15 },
+    bungaRight:     { x:  6.40, y:  6.68, w: 2.02, h: 1.33, rotate: 0, zIndex: 15 },
+
+    // Teks Narasi Cerita (Gambar Canva teks-cerita.png)
+    teksCerita:     { x:  0.88, y:  1.61, w: 6.80, h: 2.80, rotate: 0, zIndex: 20 },
+  },
+
+  // ==========================================================
   // MISI 01 / POP-UP MODAL (MISI 1: PEMECAHAN MASALAH)
   // ==========================================================
   mission01: {

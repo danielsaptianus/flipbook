@@ -1046,5 +1046,38 @@ export const pagesData = [
       { id: 'btn-back', action: 'back', icon: '/icons/back.svg', label: 'Halaman Sebelumnya' },
       { id: 'btn-next', action: 'next', icon: '/icons/next.svg', label: 'Halaman Berikutnya' }
     ]
+  },
+  {
+    id: 27,
+    pageNumber: 27,
+    type: 'content-page-27',
+    title: 'Menjaga Warisan Budaya',
+    bodyParagraphs: [
+      'Danu berkata, "Budaya kita banyak sekali. Bagaimana kalau suatu hari anak-anak tidak mengenalnya?"',
+      'Naya terdiam. Ia sadar mengenal budaya tidak cukup saat tugas sekolah saja.',
+      'Rafi dan Sinta saling berpandangan. Sinta bertanya, "Lalu, apa yang bisa kita lakukan?" Mereka mulai berpikir.'
+    ],
+    assets: {
+      background: '/pages/page-27/background.png',
+      awan: '/pages/page-27/awan.png',
+      hamparanRumput: '/pages/page-27/hamparan-rumput.png',
+      gadang: '/pages/page-27/gadang.png',
+      rumahKiri: '/pages/page-27/rumah-kiri.png',
+      honai: '/pages/page-27/honai.png',
+      rumahKanan: '/pages/page-27/rumah-kanan.png',
+      pohon: '/pages/page-27/pohon.png',
+      rumputKanan: '/pages/page-27/rumput-kanan.png',
+      pagar: '/pages/page-27/pagar.png',
+      karpet: '/pages/page-27/karpet.png',
+      empatAnak: '/pages/page-27/4-anak.png',
+      bunga: '/pages/page-27/bunga.png',
+      teksCerita: '/pages/page-27/teks-cerita.png'
+    },
+    controls: [
+      { id: 'btn-audio', action: 'audio', icon: '/icons/audio.svg', label: 'Audio' },
+      { id: 'btn-home', action: 'home', icon: '/icons/home.svg', label: 'Beranda' },
+      { id: 'btn-back', action: 'back', icon: '/icons/back.svg', label: 'Halaman Sebelumnya' },
+      { id: 'btn-next', action: 'next', icon: '/icons/next.svg', label: 'Halaman Berikutnya' }
+    ]
   }
 ];
