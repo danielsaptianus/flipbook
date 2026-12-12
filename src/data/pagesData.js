@@ -1079,5 +1079,75 @@ export const pagesData = [
       { id: 'btn-back', action: 'back', icon: '/icons/back.svg', label: 'Halaman Sebelumnya' },
       { id: 'btn-next', action: 'next', icon: '/icons/next.svg', label: 'Halaman Berikutnya' }
     ]
+  },
+  {
+    id: 28,
+    pageNumber: 28,
+    type: 'content-page-28',
+    title: 'Misi Cerita 3: Menjaga Budaya',
+    subtitle: 'Apa ide terbaik agar budaya tetap dikenal teman-teman?',
+    introText: 'Danu khawatir anak-anak tidak lagi mengenal budaya. Naya dan Rafi dan Sinta bingung apa yang bisa dilakukan.',
+    question: 'Apa ide terbaik agar budaya tetap dikenal teman-teman?',
+    options: [
+      { key: 'A', text: 'Membuat Pojok Budaya di kelas dan mengenalkan budaya kepada teman.', isCorrect: true },
+      { key: 'B', text: 'Membiarkan saja, karena budaya tidak perlu dikenal.', isCorrect: false },
+      { key: 'C', text: 'Menunggu anak lain belajar budaya sendiri.', isCorrect: false }
+    ],
+    correctAnswer: 'A',
+    assets: {
+      background: '/pages/page-28/background.png',
+      awan: '/pages/page-28/awan.png',
+      hamparanRumput: '/pages/page-28/hamparan-rumput.png',
+      joglo: '/pages/page-28/joglo.png',
+      gadang: '/pages/page-28/gadang.png',
+      pohon: '/pages/page-28/pohon.png',
+      julangNgapak: '/pages/page-28/julang-ngapak.png',
+      honai: '/pages/page-28/honai.png',
+      pagar: '/pages/page-28/pagar.png',
+      bunga: '/pages/page-28/bunga.png',
+      kartuMisi: '/pages/page-28/kartu-misi.png',
+      kartuCerita: '/pages/page-28/kartu-cerita.png',
+      kartuPertanyaan: '/pages/page-28/kartu-pertanyaan.png',
+      templateJawaban: '/pages/page-28/template-jawaban.png',
+      optionA: '/pages/page-28/option-a.png',
+      optionB: '/pages/page-28/option-b.png',
+      optionC: '/pages/page-28/option-c.png',
+      feedbackRight: {
+        popupFull: '/pages/page-28/feedback/page-benar.png',
+        background: '/pages/page-28/feedback/background.png',
+        awan: '/pages/page-28/feedback/awan.png',
+        hamparanRumput: '/pages/page-28/feedback/hamparan-rumput.png',
+        gadang: '/pages/page-28/feedback/gadang.png',
+        pohon: '/pages/page-28/feedback/pohon.png',
+        julangNgapak: '/pages/page-28/feedback/julang-ngapak.png',
+        honai: '/pages/page-28/feedback/honai.png',
+        pagar: '/pages/page-28/feedback/pagar.png',
+        bunga: '/pages/page-28/feedback/bunga.png',
+        jawabanBenar: '/pages/page-28/feedback/jawaban-benar.png',
+        misiBerhasil: '/pages/page-28/feedback/misi-berhasil.png',
+        lanjutCerita: '/pages/page-28/feedback/lanjut-cerita.png'
+      },
+      feedbackWrong: {
+        popupFull: '/pages/page-28/feedback/page-salah.png',
+        background: '/pages/page-28/feedback/background.png',
+        awan: '/pages/page-28/feedback/awan.png',
+        hamparanRumput: '/pages/page-28/feedback/hamparan-rumput.png',
+        gadang: '/pages/page-28/feedback/gadang.png',
+        pohon: '/pages/page-28/feedback/pohon.png',
+        julangNgapak: '/pages/page-28/feedback/julang-ngapak.png',
+        honai: '/pages/page-28/feedback/honai.png',
+        pagar: '/pages/page-28/feedback/pagar.png',
+        bunga: '/pages/page-28/feedback/bunga.png',
+        jawabanSalah: '/pages/page-28/feedback/jawaban-salah.png',
+        belumTepat: '/pages/page-28/feedback/belum-tepat.png',
+        cobaLagi: '/pages/page-28/feedback/coba-lagi.png'
+      }
+    },
+    controls: [
+      { id: 'btn-audio', action: 'audio', icon: '/icons/audio.svg', label: 'Audio' },
+      { id: 'btn-home', action: 'home', icon: '/icons/home.svg', label: 'Beranda' },
+      { id: 'btn-back', action: 'back', icon: '/icons/back.svg', label: 'Halaman Sebelumnya' },
+      { id: 'btn-next', action: 'next', icon: '/icons/next.svg', label: 'Halaman Berikutnya' }
+    ]
   }
 ];

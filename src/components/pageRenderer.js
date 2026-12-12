@@ -82,6 +82,9 @@ export function renderPageHTML(pageData) {
   if (pageData.type === 'content-page-27') {
     return renderPage27(pageData);
   }
+  if (pageData.type === 'content-page-28') {
+    return renderPage28(pageData);
+  }
   return `<div class="page-canvas"><p>Halaman tidak ditemukan</p></div>`;
 }
 
@@ -2166,4 +2169,145 @@ function renderPage27(data) {
       </div>
     </article>
   `;
+}
+
+function renderPage28(data) {
+  const { assets, controls, title, introText = '', question = '', options = [] } = data;
+  const controlsHTML = renderControlsHTML(controls);
+
+  const optionLayoutKeys = { A: 'optionA', B: 'optionB', C: 'optionC' };
+  const optionAssets = { A: assets.optionA, B: assets.optionB, C: assets.optionC };
+  const optionsHTML = options
+    .map((opt) => {
+      const k = opt.key;
+      return `
+        <button
+          type="button"
+          class="p28-quiz-option-btn p28-quiz-option-btn--${k.toLowerCase()}"
+          data-key="${k}"
+          style="${getCanvaStyle('page28', optionLayoutKeys[k])}"
+          aria-label="Pilihan ${k}: ${opt.text}"
+          title="Pilih Jawaban ${k}"
+        >
+          <img src="${optionAssets[k]}" alt="Pilihan ${k}" class="p28-quiz-option-img" draggable="false" />
+        </button>
+      `;
+    })
+    .join('');
+
+  return `
+    <article class="page-28-canvas page-canvas" data-page="${data.pageNumber}" aria-label="Halaman ${data.pageNumber}: ${title}">
+      <!-- Layer 1: Background Langit Senja Pink Hangat -->
+      <img src="${assets.background}" alt="" class="layer layer-p28-bg" draggable="false" />
+
+      <!-- Layer 2: Awan Kiri & Kanan Atas -->
+      <img src="${assets.awan}" alt="" class="layer layer-p28-awan layer-p28-awan-left" style="${getCanvaStyle('page28', 'awanLeft')}" draggable="false" />
+      <img src="${assets.awan}" alt="" class="layer layer-p28-awan layer-p28-awan-right" style="${getCanvaStyle('page28', 'awanRight')}" draggable="false" />
+
+      <!-- Layer 3: Hamparan Padang Rumput Hijau -->
+      <img src="${assets.hamparanRumput}" alt="" class="layer layer-p28-hamparan" style="${getCanvaStyle('page28', 'hamparanRumput')}" draggable="false" />
+
+      <!-- Layer 4: Rumah Adat Nusantara & Pohon Latar -->
+      <img src="${assets.joglo}" alt="Rumah Joglo" class="layer layer-p28-house layer-p28-joglo" style="${getCanvaStyle('page28', 'joglo')}" draggable="false" />
+      <img src="${assets.gadang}" alt="Rumah Gadang" class="layer layer-p28-house layer-p28-gadang" style="${getCanvaStyle('page28', 'gadang')}" draggable="false" />
+      <img src="${assets.pohon}" alt="Pohon Rindang" class="layer layer-p28-pohon" style="${getCanvaStyle('page28', 'pohon')}" draggable="false" />
+      <img src="${assets.julangNgapak}" alt="Rumah Adat Julang Ngapak" class="layer layer-p28-house layer-p28-julang" style="${getCanvaStyle('page28', 'julangNgapak')}" draggable="false" />
+      <img src="${assets.honai}" alt="Rumah Honai" class="layer layer-p28-house layer-p28-honai" style="${getCanvaStyle('page28', 'honai')}" draggable="false" />
+
+      <!-- Layer 5: Pagar Kayu Kiri & Kanan -->
+      <img src="${assets.pagar}" alt="" class="layer layer-p28-pagar" style="${getCanvaStyle('page28', 'pagarLeft1')}" draggable="false" />
+      <img src="${assets.pagar}" alt="" class="layer layer-p28-pagar" style="${getCanvaStyle('page28', 'pagarLeft2')}" draggable="false" />
+      <img src="${assets.pagar}" alt="" class="layer layer-p28-pagar" style="${getCanvaStyle('page28', 'pagarRight1')}" draggable="false" />
+      <img src="${assets.pagar}" alt="" class="layer layer-p28-pagar" style="${getCanvaStyle('page28', 'pagarRight2')}" draggable="false" />
+
+      <!-- Layer 6: Semak Bunga Lili Kiri & Kanan Bawah -->
+      <img src="${assets.bunga}" alt="" class="layer layer-p28-bunga" style="${getCanvaStyle('page28', 'bungaLeft')}" draggable="false" />
+      <img src="${assets.bunga}" alt="" class="layer layer-p28-bunga" style="${getCanvaStyle('page28', 'bungaRight')}" draggable="false" />
+
+      <!-- Layer 7: Kartu Misi, Cerita, Pertanyaan & Template Jawaban -->
+      <img src="${assets.kartuMisi}" alt="MISI" class="layer layer-p28-card layer-p28-misi" style="${getCanvaStyle('page28', 'kartuMisi')}" draggable="false" />
+      <img src="${assets.kartuCerita}" alt="${introText}" class="layer layer-p28-card layer-p28-cerita" style="${getCanvaStyle('page28', 'kartuCerita')}" draggable="false" />
+      <img src="${assets.kartuPertanyaan}" alt="${question}" class="layer layer-p28-card layer-p28-pertanyaan" style="${getCanvaStyle('page28', 'kartuPertanyaan')}" draggable="false" />
+      <img src="${assets.templateJawaban}" alt="" class="layer layer-p28-card layer-p28-template" style="${getCanvaStyle('page28', 'templateJawaban')}" draggable="false" />
+
+      <!-- Layer 8: Tombol Interaktif Pilihan Jawaban A, B, C -->
+      <div class="p28-quiz-options-container">
+        ${optionsHTML}
+      </div>
+
+      <!-- Layer 9: Layer Pop-up Feedback (Jawaban Benar / Salah) -->
+      <div id="p28-feedback-layer" class="p28-feedback-layer" aria-live="polite"></div>
+
+      <!-- Layer 10: Tombol Navigasi Floating (Audio, Home, Back, Next) -->
+      <nav class="floating-nav-dock floating-nav-dock--p28" id="floating-nav-dock" aria-label="Navigasi Halaman">
+        ${controlsHTML}
+      </nav>
+
+      <!-- Layer 11: Lingkaran Nomor Halaman (Kanan Bawah) -->
+      <div class="page-number-badge" aria-label="Halaman ${data.pageNumber}">
+        <span>${data.pageNumber}</span>
+      </div>
+    </article>
+  `;
+}
+
+function renderP28FeedbackHTML({ isRight, assets }) {
+  const fb = (isRight ? assets?.feedbackRight : assets?.feedbackWrong) || {};
+  const bannerSrc = isRight ? fb.jawabanBenar : fb.jawabanSalah;
+  const bannerKey = isRight ? 'jawabanBenar' : 'jawabanSalah';
+  const cardSrc = isRight ? fb.misiBerhasil : fb.belumTepat;
+  const cardKey = isRight ? 'misiBerhasil' : 'belumTepat';
+  const btnSrc = isRight ? fb.lanjutCerita : fb.cobaLagi;
+  const btnId = isRight ? 'btn-p28-feedback-continue' : 'btn-p28-feedback-retry';
+  const btnMod = isRight ? 'continue' : 'retry';
+  const label = isRight ? 'Lanjut Cerita' : 'Coba Lagi';
+  const cardAlt = isRight
+    ? 'Jawaban Benar! Misi Berhasil! Hebat! Pojok Budaya membuat budaya tetap dikenal.'
+    : 'Jawaban Salah! Belum Tepat, Yuk Coba Lagi!';
+
+  return `
+    <div class="p28-feedback-modal-view p28-feedback-modal-view--${isRight ? 'right' : 'wrong'}" id="p28-feedback-${isRight ? 'right' : 'wrong'}-view">
+      <div class="p28-feedback-canvas">
+        <img src="${fb.background}" alt="" class="layer layer-p28-bg" draggable="false" />
+        <img src="${fb.awan}" alt="" class="layer layer-p28-awan layer-p28-awan-left" style="${getCanvaStyle('p28Feedback', 'awanLeft')}" draggable="false" />
+        <img src="${fb.awan}" alt="" class="layer layer-p28-awan layer-p28-awan-right" style="${getCanvaStyle('p28Feedback', 'awanRight')}" draggable="false" />
+        <img src="${fb.hamparanRumput}" alt="" class="layer layer-p28-hamparan" style="${getCanvaStyle('p28Feedback', 'hamparanRumput')}" draggable="false" />
+
+        <img src="${fb.gadang}" alt="" class="layer layer-p28-house" style="${getCanvaStyle('p28Feedback', 'gadang')}" draggable="false" />
+        <img src="${fb.pohon}" alt="" class="layer layer-p28-pohon" style="${getCanvaStyle('p28Feedback', 'pohon')}" draggable="false" />
+        <img src="${fb.julangNgapak}" alt="" class="layer layer-p28-house" style="${getCanvaStyle('p28Feedback', 'julangNgapak')}" draggable="false" />
+        <img src="${fb.honai}" alt="" class="layer layer-p28-house" style="${getCanvaStyle('p28Feedback', 'honai')}" draggable="false" />
+
+        <img src="${fb.pagar}" alt="" class="layer layer-p28-pagar" style="${getCanvaStyle('p28Feedback', 'pagarLeft1')}" draggable="false" />
+        <img src="${fb.pagar}" alt="" class="layer layer-p28-pagar" style="${getCanvaStyle('p28Feedback', 'pagarLeft2')}" draggable="false" />
+        <img src="${fb.pagar}" alt="" class="layer layer-p28-pagar" style="${getCanvaStyle('p28Feedback', 'pagarRight1')}" draggable="false" />
+        <img src="${fb.pagar}" alt="" class="layer layer-p28-pagar" style="${getCanvaStyle('p28Feedback', 'pagarRight2')}" draggable="false" />
+
+        <img src="${fb.bunga}" alt="" class="layer layer-p28-bunga" style="${getCanvaStyle('p28Feedback', 'bungaLeft')}" draggable="false" />
+        <img src="${fb.bunga}" alt="" class="layer layer-p28-bunga" style="${getCanvaStyle('p28Feedback', 'bungaRight')}" draggable="false" />
+
+        <img src="${cardSrc}" alt="${cardAlt}" class="layer layer-p28-fb-card" style="${getCanvaStyle('p28Feedback', cardKey)}" draggable="false" />
+        <img src="${bannerSrc}" alt="${isRight ? 'Jawaban Benar' : 'Jawaban Salah'}" class="layer layer-p28-fb-banner" style="${getCanvaStyle('p28Feedback', bannerKey)}" draggable="false" />
+
+        <button
+          type="button"
+          class="p28-feedback-btn p28-feedback-btn--${btnMod}"
+          id="${btnId}"
+          style="${getCanvaStyle('p28Feedback', 'actionBtn')}"
+          aria-label="${label}"
+          title="${label}"
+        >
+          <img src="${btnSrc}" alt="${label}" class="p28-feedback-btn-img" draggable="false" />
+        </button>
+      </div>
+    </div>
+  `;
+}
+
+export function renderP28FeedbackRightHTML(assets) {
+  return renderP28FeedbackHTML({ isRight: true, assets });
+}
+
+export function renderP28FeedbackWrongHTML(assets) {
+  return renderP28FeedbackHTML({ isRight: false, assets });
 }

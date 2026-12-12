@@ -1,5 +1,5 @@
 import { pagesData } from './data/pagesData.js';
-import { renderPageHTML, renderP13FeedbackRightHTML, renderP13FeedbackWrongHTML, renderP14FeedbackRightHTML, renderP14FeedbackWrongHTML, renderP22FeedbackRightHTML, renderP22FeedbackWrongHTML, renderP23FeedbackRightHTML, renderP23FeedbackWrongHTML } from './components/pageRenderer.js';
+import { renderPageHTML, renderP13FeedbackRightHTML, renderP13FeedbackWrongHTML, renderP14FeedbackRightHTML, renderP14FeedbackWrongHTML, renderP22FeedbackRightHTML, renderP22FeedbackWrongHTML, renderP23FeedbackRightHTML, renderP23FeedbackWrongHTML, renderP28FeedbackRightHTML, renderP28FeedbackWrongHTML } from './components/pageRenderer.js';
 import { audioService } from './services/audioService.js';
 import { quizService } from './services/quizService.js';
 import { getMissionById } from './data/missionsData.js';
@@ -449,6 +449,24 @@ function setupInteractions() {
     endNoticeText: '🎉 Kuis Cerita 2 selesai! Halaman berikutnya segera hadir.'
   });
 
+  bindQuizPageInteraction({
+    optionSelector: '.p28-quiz-option-btn',
+    feedbackLayerId: '#p28-feedback-layer',
+    pageId: 28,
+    defaultCorrectKey: 'A',
+    preloadUrls: [
+      ...Object.values(currentPage.assets?.feedbackRight || {}),
+      ...Object.values(currentPage.assets?.feedbackWrong || {})
+    ],
+    renderRight: renderP28FeedbackRightHTML,
+    renderWrong: renderP28FeedbackWrongHTML,
+    continueBtnId: '#btn-p28-feedback-continue',
+    retryBtnId: '#btn-p28-feedback-retry',
+    rightAudioText: 'Jawaban benar! Misi berhasil! Hebat! Pojok Budaya membuat budaya tetap dikenal. Peduli budaya dapat dimulai dari hal sederhana.',
+    wrongAudioText: 'Belum tepat, yuk coba lagi! Budaya tetap dikenal jika kita mengenalkannya kepada teman. Pilih ide yang membuat budaya dilihat dan dipelajari.',
+    endNoticeText: '🎉 Misi Cerita 3 selesai! Halaman berikutnya segera hadir.'
+  });
+
   // Interactive Book Illustration on Page 15 (Saatnya Lanjut)
   const p15BukuPeta = stage.querySelector('#btn-p15-buku-peta');
   if (p15BukuPeta) {
@@ -601,6 +619,8 @@ function toggleAudioNarration(audioBtn) {
     textToRead = currentPage.bodyParagraphs && currentPage.bodyParagraphs.length > 0
       ? currentPage.bodyParagraphs.join(' ')
       : `Danu berkata, "Budaya kita banyak sekali. Bagaimana kalau suatu hari anak-anak tidak mengenalnya?" Naya terdiam. Ia sadar mengenal budaya tidak cukup saat tugas sekolah saja. Rafi dan Sinta saling berpandangan. Sinta bertanya, "Lalu, apa yang bisa kita lakukan?" Mereka mulai berpikir.`;
+  } else if (currentPage.type === 'content-page-28') {
+    textToRead = `Misi! ${currentPage.introText} ${currentPage.question} Pilihan A: Membuat Pojok Budaya di kelas dan mengenalkan budaya kepada teman. Pilihan B: Membiarkan saja, karena budaya tidak perlu dikenal. Pilihan C: Menunggu anak lain belajar budaya sendiri. Tekan salah satu pilihan jawabanmu.`;
   }
 
   isAudioSpeaking = true;

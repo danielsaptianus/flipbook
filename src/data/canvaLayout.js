@@ -1204,6 +1204,71 @@ export const canvaLayouts = {
   },
 
   // ==========================================================
+  // HALAMAN 28 (MISI CERITA 3: POJOK BUDAYA)
+  // ==========================================================
+  page28: {
+    // Awan Kiri & Kanan Atas
+    awanLeft:       { x: -0.44, y: 0.00, w: 2.63, h: 1.03, rotate: 0, flipH: true, zIndex: 2 },
+    awanRight:      { x:  5.79, y: 0.00, w: 2.63, h: 1.03, rotate: 0, zIndex: 2 },
+
+    // Hamparan Padang Rumput Hijau
+    hamparanRumput: { x: -0.29, y: 5.28, w: 8.57, h: 2.96, rotate: 0, zIndex: 4 },
+
+    // Rumah Adat Kiri & Pohon Latar
+    joglo:          { x:  1.02, y: 3.58, w: 3.08, h: 1.65, rotate: 0, zIndex: 5 },
+    gadang:         { x:  0.22, y: 3.80, w: 1.44, h: 1.78, rotate: 0, zIndex: 6 },
+    pohon:          { x: -0.88, y: 3.12, w: 2.18, h: 2.58, rotate: 0, zIndex: 7 },
+    julangNgapak:   { x: -0.36, y: 4.40, w: 1.53, h: 1.33, rotate: 0, zIndex: 8 },
+    honai:          { x:  1.02, y: 4.62, w: 1.24, h: 0.98, rotate: 0, zIndex: 8 },
+
+    // Pagar Kayu Kiri & Kanan
+    pagarLeft1:     { x: -0.08, y: 5.48, w: 1.43, h: 0.76, rotate: 0, zIndex: 10 },
+    pagarLeft2:     { x:  1.16, y: 5.48, w: 1.43, h: 0.76, rotate: 0, zIndex: 10 },
+    pagarRight1:    { x:  5.70, y: 6.56, w: 1.18, h: 0.62, rotate: 0, zIndex: 10 },
+    pagarRight2:    { x:  6.72, y: 6.56, w: 1.18, h: 0.62, rotate: 0, zIndex: 10 },
+
+    // Bunga Lili Bawah Kiri & Kanan
+    bungaLeft:      { x: -0.21, y: 6.68, w: 2.02, h: 1.33, rotate: 0, zIndex: 15 },
+    bungaRight:     { x:  6.40, y: 6.68, w: 2.02, h: 1.33, rotate: 0, zIndex: 15 },
+
+    // Kartu Misi, Cerita, Pertanyaan & Pilihan Jawaban
+    kartuMisi:       { x: 2.37, y: 0.56, w: 3.27, h: 0.89, rotate: 0, zIndex: 18 },
+    kartuCerita:     { x: 1.04, y: 1.41, w: 5.88, h: 1.38, rotate: 0, zIndex: 18 },
+    kartuPertanyaan: { x: 2.26, y: 2.50, w: 3.43, h: 1.92, rotate: 0, zIndex: 19 },
+    templateJawaban: { x: 1.51, y: 4.28, w: 5.34, h: 2.91, rotate: 0, zIndex: 18 },
+    optionA:         { x: 1.80, y: 4.86, w: 4.83, h: 0.53, rotate: 0, zIndex: 20 },
+    optionB:         { x: 1.80, y: 5.48, w: 4.85, h: 0.53, rotate: 0, zIndex: 20 },
+    optionC:         { x: 1.80, y: 6.14, w: 4.83, h: 0.41, rotate: 0, zIndex: 20 },
+  },
+
+  p28Feedback: {
+    awanLeft:       { x: -0.44, y: 0.00, w: 2.63, h: 1.03, rotate: 0, flipH: true, zIndex: 2 },
+    awanRight:      { x:  5.79, y: 0.00, w: 2.63, h: 1.03, rotate: 0, zIndex: 2 },
+    hamparanRumput: { x: -0.29, y: 5.28, w: 8.57, h: 2.96, rotate: 0, zIndex: 4 },
+    gadang:         { x:  0.36, y: 3.83, w: 1.27, h: 1.56, rotate: 0, zIndex: 5 },
+    pohon:          { x: -0.87, y: 3.20, w: 1.99, h: 2.36, rotate: 0, zIndex: 6 },
+    julangNgapak:   { x: -0.36, y: 4.40, w: 1.53, h: 1.33, rotate: 0, zIndex: 7 },
+    honai:          { x:  1.02, y: 4.71, w: 1.07, h: 0.84, rotate: 0, zIndex: 7 },
+    pagarLeft1:     { x: -0.08, y: 5.48, w: 1.43, h: 0.76, rotate: 0, zIndex: 10 },
+    pagarLeft2:     { x:  1.16, y: 5.48, w: 1.43, h: 0.76, rotate: 0, zIndex: 10 },
+    pagarRight1:    { x:  5.68, y: 6.59, w: 1.16, h: 0.61, rotate: 0, zIndex: 10 },
+    pagarRight2:    { x:  6.68, y: 6.59, w: 1.16, h: 0.61, rotate: 0, zIndex: 10 },
+    bungaLeft:      { x: -0.21, y: 6.68, w: 2.02, h: 1.33, rotate: 0, zIndex: 15 },
+    bungaRight:     { x:  6.40, y: 6.68, w: 2.02, h: 1.33, rotate: 0, zIndex: 15 },
+
+    // Benar
+    jawabanBenar:   { x:  1.54, y: 1.51, w: 4.73, h: 1.24, rotate: 0, zIndex: 20 },
+    misiBerhasil:   { x:  1.86, y: 2.39, w: 4.19, h: 3.00, rotate: 0, zIndex: 19 },
+
+    // Salah
+    jawabanSalah:   { x:  1.93, y: 1.70, w: 4.15, h: 1.08, rotate: 0, zIndex: 20 },
+    belumTepat:     { x:  1.95, y: 2.44, w: 4.19, h: 3.00, rotate: 0, zIndex: 19 },
+
+    // Tombol Aksi Bawah (Lanjut Cerita / Coba Lagi)
+    actionBtn:      { x:  2.47, y: 5.73, w: 2.97, h: 1.11, rotate: 0, zIndex: 22 },
+  },
+
+  // ==========================================================
   // MISI 01 / POP-UP MODAL (MISI 1: PEMECAHAN MASALAH)
   // ==========================================================
   mission01: {
