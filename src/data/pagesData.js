@@ -1149,5 +1149,39 @@ export const pagesData = [
       { id: 'btn-back', action: 'back', icon: '/icons/back.svg', label: 'Halaman Sebelumnya' },
       { id: 'btn-next', action: 'next', icon: '/icons/next.svg', label: 'Halaman Berikutnya' }
     ]
+  },
+  {
+    id: 29,
+    pageNumber: 29,
+    type: 'content-page-29',
+    title: 'Pojok Budaya Indonesia',
+    bodyParagraphs: [
+      'Mereka sepakat mengenalkan dan menjaga budaya. Mereka membuat Pojok Budaya Indonesia di Depan kelas. Teman-teman ikut membantu.',
+      'Naya membawa gambar Rumah Julang Ngapak dan pakaian adat Sunda. Rafi membawa gambar Rumah Gadang dan Makanan khas Sumatra barat.',
+      'Sinta membawa gambar Rumah Joglo dan Alat Musik dari Jawa Tengah. Danu membawa gambar Rumah Honai dan pakaian khas Papua. Mereka memajang semuanya di papan.'
+    ],
+    assets: {
+      background: '/pages/page-29/background.png',
+      awan: '/pages/page-29/awan.png',
+      hamparanRumput: '/pages/page-29/hamparan-rumput.png',
+      gadang: '/pages/page-29/gadang.png',
+      julangNgapak: '/pages/page-29/julang-ngapak.png',
+      sekolah: '/pages/page-29/sekolah.png',
+      pohon: '/pages/page-29/pohon.png',
+      pagar: '/pages/page-29/pagar.png',
+      benderaKecil: '/pages/page-29/bendera-kecil.png',
+      siswiSd: '/pages/page-29/siswi-sd.png',
+      anakSd: '/pages/page-29/anak-sd.png',
+      tigaOrangKiri: '/pages/page-29/3-orang-kiri.png',
+      mading: '/pages/page-29/mading.png',
+      bunga: '/pages/page-29/bunga.png',
+      teksCerita: '/pages/page-29/teks-cerita.png'
+    },
+    controls: [
+      { id: 'btn-audio', action: 'audio', icon: '/icons/audio.svg', label: 'Audio' },
+      { id: 'btn-home', action: 'home', icon: '/icons/home.svg', label: 'Beranda' },
+      { id: 'btn-back', action: 'back', icon: '/icons/back.svg', label: 'Halaman Sebelumnya' },
+      { id: 'btn-next', action: 'next', icon: '/icons/next.svg', label: 'Halaman Berikutnya' }
+    ]
   }
 ];

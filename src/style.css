@@ -3234,6 +3234,71 @@ body {
 }
 
 /* =========================================
+   PAGE 29 (CERITA 3: POJOK BUDAYA INDONESIA)
+   ========================================= */
+.page-29-canvas {
+  position: relative;
+  overflow: hidden;
+}
+
+.layer-p29-bg {
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.layer-p29-awan {
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0.78;
+  filter: brightness(1.32) saturate(0.8);
+}
+
+.layer-p29-awan-left {
+  animation: cloudFloatMirrored 18s ease-in-out infinite alternate;
+}
+
+.layer-p29-awan-right {
+  animation: cloudFloat 22s ease-in-out infinite alternate-reverse;
+}
+
+.layer-p29-hamparan,
+.layer-p29-pagar,
+.layer-p29-bendera,
+.layer-p29-bunga {
+  pointer-events: none;
+}
+
+.layer-p29-house,
+.layer-p29-sekolah,
+.layer-p29-pohon {
+  pointer-events: none;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.14));
+}
+
+.layer-p29-kid-bg,
+.layer-p29-kids-left,
+.layer-p29-mading {
+  pointer-events: none;
+  filter: drop-shadow(0 5px 12px rgba(0, 0, 0, 0.16));
+}
+
+.layer-p29-story-text {
+  z-index: 20;
+  pointer-events: none;
+}
+
+.floating-nav-dock--p29 {
+  bottom: 1.2%;
+  gap: clamp(6px, 1.4cqw, 14px);
+  z-index: 25;
+}
+
+/* =========================================
    MISI 01 POP-UP MODAL LAYER CLASSES
    ========================================= */
 .layer-p10-bg {

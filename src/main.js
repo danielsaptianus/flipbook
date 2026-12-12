@@ -621,6 +621,10 @@ function toggleAudioNarration(audioBtn) {
       : `Danu berkata, "Budaya kita banyak sekali. Bagaimana kalau suatu hari anak-anak tidak mengenalnya?" Naya terdiam. Ia sadar mengenal budaya tidak cukup saat tugas sekolah saja. Rafi dan Sinta saling berpandangan. Sinta bertanya, "Lalu, apa yang bisa kita lakukan?" Mereka mulai berpikir.`;
   } else if (currentPage.type === 'content-page-28') {
     textToRead = `Misi! ${currentPage.introText} ${currentPage.question} Pilihan A: Membuat Pojok Budaya di kelas dan mengenalkan budaya kepada teman. Pilihan B: Membiarkan saja, karena budaya tidak perlu dikenal. Pilihan C: Menunggu anak lain belajar budaya sendiri. Tekan salah satu pilihan jawabanmu.`;
+  } else if (currentPage.type === 'content-page-29') {
+    textToRead = currentPage.bodyParagraphs && currentPage.bodyParagraphs.length > 0
+      ? currentPage.bodyParagraphs.join(' ')
+      : `Mereka sepakat mengenalkan dan menjaga budaya. Mereka membuat Pojok Budaya Indonesia di Depan kelas. Teman-teman ikut membantu. Naya membawa gambar Rumah Julang Ngapak dan pakaian adat Sunda. Rafi membawa gambar Rumah Gadang dan Makanan khas Sumatra barat. Sinta membawa gambar Rumah Joglo dan Alat Musik dari Jawa Tengah. Danu membawa gambar Rumah Honai dan pakaian khas Papua. Mereka memajang semuanya di papan.`;
   }
 
   isAudioSpeaking = true;

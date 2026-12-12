@@ -85,6 +85,9 @@ export function renderPageHTML(pageData) {
   if (pageData.type === 'content-page-28') {
     return renderPage28(pageData);
   }
+  if (pageData.type === 'content-page-29') {
+    return renderPage29(pageData);
+  }
   return `<div class="page-canvas"><p>Halaman tidak ditemukan</p></div>`;
 }
 
@@ -2310,4 +2313,67 @@ export function renderP28FeedbackRightHTML(assets) {
 
 export function renderP28FeedbackWrongHTML(assets) {
   return renderP28FeedbackHTML({ isRight: false, assets });
+}
+
+function renderPage29(data) {
+  const { assets, controls, title, bodyParagraphs = [] } = data;
+  const controlsHTML = renderControlsHTML(controls);
+
+  return `
+    <article class="page-29-canvas page-canvas" data-page="${data.pageNumber}" aria-label="Halaman ${data.pageNumber}: ${title}">
+      <!-- Layer 1: Background Langit Senja Pink Hangat -->
+      <img src="${assets.background}" alt="" class="layer layer-p29-bg" draggable="false" />
+
+      <!-- Layer 2: Awan Kiri & Kanan Atas -->
+      <img src="${assets.awan}" alt="" class="layer layer-p29-awan layer-p29-awan-left" style="${getCanvaStyle('page29', 'awanLeft')}" draggable="false" />
+      <img src="${assets.awan}" alt="" class="layer layer-p29-awan layer-p29-awan-right" style="${getCanvaStyle('page29', 'awanRight')}" draggable="false" />
+
+      <!-- Layer 3: Hamparan Padang Rumput Hijau -->
+      <img src="${assets.hamparanRumput}" alt="" class="layer layer-p29-hamparan" style="${getCanvaStyle('page29', 'hamparanRumput')}" draggable="false" />
+
+      <!-- Layer 4: Rumah Adat, Sekolah & Pohon Latar -->
+      <img src="${assets.gadang}" alt="Rumah Gadang" class="layer layer-p29-house layer-p29-gadang" style="${getCanvaStyle('page29', 'gadang')}" draggable="false" />
+      <img src="${assets.sekolah}" alt="Gedung Sekolah" class="layer layer-p29-sekolah" style="${getCanvaStyle('page29', 'sekolah')}" draggable="false" />
+      <img src="${assets.pohon}" alt="Pohon Rindang" class="layer layer-p29-pohon" style="${getCanvaStyle('page29', 'pohon')}" draggable="false" />
+
+      <!-- Layer 5: Pagar Kayu Kiri & Rumah Julang Ngapak -->
+      <img src="${assets.pagar}" alt="" class="layer layer-p29-pagar" style="${getCanvaStyle('page29', 'pagarLeft1')}" draggable="false" />
+      <img src="${assets.pagar}" alt="" class="layer layer-p29-pagar" style="${getCanvaStyle('page29', 'pagarLeft2')}" draggable="false" />
+      <img src="${assets.julangNgapak}" alt="Rumah Julang Ngapak" class="layer layer-p29-house layer-p29-julang" style="${getCanvaStyle('page29', 'julangNgapak')}" draggable="false" />
+
+      <!-- Layer 6: Untaian Bendera Merah Putih Kecil -->
+      <img src="${assets.benderaKecil}" alt="" class="layer layer-p29-bendera" style="${getCanvaStyle('page29', 'bendera1')}" draggable="false" />
+      <img src="${assets.benderaKecil}" alt="" class="layer layer-p29-bendera" style="${getCanvaStyle('page29', 'bendera2')}" draggable="false" />
+      <img src="${assets.benderaKecil}" alt="" class="layer layer-p29-bendera" style="${getCanvaStyle('page29', 'bendera3')}" draggable="false" />
+
+      <!-- Layer 7: Teman Sekolah di Latar Tengah -->
+      <img src="${assets.siswiSd}" alt="Siswi SD membawa gambar" class="layer layer-p29-kid-bg" style="${getCanvaStyle('page29', 'siswiSd')}" draggable="false" />
+      <img src="${assets.anakSd}" alt="Siswa SD membawa gambar" class="layer layer-p29-kid-bg" style="${getCanvaStyle('page29', 'anakSd')}" draggable="false" />
+
+      <!-- Layer 8: 3 Teman Kiri & Papan Mading Pojok Budaya -->
+      <img src="${assets.tigaOrangKiri}" alt="Tiga sahabat berbusana adat membantu menghias Pojok Budaya" class="layer layer-p29-kids-left" style="${getCanvaStyle('page29', 'tigaOrangKiri')}" draggable="false" />
+      <img src="${assets.mading}" alt="Naya, Rafi, Sinta, dan Danu memajang gambar rumah adat, pakaian adat, makanan, dan alat musik di papan Pojok Budaya" class="layer layer-p29-mading" style="${getCanvaStyle('page29', 'mading')}" draggable="false" />
+
+      <!-- Layer 9: Semak Bunga Lili Kiri & Kanan Bawah -->
+      <img src="${assets.bunga}" alt="" class="layer layer-p29-bunga" style="${getCanvaStyle('page29', 'bungaLeft')}" draggable="false" />
+      <img src="${assets.bunga}" alt="" class="layer layer-p29-bunga" style="${getCanvaStyle('page29', 'bungaRight')}" draggable="false" />
+
+      <!-- Layer 10: Teks Narasi Cerita (Gambar Canva) -->
+      <img src="${assets.teksCerita}" alt="${bodyParagraphs.join(' ')}" class="layer layer-p29-story-text" style="${getCanvaStyle('page29', 'teksCerita')}" draggable="false" />
+      <div class="sr-only">
+        <h1>${title}</h1>
+        ${bodyParagraphs.map((p) => `<p>${p}</p>`).join('')}
+      </div>
+
+      <!-- Layer 11: Tombol Navigasi Floating (Audio, Home, Back, Next) -->
+      <nav class="floating-nav-dock floating-nav-dock--p29" id="floating-nav-dock" aria-label="Navigasi Halaman">
+        ${controlsHTML}
+      </nav>
+
+      <!-- Layer 12: Lingkaran Nomor Halaman (Kanan Bawah) -->
+      <div class="page-number-badge" aria-label="Halaman ${data.pageNumber}">
+        <span>${data.pageNumber}</span>
+      </div>
+    </article>
+  `;
 }

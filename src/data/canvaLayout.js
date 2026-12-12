@@ -1269,6 +1269,50 @@ export const canvaLayouts = {
   },
 
   // ==========================================================
+  // HALAMAN 29 (CERITA 3: POJOK BUDAYA INDONESIA DI DEPAN KELAS)
+  // ==========================================================
+  page29: {
+    // Awan Kiri & Kanan Atas
+    awanLeft:       { x: -1.35, y: 0.06, w: 3.57, h: 1.39, rotate: 0, flipH: true, zIndex: 2 },
+    awanRight:      { x:  5.78, y: 0.06, w: 3.57, h: 1.39, rotate: 0, zIndex: 2 },
+
+    // Hamparan Padang Rumput Hijau
+    hamparanRumput: { x: -0.29, y: 5.20, w: 8.57, h: 2.96, rotate: 0, zIndex: 4 },
+
+    // Rumah Adat, Sekolah & Pohon Latar
+    gadang:         { x: -0.27, y: 3.89, w: 1.55, h: 1.91, rotate: 0, zIndex: 5 },
+    sekolah:        { x:  4.66, y: 3.50, w: 3.39, h: 2.17, rotate: 0, zIndex: 6 },
+    pohon:          { x:  6.74, y: 3.20, w: 2.42, h: 2.87, rotate: 0, zIndex: 7 },
+
+    // Pagar Kayu Kiri (di belakang Julang Ngapak)
+    pagarLeft1:     { x: -0.49, y: 5.48, w: 1.41, h: 0.76, rotate: 0, zIndex: 7 },
+    pagarLeft2:     { x:  0.72, y: 5.48, w: 1.41, h: 0.76, rotate: 0, zIndex: 7 },
+
+    // Rumah Julang Ngapak
+    julangNgapak:   { x:  0.95, y: 4.43, w: 1.73, h: 1.51, rotate: 0, zIndex: 8 },
+
+    // Untaian Bendera Kecil Merah Putih (3 Segmen)
+    bendera1:       { x:  1.91, y: 4.52, w: 1.12, h: 0.38, rotate: 0, zIndex: 9 },
+    bendera2:       { x:  2.98, y: 4.54, w: 1.12, h: 0.38, rotate: 0, zIndex: 9 },
+    bendera3:       { x:  4.04, y: 4.54, w: 1.12, h: 0.38, rotate: 0, zIndex: 9 },
+
+    // Siswi & Siswa SD di Latar Tengah
+    siswiSd:        { x:  2.63, y: 4.92, w: 0.33, h: 0.76, rotate: 0, zIndex: 10 },
+    anakSd:         { x:  3.45, y: 4.90, w: 0.37, h: 0.74, rotate: 0, zIndex: 10 },
+
+    // 3 Teman Kiri & Papan Mading Pojok Budaya + 4 Sahabat
+    tigaOrangKiri:  { x:  0.98, y: 5.16, w: 1.74, h: 1.55, rotate: 0, zIndex: 12 },
+    mading:         { x:  2.96, y: 4.72, w: 5.00, h: 2.80, rotate: 0, zIndex: 12 },
+
+    // Bunga Lili Bawah Kiri & Kanan
+    bungaLeft:      { x: -0.21, y: 6.68, w: 2.02, h: 1.33, rotate: 0, zIndex: 15 },
+    bungaRight:     { x:  6.19, y: 6.69, w: 2.02, h: 1.33, rotate: 0, zIndex: 15 },
+
+    // Teks Narasi Cerita (Gambar Canva teks-cerita.png)
+    teksCerita:     { x:  0.60, y: 1.15, w: 7.05, h: 2.98, rotate: 0, zIndex: 20 },
+  },
+
+  // ==========================================================
   // MISI 01 / POP-UP MODAL (MISI 1: PEMECAHAN MASALAH)
   // ==========================================================
   mission01: {
