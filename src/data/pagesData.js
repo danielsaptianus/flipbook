@@ -1014,5 +1014,36 @@ export const pagesData = [
       { id: 'btn-back', action: 'back', icon: '/icons/back.svg', label: 'Halaman Sebelumnya' },
       { id: 'btn-next', action: 'next', icon: '/icons/next.svg', label: 'Halaman Berikutnya' }
     ]
+  },
+  {
+    id: 26,
+    pageNumber: 26,
+    type: 'content-page-26',
+    title: 'Tugas Keberagaman Budaya',
+    bodyParagraphs: [
+      'Naya, Rafi, Sinta, dan Danu mengerjakan tugas tentang keberagaman budaya. Mereka melihat banyak gambar rumah adat dan pakaian adat.',
+      'Naya mengenalkan Alat musik Angklung. Rafi menunjukkan Rumah Gadang. Sinta menunjukkan alat musik bonang dari jawa tengah. Dan Danu memperlihatkan Rumah Honai. Mereka kagum karena setiap warisan budaya memiliki bentuk dan ciri berbeda.'
+    ],
+    assets: {
+      background: '/pages/page-26/background.png',
+      awan: '/pages/page-26/awan.png',
+      gadang: '/pages/page-26/gadang.png',
+      rumahKiri: '/pages/page-26/rumah-kiri.png',
+      pohon: '/pages/page-26/pohon.png',
+      honai: '/pages/page-26/honai.png',
+      rumahKanan: '/pages/page-26/rumah-kanan.png',
+      hamparanRumput: '/pages/page-26/hamparan-rumput.png',
+      jalanBatu: '/pages/page-26/jalan-batu.png',
+      pagar: '/pages/page-26/pagar.png',
+      karpet: '/pages/page-26/karpet.png',
+      empatAnak: '/pages/page-26/4-anak.png',
+      bungaBawah: '/pages/page-26/bunga-bawah.png'
+    },
+    controls: [
+      { id: 'btn-audio', action: 'audio', icon: '/icons/audio.svg', label: 'Audio' },
+      { id: 'btn-home', action: 'home', icon: '/icons/home.svg', label: 'Beranda' },
+      { id: 'btn-back', action: 'back', icon: '/icons/back.svg', label: 'Halaman Sebelumnya' },
+      { id: 'btn-next', action: 'next', icon: '/icons/next.svg', label: 'Halaman Berikutnya' }
+    ]
   }
 ];

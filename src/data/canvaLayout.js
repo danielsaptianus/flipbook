@@ -655,20 +655,20 @@ export const canvaLayouts = {
     batu: { x: 3.2, y: 5.76, w: 0.68, h: 0.37, rotate: 0, zIndex: 10 },
 
     // Rumput Bunga Tengah (horizon di atas hamparan bawah & di belakang karakter)
-    rumputTengah: { x: -0.66, y: 5.50, w: 9.32, h: 0.85, rotate: 0, zIndex: 12 },
+    rumputTengah: { x: 0, y: 5.52, w: 9.36, h: 0.85, rotate: 0, zIndex: 12 },
 
     // Seruling Kanan
     seruling: { x: 0.72, y: 6.22, w: 0.93, h: 0.93, rotate: 0, zIndex: 15 },
 
     // 3 Karakter Cerita 2 (Sinta, Naya, Danu)
-    charSinta: { x: 1.58, y: 4.40, w: 1.64, h: 3.34, rotate: 0, zIndex: 19 },
-    charNaya: { x: 3.46, y: 4.35, w: 1.27, h: 3.34, rotate: 0, zIndex: 19 },
-    charDanu: { x: 4.84, y: 3.86, w: 1.44, h: 3.95, rotate: 0, zIndex: 19 },
+    charSinta: { x: 1.76, y: 4.17, w: 1.64, h: 3.33, rotate: 0, zIndex: 19 },
+    charNaya: { x: 3.61, y: 4.17, w: 1.26, h: 3.34, rotate: 0, zIndex: 19 },
+    charDanu: { x: 4.94, y: 3.74, w: 1.32, h: 3.62, rotate: 0, zIndex: 19 },
 
     // Label Nama Karakter Terpisah (di atas karakter & rumput)
-    namaSinta: { x: 1.65, y: 6.36, w: 1.50, h: 0.57, rotate: 0, zIndex: 21 },
-    namaNaya: { x: 3.28, y: 6.36, w: 1.50, h: 0.57, rotate: 0, zIndex: 21 },
-    namaDanu: { x: 5.04, y: 6.38, w: 1.47, h: 0.56, rotate: 0, zIndex: 21 },
+    namaSinta: { x: 1.64, y: 6.36, w: 1.50, h: 0.56, rotate: 0, zIndex: 21 },
+    namaNaya: { x: 3.28, y: 6.36, w: 1.50, h: 0.56, rotate: 0, zIndex: 21 },
+    namaDanu: { x: 5.02, y: 6.37, w: 1.47, h: 0.56, rotate: 0, zIndex: 21 },
 
     // Rumput Hamparan Depan Bawah
     rumputBawah: { x: 0.00, y: 6.30, w: 9.78, h: 3.03, rotate: 0, zIndex: 18 },
@@ -693,36 +693,38 @@ export const canvaLayouts = {
     matahari: { x: 5.77, y: 0.00, w: 2.19, h: 1.58, rotate: 0, zIndex: 2 },
 
     // Awan Lembut Atas Kanan
-    awan: { x: 3.94, y: -0.80, w: 4.71, h: 3.21, rotate: 0, zIndex: 3 },
+    awan: { x: -0.53, y: -0.48, w: 4.71, h: 3.21, rotate: 0, zIndex: 3 },
 
     // Teks Cerita Utama (Gambar dari Canva)
     teksCerita: { x: 0.80, y: 1.32, w: 6.49, h: 2.50, rotate: 0, zIndex: 4 },
 
     // Gedung Sekolah Kanan
-    sekolah: { x: 5.12, y: 3.40, w: 3.30, h: 2.12, rotate: 0, zIndex: 5 },
+    sekolah: { x: 5.12, y: 3.40, w: 3.30, h: 2.12, rotate: 0, zIndex: 10 },
 
     // Rumah-rumah Adat Belakang
-    rumahKanan: { x: 4.38, y: 5.86, w: 1.51, h: 1.23, rotate: 0, zIndex: 6 },
-    rumahTengah: { x: 4.36, y: 6.06, w: 1.45, h: 1.05, rotate: 0, zIndex: 6 },
+    rumahKanan: { x: 3.62, y: 4.25, w: 1.51, h: 1.23, rotate: 0, zIndex: 6 },
+    rumahTengah: { x: 2.6, y: 4.57, w: 1.45, h: 1.05, rotate: 0, zIndex: 6 },
     rumahKiri: { x: 0.05, y: 5.36, w: 1.28, h: 1.12, rotate: 0, zIndex: 6 },
 
     // Bendera Warna-warni Gantung
-    warnaWarni: { x: 2.15, y: 4.61, w: 1.90, h: 0.67, rotate: 0, zIndex: 7 },
+    warnaWarni1: { x: 2.15, y: 4.61, w: 1.90, h: 0.67, rotate: 0, zIndex: 7 },
+    warnaWarni2: { x: 3.96, y: 4.56, w: 1.52, h: 0.54, rotate: 0, zIndex: 7 },
 
     // Pohon Rindang Kiri
-    pohon: { x: -0.32, y: 3.81, w: 3.02, h: 3.06, rotate: 0, zIndex: 8 },
+    pohon: { x: -0.32, y: 3.81, w: 3.02, h: 3.06, rotate: 2.5, zIndex: 8 },
 
     // Jalan Setapak Melengkung
     jalan: { x: -0.20, y: 4.57, w: 8.45, h: 3.64, rotate: 0, zIndex: 9 },
 
     // Hamparan Rerumputan Samping Jalan
-    rumput: { x: 3.63, y: 4.99, w: 3.05, h: 1.20, rotate: 0, zIndex: 10 },
+    rumput: { x: -1.47 , y: 5.95, w: 2.97, h: 0.94, rotate: 0, zIndex: 10 },
 
     // Semak Hias Bunga & Kupu-kupu
-    bungaKupu: { x: 6.42, y: 5.31, w: 0.55, h: 0.41, rotate: 0, zIndex: 11 },
+    bungaKupu1: { x: 5.41, y: 5.34, w: 0.55, h: 0.41, rotate: 0, zIndex: 11 },
+    bungaKupu2: { x: 6.43, y: 5.34, w: 0.55, h: 0.41, rotate: 0, zIndex: 11 },
 
     // Anak-anak (Sinta, Naya, Danu Menggambar Bersama)
-    anakAnak: { x: 1.38, y: 4.76, w: 2.46, h: 2.26, rotate: 0, zIndex: 15 },
+    anakAnak: { x: 1.38, y: 4.76, w: 2.26, h: 2.26, rotate: 0, zIndex: 15 },
 
     // Rangkaian Bunga Sudut Kiri & Kanan Bawah
     bungaKiri: { x: -0.32, y: 6.54, w: 1.66, h: 1.66, rotate: 0, zIndex: 18 },
@@ -738,7 +740,7 @@ export const canvaLayouts = {
     warnaWarniRight: { x: 4.11, y: -0.11, w: 4.96, h: 1.29, rotate: 0, zIndex: 2 },
 
     // Teks Cerita Utama (Gambar dari Canva)
-    teksCerita: { x: 0.60, y: 1.24, w: 6.50, h: 2.50, rotate: 0, zIndex: 20 },
+    teksCerita: { x: 0.76, y: 1.24, w: 6.50, h: 2.50, rotate: 0, zIndex: 20 },
 
     // Panggung Teater Wayang Tengah
     teater: { x: 2.87, y: 3.79, w: 1.51, h: 2.00, rotate: 0, zIndex: 4 },
@@ -790,33 +792,33 @@ export const canvaLayouts = {
   // ==========================================================
   page19: {
     // Awan Tipis Langit Kiri Atas
-    awan:            { x: -0.35, y: 0.05,  w: 5.70, h: 5.29, rotate: 0, zIndex: 2 },
+    awan: { x: -1.02, y: -0.85,  w: 4.71, h: 3.2, rotate:34.1, zIndex: 2 },
 
     // Hamparan Rumput & Semak Latar Belakang
-    hamparanRumput:  { x: -0.37, y: 4.30,  w: 8.40, h: 3.70, rotate: 0, zIndex: 4 },
+    hamparanRumput: { x: -0.37, y: 4.30,  w: 8.40, h: 3.70, rotate: 0, zIndex: 4 },
 
     // Gedung Sekolah & Tiang Bendera Kiri
-    sekolah:         { x: -0.60, y: 3.93,  w: 3.98, h: 2.55, rotate: 0, zIndex: 5 },
+    sekolah: { x: -0.60, y: 3.93,  w: 3.98, h: 2.55, rotate: 0, zIndex: 5 },
 
     // Panggung Pertunjukan Mini & Karpet Merah Tengah
-    operaMini:       { x: 3.17,  y: 3.93,  w: 3.52, h: 2.72, rotate: 0, zIndex: 6 },
+    operaMini: { x: 3.17,  y: 3.93,  w: 3.52, h: 2.72, rotate: 0, zIndex: 6 },
 
     // 3 Karakter Sahabat Bekerja Sama di Tikar Kuning (Naya, Sinta, Danu)
-    tigaAnak:        { x: 0.87,  y: 5.87,  w: 2.53, h: 1.16, rotate: 0, zIndex: 10 },
+    tigaAnak: { x: 0.87,  y: 5.87,  w: 2.53, h: 1.16, rotate: 0, zIndex: 10 },
 
     // 2 Anak Menari / Bersorak Kanan & Kucing Oranye
-    duaAnak:         { x: 6.18,  y: 5.47,  w: 0.72, h: 0.92, rotate: 0, zIndex: 10 },
-    kucing:          { x: 6.88,  y: 5.51,  w: 0.72, h: 0.57, rotate: 0, zIndex: 10 },
+    duaAnak: { x: 6.18,  y: 5.47,  w: 0.72, h: 0.92, rotate: 0, zIndex: 10 },
+    kucing: { x: 6.88,  y: 5.51,  w: 0.72, h: 0.57, rotate: 0, zIndex: 10 },
 
     // Dedaunan & Bebatuan Bawah Kiri (flipH) dan Kanan
-    daunPohonKiri:   { x: 0.00,  y: 6.48,  w: 4.50, h: 1.53, rotate: 0, flipH: true, zIndex: 12 },
-    daunPohonKanan:  { x: 3.52,  y: 6.43,  w: 4.68, h: 1.59, rotate: 0, zIndex: 12 },
+    daunPohonKiri: { x: 0.00,  y: 6.48,  w: 4.50, h: 1.53, rotate: 0, flipH: true, zIndex: 12 },
+    daunPohonKanan: { x: 3.52,  y: 6.43,  w: 4.68, h: 1.59, rotate: 0, zIndex: 12 },
 
     // Untaian Bendera Warna-Warni Atas
-    warnaWarni:      { x: -0.60, y: -0.40, w: 9.16, h: 1.16, rotate: 0, zIndex: 15 },
+    warnaWarni: { x: -0.60, y: -0.40, w: 9.16, h: 1.16, rotate: 0, zIndex: 15 },
 
     // Teks Cerita Narasi Utama (Gambar dari Canva)
-    teksCerita:      { x: 0.88,  y: 1.66,  w: 6.17, h: 2.24, rotate: 0, zIndex: 20 },
+    teksCerita: { x: 0.88,  y: 1.66,  w: 6.17, h: 2.24, rotate: 0, zIndex: 20 },
   },
 
   // ==========================================================
@@ -1057,8 +1059,8 @@ export const canvaLayouts = {
   // ==========================================================
   page25: {
     // Awan Kiri & Kanan Atas
-    awanLeft:       { x: -0.10, y: 0.05, w: 4.14, h: 1.61, rotate: 0, flipH: true, zIndex: 2 },
-    awanRight:      { x:  3.96, y: 0.05, w: 4.14, h: 1.61, rotate: 0, zIndex: 2 },
+    awanLeft:       { x: -0.33, y: 0.05, w: 4.14, h: 1.61, rotate: 0, flipH: true, zIndex: 2 },
+    awanRight:      { x:  4.34, y: 0.05, w: 4.14, h: 1.61, rotate: 0, zIndex: 2 },
 
     // Rumah Adat Belakang (Kiri, Gadang, Honai, Kanan)
     gadang:         { x:  1.02, y: 3.32, w: 2.34, h: 2.89, rotate: 0, zIndex: 4 },
@@ -1126,6 +1128,43 @@ export const canvaLayouts = {
 
     // Judul Utama: WARISAN YANG HARUS DIJAGA
     warisanTitle:   { x:  1.44, y: 0.80, w: 5.20, h: 2.06, rotate: 0, zIndex: 18 },
+  },
+
+  // ==========================================================
+  // HALAMAN 26 (CERITA 3: TUGAS KEBERAGAMAN BUDAYA)
+  // ==========================================================
+  page26: {
+    // Awan Kiri & Kanan Atas
+    awanLeft:       { x: -0.35, y: 0.00, w: 3.70, h: 1.44, rotate: 0, zIndex: 2 },
+    awanRight:      { x:  4.40, y: 0.22, w: 4.14, h: 1.62, rotate: 0, flipH: true, zIndex: 2 },
+
+    // Hamparan Padang Rumput Hijau
+    hamparanRumput: { x: -0.29, y: 5.20, w: 8.57, h: 2.96, rotate: 0, zIndex: 4 },
+
+    // Rumah Adat Nusantara & Pohon Latar
+    gadang:         { x:  0.92, y: 3.68, w: 1.80, h: 2.21, rotate: 0, zIndex: 5 },
+    rumahKiri:      { x: -1.04, y: 4.39, w: 3.20, h: 1.72, rotate: 0, zIndex: 6 },
+    honai:          { x:  5.22, y: 3.66, w: 2.35, h: 1.87, rotate: 0, zIndex: 6 },
+    pohon:          { x: -1.04, y: 3.40, w: 2.34, h: 2.77, rotate: 0, zIndex: 7 },
+    rumahKanan:     { x:  6.28, y: 3.48, w: 2.78, h: 2.43, rotate: 0, zIndex: 7 },
+
+    // Jalan Batu Setapak Kanan
+    jalanBatu:      { x:  4.33, y: 5.54, w: 2.60, h: 3.01, rotate: 0, zIndex: 9 },
+
+    // Pagar Kayu Kiri & Kanan
+    pagarLeft:      { x:  0.00, y: 5.72, w: 1.65, h: 0.88, rotate: 0, zIndex: 10 },
+    pagarRight:     { x:  6.35, y: 5.66, w: 1.65, h: 0.88, rotate: 0, zIndex: 10 },
+
+    // Tikar Kotak Kuning & 4 Anak Sahabat Nusantara
+    karpet:         { x:  1.52, y: 6.24, w: 3.82, h: 1.05, rotate: 0, zIndex: 11 },
+    empatAnak:      { x:  1.66, y: 5.24, w: 3.56, h: 1.99, rotate: 0, zIndex: 12 },
+
+    // Bunga Lili Bawah Kiri & Kanan
+    bungaLeft:      { x: -0.20, y: 6.68, w: 2.02, h: 1.33, rotate: 0, zIndex: 15 },
+    bungaRight:     { x:  6.41, y: 6.69, w: 1.98, h: 1.31, rotate: 0, zIndex: 15 },
+
+    // Blok Teks Narasi Cerita Atas
+    storyText:      { x:  0.66, y: 1.40, w: 6.84, h: 2.35, rotate: 0, zIndex: 20 },
   },
 
   // ==========================================================

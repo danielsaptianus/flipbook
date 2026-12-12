@@ -76,6 +76,9 @@ export function renderPageHTML(pageData) {
   if (pageData.type === 'content-page-25') {
     return renderPage25(pageData);
   }
+  if (pageData.type === 'content-page-26') {
+    return renderPage26(pageData);
+  }
   return `<div class="page-canvas"><p>Halaman tidak ditemukan</p></div>`;
 }
 
@@ -1362,7 +1365,8 @@ function renderPage17(data) {
       <img src="${assets.rumahKiri}" alt="Rumah Adat Kiri" class="layer layer-p17-house layer-p17-house-left" style="${getCanvaStyle('page17', 'rumahKiri')}" draggable="false" />
 
       <!-- Layer 6: Bendera Segitiga Warna-warni -->
-      <img src="${assets.warnaWarni}" alt="Hiasan Bendera Warna-warni" class="layer layer-p17-bunting" style="${getCanvaStyle('page17', 'warnaWarni')}" draggable="false" />
+      <img src="${assets.warnaWarni}" alt="Hiasan Bendera Warna-warni" class="layer layer-p17-bunting" style="${getCanvaStyle('page17', 'warnaWarni1')}" draggable="false" />
+      <img src="${assets.warnaWarni}" alt="Hiasan Bendera Warna-warni" class="layer layer-p17-bunting" style="${getCanvaStyle('page17', 'warnaWarni2')}" draggable="false" />
 
       <!-- Layer 7: Pohon Rindang Kiri -->
       <img src="${assets.pohon}" alt="Pohon Rindang Kiri" class="layer layer-p17-tree" style="${getCanvaStyle('page17', 'pohon')}" draggable="false" />
@@ -1374,7 +1378,8 @@ function renderPage17(data) {
       <img src="${assets.rumput}" alt="" class="layer layer-p17-rumput" style="${getCanvaStyle('page17', 'rumput')}" draggable="false" />
 
       <!-- Layer 10: Semak Bunga & Kupu-kupu -->
-      <img src="${assets.bungaKupu}" alt="" class="layer layer-p17-bunga-kupu" style="${getCanvaStyle('page17', 'bungaKupu')}" draggable="false" />
+      <img src="${assets.bungaKupu}" alt="" class="layer layer-p17-bunga-kupu" style="${getCanvaStyle('page17', 'bungaKupu1')}" draggable="false" />
+      <img src="${assets.bungaKupu}" alt="" class="layer layer-p17-bunga-kupu" style="${getCanvaStyle('page17', 'bungaKupu2')}" draggable="false" />
 
       <!-- Layer 11: Tiga Sahabat Nusantara (Sinta, Naya, Danu) Menggambar Bersama -->
       <img src="${assets.anakAnak}" alt="Sinta, Naya, dan Danu menggambar bersama di tikar" class="layer layer-p17-children" style="${getCanvaStyle('page17', 'anakAnak')}" draggable="false" />
@@ -2038,6 +2043,67 @@ function renderPage25(data) {
       </nav>
 
       <!-- Layer 10: Lingkaran Nomor Halaman (Kanan Bawah) -->
+      <div class="page-number-badge" aria-label="Halaman ${data.pageNumber}">
+        <span>${data.pageNumber}</span>
+      </div>
+    </article>
+  `;
+}
+
+function renderPage26(data) {
+  const { assets, controls, title, bodyParagraphs = [] } = data;
+  const controlsHTML = renderControlsHTML(controls);
+
+  const paragraphsHTML = bodyParagraphs
+    .map((p) => `<p class="p26-story-p">${p}</p>`)
+    .join('');
+
+  return `
+    <article class="page-26-canvas page-canvas" data-page="${data.pageNumber}" aria-label="Halaman ${data.pageNumber}: ${title}">
+      <!-- Layer 1: Background Langit Senja Pink Hangat -->
+      <img src="${assets.background}" alt="" class="layer layer-p26-bg" draggable="false" />
+
+      <!-- Layer 2: Awan Kiri & Kanan Atas -->
+      <img src="${assets.awan}" alt="" class="layer layer-p26-awan layer-p26-awan-left" style="${getCanvaStyle('page26', 'awanLeft')}" draggable="false" />
+      <img src="${assets.awan}" alt="" class="layer layer-p26-awan layer-p26-awan-right" style="${getCanvaStyle('page26', 'awanRight')}" draggable="false" />
+
+      <!-- Layer 3: Hamparan Padang Rumput Hijau -->
+      <img src="${assets.hamparanRumput}" alt="" class="layer layer-p26-hamparan" style="${getCanvaStyle('page26', 'hamparanRumput')}" draggable="false" />
+
+      <!-- Layer 4: Rumah Adat Nusantara & Pohon Latar -->
+      <img src="${assets.gadang}" alt="Rumah Gadang (Sumatera Barat)" class="layer layer-p26-house layer-p26-gadang" style="${getCanvaStyle('page26', 'gadang')}" draggable="false" />
+      <img src="${assets.rumahKiri}" alt="Rumah Adat Kiri" class="layer layer-p26-house layer-p26-rumah-kiri" style="${getCanvaStyle('page26', 'rumahKiri')}" draggable="false" />
+      <img src="${assets.honai}" alt="Rumah Honai (Papua)" class="layer layer-p26-house layer-p26-honai" style="${getCanvaStyle('page26', 'honai')}" draggable="false" />
+      <img src="${assets.pohon}" alt="Pohon Rindang" class="layer layer-p26-pohon" style="${getCanvaStyle('page26', 'pohon')}" draggable="false" />
+      <img src="${assets.rumahKanan}" alt="Rumah Adat Kanan" class="layer layer-p26-house layer-p26-rumah-kanan" style="${getCanvaStyle('page26', 'rumahKanan')}" draggable="false" />
+
+      <!-- Layer 5: Jalan Batu Setapak Kanan -->
+      <img src="${assets.jalanBatu}" alt="" class="layer layer-p26-jalan" style="${getCanvaStyle('page26', 'jalanBatu')}" draggable="false" />
+
+      <!-- Layer 6: Pagar Kayu Kiri & Kanan -->
+      <img src="${assets.pagar}" alt="" class="layer layer-p26-pagar" style="${getCanvaStyle('page26', 'pagarLeft')}" draggable="false" />
+      <img src="${assets.pagar}" alt="" class="layer layer-p26-pagar" style="${getCanvaStyle('page26', 'pagarRight')}" draggable="false" />
+
+      <!-- Layer 7: Tikar Kotak Kuning & Empat Sahabat Mengerjakan Tugas -->
+      <img src="${assets.karpet}" alt="" class="layer layer-p26-karpet" style="${getCanvaStyle('page26', 'karpet')}" draggable="false" />
+      <img src="${assets.empatAnak}" alt="Naya, Rafi, Sinta, dan Danu berdiskusi mengenai budaya dan alat musik daerah di atas tikar" class="layer layer-p26-kids" style="${getCanvaStyle('page26', 'empatAnak')}" draggable="false" />
+
+      <!-- Layer 8: Semak Bunga Lili Kiri & Kanan Bawah -->
+      <img src="${assets.bungaBawah}" alt="" class="layer layer-p26-bunga" style="${getCanvaStyle('page26', 'bungaLeft')}" draggable="false" />
+      <img src="${assets.bungaBawah}" alt="" class="layer layer-p26-bunga" style="${getCanvaStyle('page26', 'bungaRight')}" draggable="false" />
+
+      <!-- Layer 9: Teks Narasi Cerita -->
+      <div class="layer layer-p26-story-text" style="${getCanvaStyle('page26', 'storyText')}">
+        <h1 class="sr-only">${title}</h1>
+        ${paragraphsHTML}
+      </div>
+
+      <!-- Layer 10: Tombol Navigasi Floating (Audio, Home, Back, Next) -->
+      <nav class="floating-nav-dock floating-nav-dock--p26" id="floating-nav-dock" aria-label="Navigasi Halaman">
+        ${controlsHTML}
+      </nav>
+
+      <!-- Layer 11: Lingkaran Nomor Halaman (Kanan Bawah) -->
       <div class="page-number-badge" aria-label="Halaman ${data.pageNumber}">
         <span>${data.pageNumber}</span>
       </div>

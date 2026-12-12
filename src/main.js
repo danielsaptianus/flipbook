@@ -593,6 +593,10 @@ function toggleAudioNarration(audioBtn) {
     textToRead = `Saatnya lanjut! Yuk, lanjut ke cerita berikutnya! Ketuk gambar buku terbuka atau tombol lanjut untuk meneruskan petualangan.`;
   } else if (currentPage.type === 'content-page-25') {
     textToRead = `Cerita 3. Warisan yang Harus Dijaga! Bersama Naya dari Jawa Barat, Rafi dari Sumatera Barat, Sinta dari Jawa Tengah, dan Danu dari Papua.`;
+  } else if (currentPage.type === 'content-page-26') {
+    textToRead = currentPage.bodyParagraphs && currentPage.bodyParagraphs.length > 0
+      ? currentPage.bodyParagraphs.join(' ')
+      : `Naya, Rafi, Sinta, dan Danu mengerjakan tugas tentang keberagaman budaya. Mereka melihat banyak gambar rumah adat dan pakaian adat. Naya mengenalkan Alat musik Angklung. Rafi menunjukkan Rumah Gadang. Sinta menunjukkan alat musik bonang dari jawa tengah. Dan Danu memperlihatkan Rumah Honai. Mereka kagum karena setiap warisan budaya memiliki bentuk dan ciri berbeda.`;
   }
 
   isAudioSpeaking = true;

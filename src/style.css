@@ -2951,6 +2951,84 @@ body {
 }
 
 /* =========================================
+   PAGE 26 (CERITA 3: TUGAS KEBERAGAMAN BUDAYA)
+   ========================================= */
+.page-26-canvas {
+  position: relative;
+  overflow: hidden;
+}
+
+.layer-p26-bg {
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.layer-p26-awan {
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0.72;
+  filter: brightness(1.38) saturate(0.75);
+}
+
+.layer-p26-awan-left {
+  animation: cloudFloat 18s ease-in-out infinite alternate;
+}
+
+.layer-p26-awan-right {
+  animation: cloudFloatMirrored 22s ease-in-out infinite alternate-reverse;
+}
+
+.layer-p26-hamparan,
+.layer-p26-jalan,
+.layer-p26-pagar,
+.layer-p26-karpet,
+.layer-p26-bunga {
+  pointer-events: none;
+}
+
+.layer-p26-house,
+.layer-p26-pohon {
+  pointer-events: none;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.14));
+}
+
+.layer-p26-kids {
+  pointer-events: none;
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.18));
+}
+
+.layer-p26-story-text {
+  z-index: 20;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.p26-story-p {
+  margin: 0;
+  font-family: 'Fredoka', 'Nunito', sans-serif;
+  font-weight: 600;
+  font-size: 2.94cqw;
+  line-height: 1.23;
+  letter-spacing: 0.005em;
+  color: #5d2c1d;
+  text-align: justify;
+  text-align-last: left;
+}
+
+.floating-nav-dock--p26 {
+  bottom: 1.2%;
+  gap: clamp(6px, 1.4cqw, 14px);
+  z-index: 25;
+}
+
+/* =========================================
    MISI 01 POP-UP MODAL LAYER CLASSES
    ========================================= */
 .layer-p10-bg {
