@@ -3299,6 +3299,917 @@ body {
 }
 
 /* =========================================
+   PAGE 30 (CERITA 3: ANTUSIASME DI POJOK BUDAYA)
+   ========================================= */
+.page-30-canvas {
+  position: relative;
+  overflow: hidden;
+}
+
+.layer-p30-bg {
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.layer-p30-awan {
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0.78;
+  filter: brightness(1.32) saturate(0.8);
+}
+
+.layer-p30-awan-left {
+  animation: cloudFloatMirrored 18s ease-in-out infinite alternate;
+}
+
+.layer-p30-awan-right {
+  animation: cloudFloat 22s ease-in-out infinite alternate-reverse;
+}
+
+.layer-p30-hamparan,
+.layer-p30-rumput,
+.layer-p30-pagar,
+.layer-p30-bendera,
+.layer-p30-bunga {
+  pointer-events: none;
+}
+
+.layer-p30-house,
+.layer-p30-sekolah,
+.layer-p30-pohon {
+  pointer-events: none;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.14));
+}
+
+.layer-p30-pojok-budaya,
+.layer-p30-student {
+  pointer-events: none;
+  filter: drop-shadow(0 5px 12px rgba(0, 0, 0, 0.16));
+}
+
+.layer-p30-story-text {
+  z-index: 20;
+  pointer-events: none;
+}
+
+.floating-nav-dock--p30 {
+  bottom: 1.2%;
+  gap: clamp(6px, 1.4cqw, 14px);
+  z-index: 25;
+}
+
+/* =========================================
+   PAGE 31 (CERITA 3: POJOK BUDAYA SELESAI)
+   ========================================= */
+.page-31-canvas {
+  position: relative;
+  overflow: hidden;
+}
+
+.layer-p31-bg {
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.layer-p31-awan {
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0.78;
+  filter: brightness(1.32) saturate(0.8);
+}
+
+.layer-p31-awan-left {
+  animation: cloudFloatMirrored 18s ease-in-out infinite alternate;
+}
+
+.layer-p31-awan-right {
+  animation: cloudFloat 22s ease-in-out infinite alternate-reverse;
+}
+
+.layer-p31-hamparan,
+.layer-p31-rumput,
+.layer-p31-pagar,
+.layer-p31-bendera,
+.layer-p31-bunga {
+  pointer-events: none;
+}
+
+.layer-p31-house,
+.layer-p31-sekolah,
+.layer-p31-pohon,
+.layer-p31-signpost {
+  pointer-events: none;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.14));
+}
+
+.layer-p31-crowd-left,
+.layer-p31-crowd-main {
+  pointer-events: none;
+  filter: drop-shadow(0 5px 12px rgba(0, 0, 0, 0.16));
+}
+
+.layer-p31-story-text {
+  z-index: 20;
+  pointer-events: none;
+}
+
+.floating-nav-dock--p31 {
+  bottom: 1.2%;
+  gap: clamp(6px, 1.4cqw, 14px);
+  z-index: 25;
+}
+
+/* =========================================
+   PAGE 32 (KUIS CERITA 3 - SOAL 1)
+   ========================================= */
+.page-32-canvas {
+  position: relative;
+  overflow: hidden;
+}
+
+.layer-p32-bg {
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.layer-p32-awan {
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0.78;
+  filter: brightness(1.32) saturate(0.8);
+}
+
+.layer-p32-awan-left {
+  animation: cloudFloatMirrored 18s ease-in-out infinite alternate;
+}
+
+.layer-p32-awan-right {
+  animation: cloudFloat 22s ease-in-out infinite alternate-reverse;
+}
+
+.layer-p32-hamparan,
+.layer-p32-rumput,
+.layer-p32-pagar,
+.layer-p32-banner,
+.layer-p32-card,
+.layer-p32-fb-pill,
+.layer-p32-fb-card {
+  pointer-events: none;
+}
+
+.layer-p32-sekolah,
+.layer-p32-pohon,
+.layer-p32-house {
+  pointer-events: none;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.14));
+}
+
+.layer-p32-banner,
+.layer-p32-fb-pill {
+  filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.14));
+}
+
+.p32-quiz-options-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 20;
+  pointer-events: none;
+}
+
+.p32-quiz-option-btn {
+  position: absolute;
+  pointer-events: auto;
+  background: transparent;
+  border: 2px solid transparent;
+  border-radius: 12px;
+  cursor: pointer;
+  padding: 0;
+  outline: none;
+  transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275), filter 0.2s ease;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.p32-quiz-option-img {
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  transition: transform 0.2s ease;
+}
+
+.p32-quiz-option-btn:hover {
+  transform: translateY(-2px) scale(1.02);
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.15));
+}
+
+.p32-quiz-option-btn:active {
+  transform: scale(0.98);
+}
+
+.p32-quiz-option-btn.is-correct {
+  filter: drop-shadow(0 0 12px rgba(34, 197, 94, 0.65));
+}
+
+.p32-quiz-option-btn.is-wrong {
+  filter: drop-shadow(0 0 12px rgba(239, 68, 68, 0.65));
+}
+
+.p32-feedback-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 80;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.28s ease;
+}
+
+.p32-feedback-layer.is-active {
+  pointer-events: auto;
+  opacity: 1;
+}
+
+.p32-feedback-modal-view,
+.p32-feedback-canvas {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.p32-feedback-btn {
+  position: absolute;
+  left: 50%;
+  bottom: 6.5%;
+  transform: translateX(-50%);
+  z-index: 30;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 28px;
+  font-family: inherit;
+  font-size: clamp(14px, 1.8cqw, 18px);
+  font-weight: 700;
+  border-radius: 9999px;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+  transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.2s ease;
+}
+
+.p32-feedback-btn--continue {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  color: #ffffff;
+  border: 2px solid #34d399;
+}
+
+.p32-feedback-btn--continue:hover {
+  transform: translateX(-50%) translateY(-2px) scale(1.04);
+  box-shadow: 0 12px 24px rgba(16, 185, 129, 0.4);
+}
+
+.p32-feedback-btn--retry {
+  background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+  color: #ffffff;
+  border: 2px solid #fbbf24;
+}
+
+.p32-feedback-btn--retry:hover {
+  transform: translateX(-50%) translateY(-2px) scale(1.04);
+  box-shadow: 0 12px 24px rgba(245, 158, 11, 0.4);
+}
+
+.p32-feedback-btn:active {
+  transform: translateX(-50%) scale(0.97);
+}
+
+.p32-btn-icon {
+  width: 20px;
+  height: 20px;
+}
+
+.floating-nav-dock--p32 {
+  bottom: 1.2%;
+  gap: clamp(6px, 1.4cqw, 14px);
+  z-index: 25;
+}
+
+/* =========================================
+   PAGE 33 (KUIS CERITA 3 - SOAL 2)
+   ========================================= */
+.page-33-canvas {
+  position: relative;
+  overflow: hidden;
+}
+
+.layer-p33-bg {
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.layer-p33-awan {
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0.78;
+  filter: brightness(1.32) saturate(0.8);
+}
+
+.layer-p33-awan-left {
+  animation: cloudFloatMirrored 18s ease-in-out infinite alternate;
+}
+
+.layer-p33-awan-right {
+  animation: cloudFloat 22s ease-in-out infinite alternate-reverse;
+}
+
+.layer-p33-hamparan,
+.layer-p33-rumput,
+.layer-p33-jalan,
+.layer-p33-sign,
+.layer-p33-pagar,
+.layer-p33-banner,
+.layer-p33-card,
+.layer-p33-fb-pill,
+.layer-p33-fb-card {
+  pointer-events: none;
+}
+
+.layer-p33-sekolah,
+.layer-p33-pohon,
+.layer-p33-house {
+  pointer-events: none;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.14));
+}
+
+.layer-p33-banner,
+.layer-p33-fb-pill {
+  filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.14));
+}
+
+.p33-quiz-options-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 20;
+  pointer-events: none;
+}
+
+.p33-quiz-option-btn {
+  position: absolute;
+  pointer-events: auto;
+  background: transparent;
+  border: 2px solid transparent;
+  border-radius: 12px;
+  cursor: pointer;
+  padding: 0;
+  outline: none;
+  transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275), filter 0.2s ease;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.p33-quiz-option-img {
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  transition: transform 0.2s ease;
+}
+
+.p33-quiz-option-btn:hover {
+  transform: translateY(-2px) scale(1.02);
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.15));
+}
+
+.p33-quiz-option-btn:active {
+  transform: scale(0.98);
+}
+
+.p33-quiz-option-btn.is-correct {
+  filter: drop-shadow(0 0 12px rgba(34, 197, 94, 0.65));
+}
+
+.p33-quiz-option-btn.is-wrong {
+  filter: drop-shadow(0 0 12px rgba(239, 68, 68, 0.65));
+}
+
+.p33-feedback-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 80;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.28s ease;
+}
+
+.p33-feedback-layer.is-active {
+  pointer-events: auto;
+  opacity: 1;
+}
+
+.p33-feedback-modal-view,
+.p33-feedback-canvas {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.p33-feedback-btn {
+  position: absolute;
+  left: 50%;
+  bottom: 7.5%;
+  transform: translateX(-50%);
+  z-index: 30;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 26px;
+  font-family: inherit;
+  font-size: clamp(14px, 1.8cqw, 18px);
+  font-weight: 700;
+  border-radius: 9999px;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+  transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.2s ease;
+}
+
+.p33-feedback-btn--continue {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  color: #ffffff;
+  border: 2px solid #34d399;
+}
+
+.p33-feedback-btn--continue:hover {
+  transform: translateX(-50%) translateY(-2px) scale(1.04);
+  box-shadow: 0 12px 24px rgba(16, 185, 129, 0.4);
+}
+
+.p33-feedback-btn--retry {
+  background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+  color: #ffffff;
+  border: 2px solid #fbbf24;
+}
+
+.p33-feedback-btn--retry:hover {
+  transform: translateX(-50%) translateY(-2px) scale(1.04);
+  box-shadow: 0 12px 24px rgba(245, 158, 11, 0.4);
+}
+
+.p33-feedback-btn:active {
+  transform: translateX(-50%) scale(0.97);
+}
+
+.p33-btn-icon {
+  width: 20px;
+  height: 20px;
+}
+
+.floating-nav-dock--p33 {
+  bottom: 1.2%;
+  gap: clamp(6px, 1.4cqw, 14px);
+  z-index: 25;
+}
+
+/* =========================================
+   GAMES 1 (MURNI GAME INTERAKTIF: PERTUNJUKAN TIGA STAN)
+   ========================================= */
+.game-1-canvas {
+  position: relative;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.layer-g1-sky,
+.layer-g1-hills,
+.layer-g1-grass,
+.layer-g1-topbar,
+.layer-g1-badge,
+.layer-g1-title,
+.layer-g1-icon,
+.layer-g1-instruction,
+.layer-g1-char,
+.layer-g1-fb-decor,
+.layer-g1-fb-card {
+  pointer-events: none;
+}
+
+.layer-g1-char {
+  filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.18));
+}
+
+.layer-g1-star {
+  pointer-events: none;
+  transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), filter 0.3s ease;
+}
+
+.layer-g1-star.is-lit {
+  filter: drop-shadow(0 0 8px rgba(250, 204, 21, 0.85));
+  animation: g1StarPop 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes g1StarPop {
+  0% { transform: scale(0.6) rotate(-18deg); }
+  60% { transform: scale(1.25) rotate(8deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+
+.g1-flying-star {
+  position: absolute;
+  z-index: 95;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  will-change: transform, opacity;
+}
+
+.g1-flying-star img {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 0 12px rgba(250, 204, 21, 0.95)) drop-shadow(0 4px 10px rgba(245, 158, 11, 0.6));
+}
+
+.g1-flying-star-halo {
+  position: absolute;
+  inset: -45%;
+  z-index: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(254, 240, 138, 0.9) 0%, rgba(250, 204, 21, 0.45) 45%, rgba(250, 204, 21, 0) 72%);
+  pointer-events: none;
+}
+
+.g1-card-btn {
+  position: absolute;
+  display: block;
+  pointer-events: auto;
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: grab;
+  touch-action: none;
+  outline: none;
+  transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.22s ease, filter 0.2s ease;
+}
+
+.g1-card-btn:hover:not(.is-placed) {
+  transform: translateY(-3px) scale(1.03);
+  filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.16));
+}
+
+.g1-card-btn:active:not(.is-placed) {
+  cursor: grabbing;
+}
+
+.g1-card-btn.is-selected {
+  transform: translateY(-4px) scale(1.04);
+  filter: drop-shadow(0 0 12px rgba(245, 158, 11, 0.85));
+}
+
+.g1-card-btn.is-dragging {
+  opacity: 0.28;
+  transform: scale(0.95);
+}
+
+.g1-card-btn.is-placed {
+  opacity: 0.2;
+  filter: grayscale(0.5);
+  cursor: default;
+  pointer-events: none;
+}
+
+.g1-card-btn.is-nudge {
+  animation: g1CardNudge 0.45s ease;
+}
+
+@keyframes g1CardNudge {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px) rotate(-1.5deg); }
+  75% { transform: translateX(5px) rotate(1.5deg); }
+}
+
+.g1-card-img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+}
+
+.g1-drag-ghost {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9999;
+  pointer-events: none;
+  will-change: transform;
+  filter: drop-shadow(0 14px 24px rgba(0, 0, 0, 0.28));
+}
+
+.g1-drag-ghost img {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.g1-stand-dropzone {
+  position: absolute;
+  pointer-events: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  border-radius: 14px;
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.g1-stand-dropzone.is-selectable {
+  cursor: pointer;
+}
+
+.g1-stand-dropzone.is-selectable .g1-stand-slot,
+.g1-stand-dropzone.is-drag-over .g1-stand-slot {
+  transform: scale(1.05);
+  filter: drop-shadow(0 0 10px rgba(16, 185, 129, 0.7));
+}
+
+.g1-stand-dropzone.is-drag-over {
+  transform: translateY(-3px) scale(1.03);
+}
+
+.g1-stand-slot {
+  position: relative;
+  width: 96%;
+  height: 24%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 2%;
+  z-index: 3;
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.g1-tarik-hint {
+  width: 94%;
+  height: 82%;
+  object-fit: contain;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.g1-tarik-hint.is-hidden {
+  opacity: 0;
+}
+
+.g1-stand-tray {
+  position: absolute;
+  inset: -14% -4%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4%;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.g1-placed-chip {
+  position: relative;
+  width: 48%;
+  aspect-ratio: 1.54 / 1;
+  background: transparent;
+  border: none;
+  padding: 0;
+  pointer-events: none;
+  border-radius: 8px;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.22));
+  transition: filter 0.2s ease;
+  animation: g1ChipDrop 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes g1ChipDrop {
+  0% { transform: scale(0.75) translateY(-8px); opacity: 0.4; }
+  100% { transform: scale(1) translateY(0); opacity: 1; }
+}
+
+.g1-placed-chip img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  border-radius: 6px;
+  pointer-events: none;
+}
+
+.g1-placed-chip.is-correct {
+  filter: drop-shadow(0 0 10px rgba(34, 197, 94, 0.9));
+}
+
+.g1-placed-chip.is-wrong {
+  filter: drop-shadow(0 0 10px rgba(239, 68, 68, 0.95));
+  animation: g1CardNudge 0.4s ease;
+}
+
+.g1-stand-img {
+  width: 98%;
+  height: 76%;
+  object-fit: contain;
+  pointer-events: none;
+  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.15));
+}
+
+.g1-check-btn {
+  position: absolute;
+  display: block;
+  pointer-events: auto;
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  outline: none;
+  transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275), filter 0.2s ease;
+}
+
+.g1-check-btn:hover {
+  transform: translateY(-2px) scale(1.04);
+  filter: drop-shadow(0 8px 16px rgba(16, 185, 129, 0.42));
+}
+
+.g1-check-btn:active {
+  transform: scale(0.97);
+}
+
+.g1-check-btn.is-ready {
+  animation: g1CheckPulse 1.6s ease-in-out infinite;
+}
+
+@keyframes g1CheckPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.035); }
+}
+
+.g1-check-img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.2));
+}
+
+.g1-feedback-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 80;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.28s ease;
+}
+
+.g1-feedback-layer.is-active {
+  pointer-events: auto;
+  opacity: 1;
+}
+
+.g1-feedback-modal-view,
+.g1-feedback-canvas {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.layer-g1-fb-bg {
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.layer-g1-fb-awan {
+  pointer-events: none;
+  animation: cloudFloat 16s ease-in-out infinite alternate;
+}
+
+.layer-g1-fb-card {
+  filter: drop-shadow(0 10px 22px rgba(0, 0, 0, 0.2));
+  animation: g1ChipDrop 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.g1-feedback-actions {
+  position: absolute;
+  left: 50%;
+  bottom: 5.5%;
+  transform: translateX(-50%);
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.g1-feedback-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 26px;
+  font-family: inherit;
+  font-size: clamp(13px, 1.7cqw, 17px);
+  font-weight: 700;
+  border-radius: 9999px;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+  transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.2s ease;
+}
+
+.g1-feedback-btn--continue {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  color: #ffffff;
+  border: 2px solid #34d399;
+}
+
+.g1-feedback-btn--continue:hover {
+  transform: translateY(-2px) scale(1.04);
+  box-shadow: 0 12px 24px rgba(16, 185, 129, 0.45);
+}
+
+.g1-feedback-btn--retry {
+  background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+  color: #ffffff;
+  border: 2px solid #fbbf24;
+}
+
+.g1-feedback-btn--retry:hover {
+  transform: translateY(-2px) scale(1.04);
+  box-shadow: 0 12px 24px rgba(245, 158, 11, 0.45);
+}
+
+.g1-feedback-btn--secondary {
+  background: linear-gradient(135deg, #ffffff 0%, #f1f5f9 100%);
+  color: #1e293b;
+  border: 2px solid #cbd5e1;
+}
+
+.g1-feedback-btn--secondary:hover {
+  transform: translateY(-2px) scale(1.04);
+  box-shadow: 0 10px 20px rgba(15, 23, 42, 0.2);
+}
+
+.g1-feedback-btn:active {
+  transform: scale(0.97);
+}
+
+.g1-btn-icon {
+  width: 19px;
+  height: 19px;
+}
+
+.floating-nav-dock--g1 {
+  bottom: 0.9%;
+  gap: clamp(6px, 1.3cqw, 12px);
+  z-index: 25;
+}
+
+.floating-nav-dock--g1 .floating-nav-btn {
+  width: clamp(40px, 8.2cqw, 72px);
+  height: clamp(40px, 8.2cqw, 72px);
+}
+
+/* =========================================
    MISI 01 POP-UP MODAL LAYER CLASSES
    ========================================= */
 .layer-p10-bg {

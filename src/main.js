@@ -1,28 +1,43 @@
 import { pagesData } from './data/pagesData.js';
-import { renderPageHTML, renderP13FeedbackRightHTML, renderP13FeedbackWrongHTML, renderP14FeedbackRightHTML, renderP14FeedbackWrongHTML, renderP22FeedbackRightHTML, renderP22FeedbackWrongHTML, renderP23FeedbackRightHTML, renderP23FeedbackWrongHTML, renderP28FeedbackRightHTML, renderP28FeedbackWrongHTML } from './components/pageRenderer.js';
+import { renderPageHTML, renderP13FeedbackRightHTML, renderP13FeedbackWrongHTML, renderP14FeedbackRightHTML, renderP14FeedbackWrongHTML, renderP22FeedbackRightHTML, renderP22FeedbackWrongHTML, renderP23FeedbackRightHTML, renderP23FeedbackWrongHTML, renderP28FeedbackRightHTML, renderP28FeedbackWrongHTML, renderP32FeedbackRightHTML, renderP32FeedbackWrongHTML, renderP33FeedbackRightHTML, renderP33FeedbackWrongHTML } from './components/pageRenderer.js';
 import { audioService } from './services/audioService.js';
 import { quizService } from './services/quizService.js';
 import { getMissionById } from './data/missionsData.js';
 import { renderMissionModalHTML, renderFeedbackRightHTML, renderFeedbackWrongHTML } from './components/missionModal.js';
+import { getGameById } from './data/gamesData.js';
+import { renderGame1HTML, initGame1Interaction } from './components/game1Controller.js';
 
 let currentPageIndex = 0;
+let activeGameId = null;
 let isAudioSpeaking = false;
 let cleanupAnimation = null;
 
 document.addEventListener('DOMContentLoaded', () => {
-  // Check initial hash for page number (#page-1, #page-2, #page-3)
-  const hashMatch = window.location.hash.match(/page-(\d+)/i) || window.location.hash.match(/(\d+)/);
-  if (hashMatch) {
-    const pageNum = parseInt(hashMatch[1], 10);
-    if (pageNum >= 1 && pageNum <= pagesData.length) {
-      currentPageIndex = pageNum - 1;
+  // Check initial hash for standalone game (#game-1) or page number (#page-1, #page-2, ...)
+  const gameHashMatch = window.location.hash.match(/^#?(game-\d+)$/i);
+  if (gameHashMatch && getGameById(gameHashMatch[1].toLowerCase())) {
+    openGame(gameHashMatch[1].toLowerCase());
+  } else {
+    const hashMatch = window.location.hash.match(/page-(\d+)/i) || window.location.hash.match(/(\d+)/);
+    if (hashMatch) {
+      const pageNum = parseInt(hashMatch[1], 10);
+      if (pageNum >= 1 && pageNum <= pagesData.length) {
+        currentPageIndex = pageNum - 1;
+      }
     }
+    renderCurrentPage();
   }
-
-  renderCurrentPage();
 
   // Keyboard navigation
   window.addEventListener('keydown', (e) => {
+    if (activeGameId) {
+      if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+        const gameData = getGameById(activeGameId);
+        goToPage(gameData?.returnPage || pagesData.length, 'backward');
+      }
+      return;
+    }
+
     if (e.key === 'ArrowRight' || e.key === 'PageDown') {
       const currentPage = pagesData[currentPageIndex];
       if (currentPage?.hasMission && currentPage?.missionId) {
@@ -34,6 +49,8 @@ document.addEventListener('DOMContentLoaded', () => {
       }
       if (currentPageIndex < pagesData.length - 1) {
         goToPage(currentPageIndex + 2, 'forward');
+      } else if (currentPage?.id === 33) {
+        openGame('game-1', 'forward');
       } else {
         showTemporaryNotice('Halaman berikutnya segera hadir!');
       }
@@ -46,12 +63,21 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Listen to hash changes (e.g. browser back/forward)
   window.addEventListener('hashchange', () => {
+    const gameMatch = window.location.hash.match(/^#?(game-\d+)$/i);
+    if (gameMatch) {
+      const gId = gameMatch[1].toLowerCase();
+      if (getGameById(gId) && activeGameId !== gId) {
+        openGame(gId, 'forward');
+      }
+      return;
+    }
+
     const match = window.location.hash.match(/page-(\d+)/i) || window.location.hash.match(/(\d+)/);
     if (match) {
       const pageNum = parseInt(match[1], 10);
       const targetIndex = pageNum - 1;
-      if (targetIndex >= 0 && targetIndex < pagesData.length && targetIndex !== currentPageIndex) {
-        goToPage(pageNum, targetIndex > currentPageIndex ? 'forward' : 'backward');
+      if (targetIndex >= 0 && targetIndex < pagesData.length && (activeGameId !== null || targetIndex !== currentPageIndex)) {
+        goToPage(pageNum, activeGameId !== null ? 'backward' : (targetIndex > currentPageIndex ? 'forward' : 'backward'));
       }
     }
   });
@@ -67,9 +93,79 @@ function goToPage(pageNumber, direction = 'forward') {
     isAudioSpeaking = false;
   }
 
+  activeGameId = null;
   currentPageIndex = targetIndex;
   window.location.hash = `#page-${pageNumber}`;
   renderCurrentPage(direction);
+}
+
+function openGame(gameId, direction = '') {
+  const gameData = getGameById(gameId);
+  if (!gameData) return;
+
+  if (isAudioSpeaking) {
+    audioService.stop();
+    isAudioSpeaking = false;
+  }
+
+  activeGameId = gameId;
+  if (window.location.hash !== `#${gameId}`) {
+    window.location.hash = `#${gameId}`;
+  }
+
+  const stage = document.getElementById('page-stage');
+  if (!stage) return;
+
+  if (cleanupAnimation) {
+    cleanupAnimation();
+    cleanupAnimation = null;
+  }
+
+  if (gameId === 'game-1') {
+    stage.innerHTML = renderGame1HTML(gameData);
+  }
+
+  const canvas = stage.querySelector('.page-canvas');
+  if (canvas && direction) {
+    canvas.classList.add(direction === 'forward' ? 'page-transition-forward' : 'page-transition-backward');
+  }
+
+  // Bind navigasi game (Audio, Home, Back ke Hal 33, Next ke Game berikutnya)
+  const nextBtn = stage.querySelector('.floating-nav-btn--next');
+  const backBtn = stage.querySelector('.floating-nav-btn--back');
+  const homeBtn = stage.querySelector('.floating-nav-btn--home');
+  const audioBtn = stage.querySelector('.floating-nav-btn--audio');
+
+  backBtn?.addEventListener('click', () => {
+    goToPage(gameData.returnPage || 33, 'backward');
+  });
+  homeBtn?.addEventListener('click', () => {
+    goToPage(1, 'backward');
+  });
+  audioBtn?.addEventListener('click', () => {
+    toggleAudioNarration(audioBtn);
+  });
+  nextBtn?.addEventListener('click', () => {
+    showTemporaryNotice('🎮 Games 2 segera hadir!');
+  });
+
+  const cleanupFloat = initFloatingCursorButtons();
+  const cleanupGame =
+    gameId === 'game-1'
+      ? initGame1Interaction({
+          stage,
+          gameData,
+          showNotice: showTemporaryNotice,
+          onNextGame: () => {
+            showTemporaryNotice('🎉 Games 1 selesai! Games 2 segera hadir.');
+          }
+        })
+      : null;
+
+  cleanupAnimation = () => {
+    if (cleanupFloat) cleanupFloat();
+    if (cleanupGame) cleanupGame();
+  };
 }
 
 function renderCurrentPage(direction = '') {
@@ -118,6 +214,8 @@ function setupInteractions() {
       }
       if (currentPageIndex < pagesData.length - 1) {
         goToPage(currentPageIndex + 2, 'forward');
+      } else if (currentPage?.id === 33) {
+        openGame('game-1', 'forward');
       } else {
         showTemporaryNotice('Halaman berikutnya segera hadir!');
       }
@@ -391,6 +489,8 @@ function setupInteractions() {
               feedbackLayer.innerHTML = '';
               if (currentPageIndex + 1 < pagesData.length) {
                 goToPage(currentPageIndex + 2, 'forward');
+              } else if (pageId === 33) {
+                openGame('game-1', 'forward');
               } else {
                 showTemporaryNotice(endNoticeText);
               }
@@ -465,6 +565,42 @@ function setupInteractions() {
     rightAudioText: 'Jawaban benar! Misi berhasil! Hebat! Pojok Budaya membuat budaya tetap dikenal. Peduli budaya dapat dimulai dari hal sederhana.',
     wrongAudioText: 'Belum tepat, yuk coba lagi! Budaya tetap dikenal jika kita mengenalkannya kepada teman. Pilih ide yang membuat budaya dilihat dan dipelajari.',
     endNoticeText: '🎉 Misi Cerita 3 selesai! Halaman berikutnya segera hadir.'
+  });
+
+  bindQuizPageInteraction({
+    optionSelector: '.p32-quiz-option-btn',
+    feedbackLayerId: '#p32-feedback-layer',
+    pageId: 32,
+    defaultCorrectKey: 'A',
+    preloadUrls: [
+      ...Object.values(currentPage.assets?.feedbackRight || {}),
+      ...Object.values(currentPage.assets?.feedbackWrong || {})
+    ],
+    renderRight: renderP32FeedbackRightHTML,
+    renderWrong: renderP32FeedbackWrongHTML,
+    continueBtnId: '#btn-p32-feedback-continue',
+    retryBtnId: '#btn-p32-feedback-retry',
+    rightAudioText: 'Jawaban benar! Kamu luar biasa! Naya, Rafi, dan Danu peduli. Mereka membuat Pojok Budaya dan mengenalkan budaya kepada teman.',
+    wrongAudioText: 'Jawaban salah! Coba lagi, ya! Coba ingat kembali tujuan Pojok Budaya. Mereka membuatnya agar teman-teman dapat mengenal dan menghargai budaya Indonesia.',
+    endNoticeText: '🎉 Kuis Cerita 3 Soal 1 selesai! Halaman berikutnya segera hadir.'
+  });
+
+  bindQuizPageInteraction({
+    optionSelector: '.p33-quiz-option-btn',
+    feedbackLayerId: '#p33-feedback-layer',
+    pageId: 33,
+    defaultCorrectKey: 'B',
+    preloadUrls: [
+      ...Object.values(currentPage.assets?.feedbackRight || {}),
+      ...Object.values(currentPage.assets?.feedbackWrong || {})
+    ],
+    renderRight: renderP33FeedbackRightHTML,
+    renderWrong: renderP33FeedbackWrongHTML,
+    continueBtnId: '#btn-p33-feedback-continue',
+    retryBtnId: '#btn-p33-feedback-retry',
+    rightAudioText: 'Jawaban benar! Kamu luar biasa! Pojok Budaya membantu teman-teman mengenal berbagai budaya Indonesia. Itu salah satu cara menjaga budaya.',
+    wrongAudioText: 'Jawaban salah! Coba lagi, ya! Pojok Budaya bukan hanya untuk menghias kelas. Tujuannya agar teman mengenal, menghargai, dan peduli pada budaya.',
+    endNoticeText: '🎉 Kuis Cerita 3 selesai! Membuka Games 1...'
   });
 
   // Interactive Book Illustration on Page 15 (Saatnya Lanjut)
@@ -553,7 +689,9 @@ function toggleAudioNarration(audioBtn) {
   const currentPage = pagesData[currentPageIndex];
   let textToRead = '';
 
-  if (currentPage.type === 'cover-page-01') {
+  if (activeGameId === 'game-1') {
+    textToRead = `Games 1. Pertunjukan Tiga Stan. Tarik kartu ke stan yang tepat! Pasangkan Rumah Julang Ngapak, Rumah Gadang, Rumah Honai, Klepon, Onde-onde, dan Pakaian khas Papua ke stan Naya dari Jawa Barat, Rafi dari Sumatera Barat, dan Danu dari Papua. Seret kartu atau ketuk kartu lalu ketuk stannya. Setelah semua terpasang, tekan Periksa Jawaban.`;
+  } else if (currentPage.type === 'cover-page-01') {
     textToRead = `${currentPage.titleTop} ${currentPage.titleBottom}. ${currentPage.subtitleTop} ${currentPage.subtitleBottom}. Selamat datang di buku interaktif keberagaman budaya Indonesia!`;
   } else if (currentPage.type === 'content-page-02') {
     textToRead = `${currentPage.title}. ${currentPage.bodyParagraphs.join(' ')}`;
@@ -625,6 +763,18 @@ function toggleAudioNarration(audioBtn) {
     textToRead = currentPage.bodyParagraphs && currentPage.bodyParagraphs.length > 0
       ? currentPage.bodyParagraphs.join(' ')
       : `Mereka sepakat mengenalkan dan menjaga budaya. Mereka membuat Pojok Budaya Indonesia di Depan kelas. Teman-teman ikut membantu. Naya membawa gambar Rumah Julang Ngapak dan pakaian adat Sunda. Rafi membawa gambar Rumah Gadang dan Makanan khas Sumatra barat. Sinta membawa gambar Rumah Joglo dan Alat Musik dari Jawa Tengah. Danu membawa gambar Rumah Honai dan pakaian khas Papua. Mereka memajang semuanya di papan.`;
+  } else if (currentPage.type === 'content-page-30') {
+    textToRead = currentPage.bodyParagraphs && currentPage.bodyParagraphs.length > 0
+      ? currentPage.bodyParagraphs.join(' ')
+      : `Akhirnya gambar pakaian adat dan informasi budaya sudah terpasang indah di papan. Teman-teman pun mulai berdatangan dan berkumpul di depan papan dengan antusias. Sinta menjelaskan bahwa nasi tumpeng adalah tanda syukur masyarakat Jawa, sementara teman-teman lain ikut kagum melihat beragam budaya daerah yang dipajang.`;
+  } else if (currentPage.type === 'content-page-31') {
+    textToRead = currentPage.bodyParagraphs && currentPage.bodyParagraphs.length > 0
+      ? currentPage.bodyParagraphs.join(' ')
+      : `Pojok Budaya akhirnya selesai! Teman-teman dan guru-guru datang melihat Pojok Budaya dan jadi tertarik. Peduli budaya bisa dimulai dari hal sederhana. Naya, Rafi, Danu, dan Sinta merasa senang dan bangga. Budaya adalah kekayaan Indonesia yang perlu dijaga. Kita bisa mulai dengan mengenal budaya daerah. Kita juga bisa meneruskan kebiasaan baik dan memperkenalkannya.`;
+  } else if (currentPage.type === 'content-page-32') {
+    textToRead = `Kuis Cerita 3. Soal satu. Sikap kepedulian terhadap budaya dapat ditunjukkan dengan ... Pilihan A: Mengenal, mempelajari, dan memperkenalkan budaya. Pilihan B: Membiarkan budaya daerah tidak dikenal. Pilihan C: Menganggap budaya daerah lain tidak penting. Tekan salah satu pilihan jawabanmu.`;
+  } else if (currentPage.type === 'content-page-33') {
+    textToRead = `Kuis Cerita 3. Soal dua. Mengapa Naya dan ketiga temannya membuat Pojok Budaya? Pilihan A: Agar kelas terlihat lebih penuh. Pilihan B: Agar teman-teman mengenal dan menghargai keberagaman budaya. Pilihan C: Agar mereka tidak perlu belajar. Tekan salah satu pilihan jawabanmu.`;
   }
 
   isAudioSpeaking = true;

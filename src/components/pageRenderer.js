@@ -88,6 +88,18 @@ export function renderPageHTML(pageData) {
   if (pageData.type === 'content-page-29') {
     return renderPage29(pageData);
   }
+  if (pageData.type === 'content-page-30') {
+    return renderPage30(pageData);
+  }
+  if (pageData.type === 'content-page-31') {
+    return renderPage31(pageData);
+  }
+  if (pageData.type === 'content-page-32') {
+    return renderPage32(pageData);
+  }
+  if (pageData.type === 'content-page-33') {
+    return renderPage33(pageData);
+  }
   return `<div class="page-canvas"><p>Halaman tidak ditemukan</p></div>`;
 }
 
@@ -2341,11 +2353,6 @@ function renderPage29(data) {
       <img src="${assets.pagar}" alt="" class="layer layer-p29-pagar" style="${getCanvaStyle('page29', 'pagarLeft2')}" draggable="false" />
       <img src="${assets.julangNgapak}" alt="Rumah Julang Ngapak" class="layer layer-p29-house layer-p29-julang" style="${getCanvaStyle('page29', 'julangNgapak')}" draggable="false" />
 
-      <!-- Layer 6: Untaian Bendera Merah Putih Kecil -->
-      <img src="${assets.benderaKecil}" alt="" class="layer layer-p29-bendera" style="${getCanvaStyle('page29', 'bendera1')}" draggable="false" />
-      <img src="${assets.benderaKecil}" alt="" class="layer layer-p29-bendera" style="${getCanvaStyle('page29', 'bendera2')}" draggable="false" />
-      <img src="${assets.benderaKecil}" alt="" class="layer layer-p29-bendera" style="${getCanvaStyle('page29', 'bendera3')}" draggable="false" />
-
       <!-- Layer 7: Teman Sekolah di Latar Tengah -->
       <img src="${assets.siswiSd}" alt="Siswi SD membawa gambar" class="layer layer-p29-kid-bg" style="${getCanvaStyle('page29', 'siswiSd')}" draggable="false" />
       <img src="${assets.anakSd}" alt="Siswa SD membawa gambar" class="layer layer-p29-kid-bg" style="${getCanvaStyle('page29', 'anakSd')}" draggable="false" />
@@ -2376,4 +2383,485 @@ function renderPage29(data) {
       </div>
     </article>
   `;
+}
+
+function renderPage30(data) {
+  const { assets, controls, title, bodyParagraphs = [] } = data;
+  const controlsHTML = renderControlsHTML(controls);
+
+  return `
+    <article class="page-30-canvas page-canvas" data-page="${data.pageNumber}" aria-label="Halaman ${data.pageNumber}: ${title}">
+      <!-- Layer 1: Background Langit Senja Pink Hangat -->
+      <img src="${assets.background}" alt="" class="layer layer-p30-bg" draggable="false" />
+
+      <!-- Layer 2: Awan Kiri & Kanan Atas -->
+      <img src="${assets.awan}" alt="" class="layer layer-p30-awan layer-p30-awan-left" style="${getCanvaStyle('page30', 'awanLeft')}" draggable="false" />
+      <img src="${assets.awan}" alt="" class="layer layer-p30-awan layer-p30-awan-right" style="${getCanvaStyle('page30', 'awanRight')}" draggable="false" />
+
+      <!-- Layer 3: Hamparan Padang Rumput Hijau -->
+      <img src="${assets.hamparanRumput}" alt="" class="layer layer-p30-hamparan" style="${getCanvaStyle('page30', 'hamparanRumput')}" draggable="false" />
+
+      <!-- Layer 4: Pohon Kanan, Rumah Adat Kanan & Sekolah Kiri -->
+      <img src="${assets.pohon}" alt="Pohon Rindang Kanan" class="layer layer-p30-pohon" style="${getCanvaStyle('page30', 'pohonRight')}" draggable="false" />
+      <img src="${assets.joglo}" alt="Rumah Joglo" class="layer layer-p30-house layer-p30-joglo" style="${getCanvaStyle('page30', 'joglo')}" draggable="false" />
+      <img src="${assets.sekolah}" alt="Gedung Sekolah" class="layer layer-p30-sekolah" style="${getCanvaStyle('page30', 'sekolah')}" draggable="false" />
+      <img src="${assets.honai}" alt="Rumah Honai" class="layer layer-p30-house layer-p30-honai" style="${getCanvaStyle('page30', 'honai')}" draggable="false" />
+      <img src="${assets.julangNgapak}" alt="Rumah Julang Ngapak" class="layer layer-p30-house layer-p30-julang" style="${getCanvaStyle('page30', 'julangNgapak')}" draggable="false" />
+
+      <!-- Layer 5: Rumput & Bunga Latar Tengah + Pagar Kayu Kiri -->
+      <img src="${assets.rumput}" alt="" class="layer layer-p30-rumput" style="${getCanvaStyle('page30', 'rumputMid')}" draggable="false" />
+      <img src="${assets.bunga}" alt="" class="layer layer-p30-bunga" style="${getCanvaStyle('page30', 'bungaMid')}" draggable="false" />
+      <img src="${assets.pagar}" alt="" class="layer layer-p30-pagar" style="${getCanvaStyle('page30', 'pagarLeft1')}" draggable="false" />
+      <img src="${assets.pagar}" alt="" class="layer layer-p30-pagar" style="${getCanvaStyle('page30', 'pagarLeft2')}" draggable="false" />
+
+      <!-- Layer 6: Pohon Rindang Kiri (depan pagar kiri) -->
+      <img src="${assets.pohon}" alt="Pohon Rindang Kiri" class="layer layer-p30-pohon" style="${getCanvaStyle('page30', 'pohonLeft')}" draggable="false" />
+
+      <!-- Layer 7: Bendera Merah Putih Kecil Membentang -->
+      <img src="${assets.benderaKecil}" alt="" class="layer layer-p30-bendera" style="${getCanvaStyle('page30', 'bendera1')}" draggable="false" />
+      <img src="${assets.benderaKecil}" alt="" class="layer layer-p30-bendera" style="${getCanvaStyle('page30', 'bendera2')}" draggable="false" />
+      <img src="${assets.benderaKecil}" alt="" class="layer layer-p30-bendera" style="${getCanvaStyle('page30', 'bendera3')}" draggable="false" />
+      <img src="${assets.benderaKecil}" alt="" class="layer layer-p30-bendera" style="${getCanvaStyle('page30', 'bendera4')}" draggable="false" />
+
+      <!-- Layer 8: Papan Pojok Budaya Indonesia & 4 Sahabat Nusantara -->
+      <img src="${assets.pojokBudaya}" alt="Naya, Rafi, Sinta, dan Danu mempresentasikan papan Pojok Budaya Indonesia" class="layer layer-p30-pojok-budaya" style="${getCanvaStyle('page30', 'pojokBudaya')}" draggable="false" />
+
+      <!-- Layer 9: Teman-teman Berkumpul dengan Antusias (Kiri & Kanan) -->
+      <img src="${assets.siswaSdTas}" alt="Siswa SD bertas biru menyimak Pojok Budaya" class="layer layer-p30-student" style="${getCanvaStyle('page30', 'siswaSdTas')}" draggable="false" />
+      <img src="${assets.siswiSdHijab}" alt="Siswi SD berhijab menyimak Pojok Budaya" class="layer layer-p30-student" style="${getCanvaStyle('page30', 'siswiSdHijab')}" draggable="false" />
+      <img src="${assets.siswaSdKebaya}" alt="Siswa berbusana adat Jawa menunjuk papan budaya" class="layer layer-p30-student" style="${getCanvaStyle('page30', 'siswaSdKebaya')}" draggable="false" />
+      <img src="${assets.siswiSdTas}" alt="Siswi SD bertas cokelat mengagumi Pojok Budaya" class="layer layer-p30-student" style="${getCanvaStyle('page30', 'siswiSdTas')}" draggable="false" />
+      <img src="${assets.siswiSdKebaya}" alt="Siswi berkebaya mencatat informasi Pojok Budaya" class="layer layer-p30-student" style="${getCanvaStyle('page30', 'siswiSdKebaya')}" draggable="false" />
+      <img src="${assets.siswiSdBuku}" alt="Siswi SD memeluk buku melihat Pojok Budaya" class="layer layer-p30-student" style="${getCanvaStyle('page30', 'siswiSdBuku')}" draggable="false" />
+
+      <!-- Layer 10: Semak Bunga Lili Kiri & Kanan Bawah -->
+      <img src="${assets.bunga}" alt="" class="layer layer-p30-bunga" style="${getCanvaStyle('page30', 'bungaLeft')}" draggable="false" />
+      <img src="${assets.bunga}" alt="" class="layer layer-p30-bunga" style="${getCanvaStyle('page30', 'bungaRight')}" draggable="false" />
+
+      <!-- Layer 11: Teks Narasi Cerita (Gambar Canva) -->
+      <img src="${assets.teksCerita}" alt="${bodyParagraphs.join(' ')}" class="layer layer-p30-story-text" style="${getCanvaStyle('page30', 'teksCerita')}" draggable="false" />
+      <div class="sr-only">
+        <h1>${title}</h1>
+        ${bodyParagraphs.map((p) => `<p>${p}</p>`).join('')}
+      </div>
+
+      <!-- Layer 12: Tombol Navigasi Floating (Audio, Home, Back, Next) -->
+      <nav class="floating-nav-dock floating-nav-dock--p30" id="floating-nav-dock" aria-label="Navigasi Halaman">
+        ${controlsHTML}
+      </nav>
+
+      <!-- Layer 13: Lingkaran Nomor Halaman (Kanan Bawah) -->
+      <div class="page-number-badge" aria-label="Halaman ${data.pageNumber}">
+        <span>${data.pageNumber}</span>
+      </div>
+    </article>
+  `;
+}
+
+function renderPage31(data) {
+  const { assets, controls, title, bodyParagraphs = [] } = data;
+  const controlsHTML = renderControlsHTML(controls);
+
+  return `
+    <article class="page-31-canvas page-canvas" data-page="${data.pageNumber}" aria-label="Halaman ${data.pageNumber}: ${title}">
+      <!-- Layer 1: Background Langit Senja Pink Hangat -->
+      <img src="${assets.background}" alt="" class="layer layer-p31-bg" draggable="false" />
+
+      <!-- Layer 2: Awan Kiri & Kanan Atas -->
+      <img src="${assets.awan}" alt="" class="layer layer-p31-awan layer-p31-awan-left" style="${getCanvaStyle('page31', 'awanLeft')}" draggable="false" />
+      <img src="${assets.awan}" alt="" class="layer layer-p31-awan layer-p31-awan-right" style="${getCanvaStyle('page31', 'awanRight')}" draggable="false" />
+
+      <!-- Layer 3: Hamparan Padang Rumput Hijau -->
+      <img src="${assets.hamparanRumput}" alt="" class="layer layer-p31-hamparan" style="${getCanvaStyle('page31', 'hamparanRumput')}" draggable="false" />
+
+      <!-- Layer 4: Sekolah Kiri & Rumah Adat Kanan -->
+      <img src="${assets.sekolah}" alt="Gedung Sekolah" class="layer layer-p31-sekolah" style="${getCanvaStyle('page31', 'sekolah')}" draggable="false" />
+      <img src="${assets.joglo}" alt="Rumah Joglo" class="layer layer-p31-house layer-p31-joglo" style="${getCanvaStyle('page31', 'joglo')}" draggable="false" />
+      <img src="${assets.honai}" alt="Rumah Honai" class="layer layer-p31-house layer-p31-honai" style="${getCanvaStyle('page31', 'honai')}" draggable="false" />
+      <img src="${assets.gadang}" alt="Rumah Gadang" class="layer layer-p31-house layer-p31-gadang" style="${getCanvaStyle('page31', 'gadang')}" draggable="false" />
+
+      <!-- Layer 5: Pohon Rindang Kiri & Kanan -->
+      <img src="${assets.pohon}" alt="Pohon Rindang Kiri" class="layer layer-p31-pohon" style="${getCanvaStyle('page31', 'pohonLeft')}" draggable="false" />
+      <img src="${assets.pohon}" alt="Pohon Rindang Kanan" class="layer layer-p31-pohon" style="${getCanvaStyle('page31', 'pohonRight')}" draggable="false" />
+
+      <!-- Layer 6: Bunga & Rumput Latar Tengah/Kanan -->
+      <img src="${assets.bunga}" alt="" class="layer layer-p31-bunga" style="${getCanvaStyle('page31', 'bungaMid')}" draggable="false" />
+      <img src="${assets.rumput}" alt="" class="layer layer-p31-rumput" style="${getCanvaStyle('page31', 'rumputMid')}" draggable="false" />
+      <img src="${assets.rumput}" alt="" class="layer layer-p31-rumput" style="${getCanvaStyle('page31', 'rumputRight')}" draggable="false" />
+
+      <!-- Layer 7: Bendera Merah Putih Kecil Membentang -->
+      <img src="${assets.benderaKecil}" alt="" class="layer layer-p31-bendera" style="${getCanvaStyle('page31', 'bendera1')}" draggable="false" />
+      <img src="${assets.benderaKecil}" alt="" class="layer layer-p31-bendera" style="${getCanvaStyle('page31', 'bendera2')}" draggable="false" />
+      <img src="${assets.benderaKecil}" alt="" class="layer layer-p31-bendera" style="${getCanvaStyle('page31', 'bendera3')}" draggable="false" />
+
+      <!-- Layer 8: Anak-anak Menari & Bermusik di Latar Kiri + Penunjuk Arah -->
+      <img src="${assets.orangRamaiKiri}" alt="Anak-anak merayakan budaya Nusantara dengan musik dan tarian tradisional" class="layer layer-p31-crowd-left" style="${getCanvaStyle('page31', 'orangRamaiKiri')}" draggable="false" />
+      <img src="${assets.penunjukArah}" alt="Papan penunjuk arah Ruang Kelas dan Pojok Budaya" class="layer layer-p31-signpost" style="${getCanvaStyle('page31', 'penunjukArah')}" draggable="false" />
+
+      <!-- Layer 9: Pagar Kayu Kiri -->
+      <img src="${assets.pagar}" alt="" class="layer layer-p31-pagar" style="${getCanvaStyle('page31', 'pagarLeft1')}" draggable="false" />
+      <img src="${assets.pagar}" alt="" class="layer layer-p31-pagar" style="${getCanvaStyle('page31', 'pagarLeft2')}" draggable="false" />
+
+      <!-- Layer 10: Keramaian Guru, Teman-teman & 4 Sahabat di Pojok Budaya -->
+      <img src="${assets.orangRamai}" alt="Guru-guru, teman-teman, serta Naya, Rafi, Sinta, dan Danu tersenyum bangga di depan Pojok Budaya Indonesia" class="layer layer-p31-crowd-main" style="${getCanvaStyle('page31', 'orangRamai')}" draggable="false" />
+
+      <!-- Layer 11: Pagar Kayu Bawah Kanan -->
+      <img src="${assets.pagar}" alt="" class="layer layer-p31-pagar" style="${getCanvaStyle('page31', 'pagarRight1')}" draggable="false" />
+      <img src="${assets.pagar}" alt="" class="layer layer-p31-pagar" style="${getCanvaStyle('page31', 'pagarRight2')}" draggable="false" />
+      <img src="${assets.pagar}" alt="" class="layer layer-p31-pagar" style="${getCanvaStyle('page31', 'pagarRight3')}" draggable="false" />
+
+      <!-- Layer 12: Semak Bunga Lili Kiri & Kanan Bawah -->
+      <img src="${assets.bunga}" alt="" class="layer layer-p31-bunga" style="${getCanvaStyle('page31', 'bungaLeft')}" draggable="false" />
+      <img src="${assets.bunga}" alt="" class="layer layer-p31-bunga" style="${getCanvaStyle('page31', 'bungaRight')}" draggable="false" />
+
+      <!-- Layer 13: Teks Narasi Cerita (Gambar Canva) -->
+      <img src="${assets.teksCerita}" alt="${bodyParagraphs.join(' ')}" class="layer layer-p31-story-text" style="${getCanvaStyle('page31', 'teksCerita')}" draggable="false" />
+      <div class="sr-only">
+        <h1>${title}</h1>
+        ${bodyParagraphs.map((p) => `<p>${p}</p>`).join('')}
+      </div>
+
+      <!-- Layer 14: Tombol Navigasi Floating (Audio, Home, Back, Next) -->
+      <nav class="floating-nav-dock floating-nav-dock--p31" id="floating-nav-dock" aria-label="Navigasi Halaman">
+        ${controlsHTML}
+      </nav>
+
+      <!-- Layer 15: Lingkaran Nomor Halaman (Kanan Bawah) -->
+      <div class="page-number-badge" aria-label="Halaman ${data.pageNumber}">
+        <span>${data.pageNumber}</span>
+      </div>
+    </article>
+  `;
+}
+
+function renderPage32(data) {
+  const { assets, controls, title, subtitle, question } = data;
+  const controlsHTML = renderControlsHTML(controls);
+
+  return `
+    <article class="page-32-canvas page-canvas" data-page="${data.pageNumber}" aria-label="Halaman ${data.pageNumber}: ${title} ${subtitle || ''}">
+      <!-- Layer 1: Background Langit Senja Pink Hangat -->
+      <img src="${assets.background}" alt="" class="layer layer-p32-bg" draggable="false" />
+
+      <!-- Layer 2: Awan Kiri & Kanan Atas -->
+      <img src="${assets.awan}" alt="" class="layer layer-p32-awan layer-p32-awan-left" style="${getCanvaStyle('page32', 'awanLeft')}" draggable="false" />
+      <img src="${assets.awan}" alt="" class="layer layer-p32-awan layer-p32-awan-right" style="${getCanvaStyle('page32', 'awanRight')}" draggable="false" />
+
+      <!-- Layer 3: Hamparan Padang Rumput Hijau -->
+      <img src="${assets.hamparanRumput}" alt="" class="layer layer-p32-hamparan" style="${getCanvaStyle('page32', 'hamparanRumput')}" draggable="false" />
+
+      <!-- Layer 4: Sekolah, Pohon & Rumah Adat Latar -->
+      <img src="${assets.sekolah}" alt="Gedung Sekolah" class="layer layer-p32-sekolah" style="${getCanvaStyle('page32', 'sekolah')}" draggable="false" />
+      <img src="${assets.pohon}" alt="Pohon Rindang Kanan" class="layer layer-p32-pohon" style="${getCanvaStyle('page32', 'pohonRight')}" draggable="false" />
+      <img src="${assets.honai}" alt="Rumah Honai" class="layer layer-p32-house" style="${getCanvaStyle('page32', 'honai')}" draggable="false" />
+      <img src="${assets.pohon}" alt="Pohon Rindang Kiri" class="layer layer-p32-pohon" style="${getCanvaStyle('page32', 'pohonLeft')}" draggable="false" />
+      <img src="${assets.julangNgapak}" alt="Rumah Julang Ngapak" class="layer layer-p32-house" style="${getCanvaStyle('page32', 'julangNgapak')}" draggable="false" />
+      <img src="${assets.rumput}" alt="" class="layer layer-p32-rumput" style="${getCanvaStyle('page32', 'rumputRight')}" draggable="false" />
+
+      <!-- Layer 5: Banner KUIS CERITA 3 SOAL 1 & Tanda Kuis -->
+      <img src="${assets.kartuKuis}" alt="${title} ${subtitle || ''}" class="layer layer-p32-banner" style="${getCanvaStyle('page32', 'kartuKuis')}" draggable="false" />
+      <img src="${assets.tandaKuis || '/pages/page-13/tanda-kuis.png'}" alt="" class="layer layer-quiz-badge" style="${getCanvaStyle('page32', 'tandaKuis')}" draggable="false" />
+
+      <!-- Layer 6: Kartu Pertanyaan Putih + Ilustrasi Kucing -->
+      <img src="${assets.kartuPertanyaan}" alt="${question}" class="layer layer-p32-card" style="${getCanvaStyle('page32', 'kartuPertanyaan')}" draggable="false" />
+
+      <!-- Layer 7: Tombol Interaktif Pilihan Jawaban A, B, C -->
+      <div class="p32-quiz-options-container">
+        <button
+          type="button"
+          class="p32-quiz-option-btn p32-quiz-option-btn--a"
+          data-key="A"
+          style="${getCanvaStyle('page32', 'optionA')}"
+          aria-label="Pilihan A: Mengenal, mempelajari, dan memperkenalkan budaya."
+          title="Pilih Jawaban A"
+        >
+          <img src="${assets.optionA}" alt="Pilihan A" class="p32-quiz-option-img" draggable="false" />
+        </button>
+
+        <button
+          type="button"
+          class="p32-quiz-option-btn p32-quiz-option-btn--b"
+          data-key="B"
+          style="${getCanvaStyle('page32', 'optionB')}"
+          aria-label="Pilihan B: Membiarkan budaya daerah tidak dikenal."
+          title="Pilih Jawaban B"
+        >
+          <img src="${assets.optionB}" alt="Pilihan B" class="p32-quiz-option-img" draggable="false" />
+        </button>
+
+        <button
+          type="button"
+          class="p32-quiz-option-btn p32-quiz-option-btn--c"
+          data-key="C"
+          style="${getCanvaStyle('page32', 'optionC')}"
+          aria-label="Pilihan C: Menganggap budaya daerah lain tidak penting."
+          title="Pilih Jawaban C"
+        >
+          <img src="${assets.optionC}" alt="Pilihan C" class="p32-quiz-option-img" draggable="false" />
+        </button>
+      </div>
+
+      <!-- Layer 8: Pagar Kayu & Batu Kiri & Kanan Bawah -->
+      <img src="${assets.pagar}" alt="" class="layer layer-p32-pagar" style="${getCanvaStyle('page32', 'pagarLeft')}" draggable="false" />
+      <img src="${assets.pagar}" alt="" class="layer layer-p32-pagar" style="${getCanvaStyle('page32', 'pagarRight')}" draggable="false" />
+
+      <!-- Layer 9: Layer Pop-up Feedback (Jawaban Benar / Salah) -->
+      <div id="p32-feedback-layer" class="p32-feedback-layer" aria-live="polite"></div>
+
+      <!-- Layer 10: Tombol Navigasi Floating (Audio, Home, Back, Next) -->
+      <nav class="floating-nav-dock floating-nav-dock--p32" id="floating-nav-dock" aria-label="Navigasi Halaman">
+        ${controlsHTML}
+      </nav>
+
+      <!-- Layer 11: Lingkaran Nomor Halaman (Kanan Bawah) -->
+      <div class="page-number-badge" aria-label="Halaman ${data.pageNumber}">
+        <span>${data.pageNumber}</span>
+      </div>
+    </article>
+  `;
+}
+
+function renderP32FeedbackHTML({ isRight, assets }) {
+  const fb = isRight ? (assets?.feedbackRight || {}) : (assets?.feedbackWrong || {});
+  const bg = fb.background || '/pages/page-32/feedback/background.png';
+  const awan = fb.awan || '/pages/page-32/feedback/awan.png';
+  const hamparan = fb.hamparanRumput || '/pages/page-32/feedback/hamparan-rumput.png';
+  const sekolah = fb.sekolah || '/pages/page-32/feedback/sekolah.png';
+  const pohon = fb.pohon || '/pages/page-32/feedback/pohon.png';
+  const honai = fb.honai || '/pages/page-32/feedback/honai.png';
+  const julang = fb.julangNgapak || '/pages/page-32/feedback/julang-ngapak.png';
+  const rumput = fb.rumput || '/pages/page-32/feedback/rumput.png';
+  const kartuKuis = fb.kartuKuis || '/pages/page-32/feedback/kartu-kuis.png';
+
+  const statusImg = isRight
+    ? (fb.jawabanBenar || '/pages/page-32/feedback/jawaban-benar.png')
+    : (fb.jawabanSalah || '/pages/page-32/feedback/jawaban-salah.png');
+  const cardImg = isRight
+    ? (fb.kamuLuarBiasa || '/pages/page-32/feedback/kamu-luar-biasa.png')
+    : (fb.cobaLagi || '/pages/page-32/feedback/coba-lagi.png');
+
+  const statusAlt = isRight ? 'Jawaban Benar' : 'Jawaban Salah';
+  const cardAlt = isRight
+    ? 'Kamu Luar Biasa! Naya, Rafi, dan Danu peduli. Mereka membuat Pojok Budaya dan mengenalkan budaya kepada teman.'
+    : 'Coba lagi, ya! Coba ingat kembali tujuan Pojok Budaya. Mereka membuatnya agar teman-teman dapat mengenal dan menghargai budaya Indonesia.';
+
+  const viewClass = isRight ? 'p32-feedback-modal-view--right' : 'p32-feedback-modal-view--wrong';
+  const viewId = isRight ? 'p32-feedback-right-view' : 'p32-feedback-wrong-view';
+  const btnClass = isRight ? 'p32-feedback-btn--continue' : 'p32-feedback-btn--retry';
+  const btnId = isRight ? 'btn-p32-feedback-continue' : 'btn-p32-feedback-retry';
+  const label = isRight ? 'Lanjut Cerita' : 'Coba Lagi';
+
+  const iconSvg = isRight
+    ? `<svg class="p32-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>`
+    : `<svg class="p32-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"></polyline><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path></svg>`;
+  const btnInner = isRight ? `<span>${label}</span>${iconSvg}` : `${iconSvg}<span>${label}</span>`;
+
+  return `
+    <div class="p32-feedback-modal-view ${viewClass}" id="${viewId}">
+      <div class="p32-feedback-canvas">
+        <img src="${bg}" alt="" class="layer layer-p32-bg" draggable="false" />
+        <img src="${awan}" alt="" class="layer layer-p32-awan layer-p32-awan-left" style="${getCanvaStyle('p32Feedback', 'awanLeft')}" draggable="false" />
+        <img src="${awan}" alt="" class="layer layer-p32-awan layer-p32-awan-right" style="${getCanvaStyle('p32Feedback', 'awanRight')}" draggable="false" />
+        <img src="${hamparan}" alt="" class="layer layer-p32-hamparan" style="${getCanvaStyle('p32Feedback', 'hamparanRumput')}" draggable="false" />
+        <img src="${sekolah}" alt="" class="layer layer-p32-sekolah" style="${getCanvaStyle('p32Feedback', 'sekolah')}" draggable="false" />
+        <img src="${pohon}" alt="" class="layer layer-p32-pohon" style="${getCanvaStyle('p32Feedback', 'pohonRight')}" draggable="false" />
+        <img src="${honai}" alt="" class="layer layer-p32-house" style="${getCanvaStyle('p32Feedback', 'honai')}" draggable="false" />
+        <img src="${pohon}" alt="" class="layer layer-p32-pohon" style="${getCanvaStyle('p32Feedback', 'pohonLeft')}" draggable="false" />
+        <img src="${julang}" alt="" class="layer layer-p32-house" style="${getCanvaStyle('p32Feedback', 'julangNgapak')}" draggable="false" />
+        <img src="${rumput}" alt="" class="layer layer-p32-rumput" style="${getCanvaStyle('p32Feedback', 'rumputRight')}" draggable="false" />
+        <img src="${kartuKuis}" alt="Hasil Kuis 1" class="layer layer-p32-banner" style="${getCanvaStyle('p32Feedback', 'kartuKuis')}" draggable="false" />
+        <img src="${statusImg}" alt="${statusAlt}" class="layer layer-p32-fb-pill" style="${getCanvaStyle('p32Feedback', 'statusPill')}" draggable="false" />
+        <img src="${cardImg}" alt="${cardAlt}" class="layer layer-p32-fb-card" style="${getCanvaStyle('p32Feedback', 'cardPesan')}" draggable="false" />
+
+        <button
+          type="button"
+          class="p32-feedback-btn ${btnClass}"
+          id="${btnId}"
+          aria-label="${label}"
+          title="${label}"
+        >
+          ${btnInner}
+        </button>
+      </div>
+    </div>
+  `;
+}
+
+export function renderP32FeedbackRightHTML(assets) {
+  return renderP32FeedbackHTML({ isRight: true, assets });
+}
+
+export function renderP32FeedbackWrongHTML(assets) {
+  return renderP32FeedbackHTML({ isRight: false, assets });
+}
+
+function renderPage33(data) {
+  const { assets, controls, title, subtitle, question } = data;
+  const controlsHTML = renderControlsHTML(controls);
+
+  return `
+    <article class="page-33-canvas page-canvas" data-page="${data.pageNumber}" aria-label="Halaman ${data.pageNumber}: ${title} ${subtitle || ''}">
+      <!-- Layer 1: Background Langit Senja Pink Hangat -->
+      <img src="${assets.background}" alt="" class="layer layer-p33-bg" draggable="false" />
+
+      <!-- Layer 2: Awan Kiri & Kanan Atas -->
+      <img src="${assets.awan}" alt="" class="layer layer-p33-awan layer-p33-awan-left" style="${getCanvaStyle('page33', 'awanLeft')}" draggable="false" />
+      <img src="${assets.awan}" alt="" class="layer layer-p33-awan layer-p33-awan-right" style="${getCanvaStyle('page33', 'awanRight')}" draggable="false" />
+
+      <!-- Layer 3: Hamparan Padang Rumput Hijau -->
+      <img src="${assets.hamparanRumput}" alt="" class="layer layer-p33-hamparan" style="${getCanvaStyle('page33', 'hamparanRumput')}" draggable="false" />
+
+      <!-- Layer 4: Sekolah, Pohon, Rumah Adat, Jalan Batu & Papan Kayu Latar -->
+      <img src="${assets.sekolah}" alt="Gedung Sekolah" class="layer layer-p33-sekolah" style="${getCanvaStyle('page33', 'sekolah')}" draggable="false" />
+      <img src="${assets.pohon}" alt="Pohon Rindang Kanan" class="layer layer-p33-pohon" style="${getCanvaStyle('page33', 'pohonRight')}" draggable="false" />
+      <img src="${assets.honai}" alt="Rumah Honai" class="layer layer-p33-house" style="${getCanvaStyle('page33', 'honai')}" draggable="false" />
+      <img src="${assets.pohon}" alt="Pohon Rindang Kiri" class="layer layer-p33-pohon" style="${getCanvaStyle('page33', 'pohonLeft')}" draggable="false" />
+      <img src="${assets.julangNgapak}" alt="Rumah Julang Ngapak" class="layer layer-p33-house" style="${getCanvaStyle('page33', 'julangNgapak')}" draggable="false" />
+      <img src="${assets.rumput}" alt="" class="layer layer-p33-rumput" style="${getCanvaStyle('page33', 'rumputRight')}" draggable="false" />
+      <img src="${assets.jalanBatu}" alt="" class="layer layer-p33-jalan" style="${getCanvaStyle('page33', 'jalanBatu')}" draggable="false" />
+      <img src="${assets.sing}" alt="" class="layer layer-p33-sign" style="${getCanvaStyle('page33', 'sing')}" draggable="false" />
+
+      <!-- Layer 5: Banner KUIS CERITA 3 SOAL 2 & Tanda Kuis -->
+      <img src="${assets.kartuKuis}" alt="${title} ${subtitle || ''}" class="layer layer-p33-banner" style="${getCanvaStyle('page33', 'kartuKuis')}" draggable="false" />
+      <img src="${assets.tandaKuis || '/pages/page-13/tanda-kuis.png'}" alt="" class="layer layer-quiz-badge" style="${getCanvaStyle('page33', 'tandaKuis')}" draggable="false" />
+
+      <!-- Layer 6: Kartu Pertanyaan Putih + Ilustrasi Kucing -->
+      <img src="${assets.kartuPertanyaan}" alt="${question}" class="layer layer-p33-card" style="${getCanvaStyle('page33', 'kartuPertanyaan')}" draggable="false" />
+
+      <!-- Layer 7: Tombol Interaktif Pilihan Jawaban A, B, C -->
+      <div class="p33-quiz-options-container">
+        <button
+          type="button"
+          class="p33-quiz-option-btn p33-quiz-option-btn--a"
+          data-key="A"
+          style="${getCanvaStyle('page33', 'optionA')}"
+          aria-label="Pilihan A: Agar kelas terlihat lebih penuh."
+          title="Pilih Jawaban A"
+        >
+          <img src="${assets.optionA}" alt="Pilihan A" class="p33-quiz-option-img" draggable="false" />
+        </button>
+
+        <button
+          type="button"
+          class="p33-quiz-option-btn p33-quiz-option-btn--b"
+          data-key="B"
+          style="${getCanvaStyle('page33', 'optionB')}"
+          aria-label="Pilihan B: Agar teman-teman mengenal dan menghargai keberagaman budaya."
+          title="Pilih Jawaban B"
+        >
+          <img src="${assets.optionB}" alt="Pilihan B" class="p33-quiz-option-img" draggable="false" />
+        </button>
+
+        <button
+          type="button"
+          class="p33-quiz-option-btn p33-quiz-option-btn--c"
+          data-key="C"
+          style="${getCanvaStyle('page33', 'optionC')}"
+          aria-label="Pilihan C: Agar mereka tidak perlu belajar."
+          title="Pilih Jawaban C"
+        >
+          <img src="${assets.optionC}" alt="Pilihan C" class="p33-quiz-option-img" draggable="false" />
+        </button>
+      </div>
+
+      <!-- Layer 8: Pagar Kayu & Batu Kiri & Kanan Bawah -->
+      <img src="${assets.pagar}" alt="" class="layer layer-p33-pagar" style="${getCanvaStyle('page33', 'pagarLeft')}" draggable="false" />
+      <img src="${assets.pagar}" alt="" class="layer layer-p33-pagar" style="${getCanvaStyle('page33', 'pagarRight')}" draggable="false" />
+
+      <!-- Layer 9: Layer Pop-up Feedback (Jawaban Benar / Salah) -->
+      <div id="p33-feedback-layer" class="p33-feedback-layer" aria-live="polite"></div>
+
+      <!-- Layer 10: Tombol Navigasi Floating (Audio, Home, Back, Next) -->
+      <nav class="floating-nav-dock floating-nav-dock--p33" id="floating-nav-dock" aria-label="Navigasi Halaman">
+        ${controlsHTML}
+      </nav>
+
+      <!-- Layer 11: Lingkaran Nomor Halaman (Kanan Bawah) -->
+      <div class="page-number-badge" aria-label="Halaman ${data.pageNumber}">
+        <span>${data.pageNumber}</span>
+      </div>
+    </article>
+  `;
+}
+
+function renderP33FeedbackHTML({ isRight, assets }) {
+  const fb = isRight ? (assets?.feedbackRight || {}) : (assets?.feedbackWrong || {});
+  const bg = fb.background || '/pages/page-33/feedback/background.png';
+  const awan = fb.awan || '/pages/page-33/feedback/awan.png';
+  const hamparan = fb.hamparanRumput || '/pages/page-33/feedback/hamparan-rumput.png';
+  const sekolah = fb.sekolah || '/pages/page-33/feedback/sekolah.png';
+  const pohon = fb.pohon || '/pages/page-33/feedback/pohon.png';
+  const honai = fb.honai || '/pages/page-33/feedback/honai.png';
+  const julang = fb.julangNgapak || '/pages/page-33/feedback/julang-ngapak.png';
+  const rumput = fb.rumput || '/pages/page-33/feedback/rumput.png';
+  const jalanBatu = fb.jalanBatu || '/pages/page-33/feedback/jalan-batu.png';
+  const sing = fb.sing || '/pages/page-33/feedback/sing.png';
+  const pagar = fb.pagar || '/pages/page-33/feedback/pagar.png';
+  const kartuKuis = fb.kartuKuis || '/pages/page-33/feedback/kartu-kuis.png';
+
+  const statusImg = isRight
+    ? (fb.jawabanBenar || '/pages/page-33/feedback/jawaban-benar.png')
+    : (fb.jawabanSalah || '/pages/page-33/feedback/jawaban-salah.png');
+  const statusKey = isRight ? 'statusPillRight' : 'statusPillWrong';
+  const cardImg = isRight
+    ? (fb.kamuLuarBiasa || '/pages/page-33/feedback/kamu-luar-biasa.png')
+    : (fb.cobaLagi || '/pages/page-33/feedback/coba-lagi.png');
+
+  const statusAlt = isRight ? 'Jawaban Benar' : 'Jawaban Salah';
+  const cardAlt = isRight
+    ? 'Kamu Luar Biasa! Pojok Budaya membantu teman-teman mengenal berbagai budaya Indonesia. Itu salah satu cara menjaga budaya.'
+    : 'Coba lagi, ya! Pojok Budaya bukan hanya untuk menghias kelas. Tujuannya agar teman mengenal, menghargai, dan peduli pada budaya.';
+
+  const viewClass = isRight ? 'p33-feedback-modal-view--right' : 'p33-feedback-modal-view--wrong';
+  const viewId = isRight ? 'p33-feedback-right-view' : 'p33-feedback-wrong-view';
+  const btnClass = isRight ? 'p33-feedback-btn--continue' : 'p33-feedback-btn--retry';
+  const btnId = isRight ? 'btn-p33-feedback-continue' : 'btn-p33-feedback-retry';
+  const label = isRight ? 'Lanjut Cerita' : 'Coba Lagi';
+
+  const iconSvg = isRight
+    ? `<svg class="p33-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>`
+    : `<svg class="p33-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"></polyline><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path></svg>`;
+  const btnInner = isRight ? `<span>${label}</span>${iconSvg}` : `${iconSvg}<span>${label}</span>`;
+
+  return `
+    <div class="p33-feedback-modal-view ${viewClass}" id="${viewId}">
+      <div class="p33-feedback-canvas">
+        <img src="${bg}" alt="" class="layer layer-p33-bg" draggable="false" />
+        <img src="${awan}" alt="" class="layer layer-p33-awan layer-p33-awan-left" style="${getCanvaStyle('p33Feedback', 'awanLeft')}" draggable="false" />
+        <img src="${awan}" alt="" class="layer layer-p33-awan layer-p33-awan-right" style="${getCanvaStyle('p33Feedback', 'awanRight')}" draggable="false" />
+        <img src="${hamparan}" alt="" class="layer layer-p33-hamparan" style="${getCanvaStyle('p33Feedback', 'hamparanRumput')}" draggable="false" />
+        <img src="${sekolah}" alt="" class="layer layer-p33-sekolah" style="${getCanvaStyle('p33Feedback', 'sekolah')}" draggable="false" />
+        <img src="${pohon}" alt="" class="layer layer-p33-pohon" style="${getCanvaStyle('p33Feedback', 'pohonRight')}" draggable="false" />
+        <img src="${honai}" alt="" class="layer layer-p33-house" style="${getCanvaStyle('p33Feedback', 'honai')}" draggable="false" />
+        <img src="${pohon}" alt="" class="layer layer-p33-pohon" style="${getCanvaStyle('p33Feedback', 'pohonLeft')}" draggable="false" />
+        <img src="${julang}" alt="" class="layer layer-p33-house" style="${getCanvaStyle('p33Feedback', 'julangNgapak')}" draggable="false" />
+        <img src="${rumput}" alt="" class="layer layer-p33-rumput" style="${getCanvaStyle('p33Feedback', 'rumputRight')}" draggable="false" />
+        <img src="${jalanBatu}" alt="" class="layer layer-p33-jalan" style="${getCanvaStyle('p33Feedback', 'jalanBatu')}" draggable="false" />
+        <img src="${sing}" alt="" class="layer layer-p33-sign" style="${getCanvaStyle('p33Feedback', 'sing')}" draggable="false" />
+        <img src="${pagar}" alt="" class="layer layer-p33-pagar" style="${getCanvaStyle('p33Feedback', 'pagarLeft')}" draggable="false" />
+        <img src="${pagar}" alt="" class="layer layer-p33-pagar" style="${getCanvaStyle('p33Feedback', 'pagarRight')}" draggable="false" />
+        <img src="${kartuKuis}" alt="Hasil Kuis 2" class="layer layer-p33-banner" style="${getCanvaStyle('p33Feedback', 'kartuKuis')}" draggable="false" />
+        <img src="${statusImg}" alt="${statusAlt}" class="layer layer-p33-fb-pill" style="${getCanvaStyle('p33Feedback', statusKey)}" draggable="false" />
+        <img src="${cardImg}" alt="${cardAlt}" class="layer layer-p33-fb-card" style="${getCanvaStyle('p33Feedback', 'cardPesan')}" draggable="false" />
+
+        <button
+          type="button"
+          class="p33-feedback-btn ${btnClass}"
+          id="${btnId}"
+          aria-label="${label}"
+          title="${label}"
+        >
+          ${btnInner}
+        </button>
+      </div>
+    </div>
+  `;
+}
+
+export function renderP33FeedbackRightHTML(assets) {
+  return renderP33FeedbackHTML({ isRight: true, assets });
+}
+
+export function renderP33FeedbackWrongHTML(assets) {
+  return renderP33FeedbackHTML({ isRight: false, assets });
 }

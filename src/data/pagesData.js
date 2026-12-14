@@ -1183,5 +1183,215 @@ export const pagesData = [
       { id: 'btn-back', action: 'back', icon: '/icons/back.svg', label: 'Halaman Sebelumnya' },
       { id: 'btn-next', action: 'next', icon: '/icons/next.svg', label: 'Halaman Berikutnya' }
     ]
+  },
+  {
+    id: 30,
+    pageNumber: 30,
+    type: 'content-page-30',
+    title: 'Antusiasme di Pojok Budaya Indonesia',
+    bodyParagraphs: [
+      'Akhirnya gambar pakaian adat dan informasi budaya sudah terpasang indah di papan.',
+      'Teman-teman pun mulai berdatangan dan berkumpul di depan papan dengan antusias. Sinta menjelaskan bahwa nasi tumpeng adalah tanda syukur masyarakat Jawa, sementara teman-teman lain ikut kagum melihat beragam budaya daerah yang dipajang.'
+    ],
+    assets: {
+      background: '/pages/page-30/background.png',
+      awan: '/pages/page-30/awan.png',
+      hamparanRumput: '/pages/page-30/hamparan-rumput.png',
+      pohon: '/pages/page-30/pohon.png',
+      sekolah: '/pages/page-30/sekolah.png',
+      joglo: '/pages/page-30/joglo.png',
+      honai: '/pages/page-30/honai.png',
+      julangNgapak: '/pages/page-30/julang-ngapak.png',
+      rumput: '/pages/page-30/rumput.png',
+      pagar: '/pages/page-30/pagar.png',
+      benderaKecil: '/pages/page-30/bendera-kecil.png',
+      pojokBudaya: '/pages/page-30/pojok-budaya.png',
+      siswaSdTas: '/pages/page-30/siswa-sd-tas.png',
+      siswiSdHijab: '/pages/page-30/siswi-sd-hijab.png',
+      siswaSdKebaya: '/pages/page-30/siswa-sd-kebaya.png',
+      siswiSdTas: '/pages/page-30/siswi-sd-tas.png',
+      siswiSdKebaya: '/pages/page-30/siswi-sd-kebaya.png',
+      siswiSdBuku: '/pages/page-30/siswi-sd-buku.png',
+      bunga: '/pages/page-30/bunga.png',
+      teksCerita: '/pages/page-30/teks-cerita.png'
+    },
+    controls: [
+      { id: 'btn-audio', action: 'audio', icon: '/icons/audio.svg', label: 'Audio' },
+      { id: 'btn-home', action: 'home', icon: '/icons/home.svg', label: 'Beranda' },
+      { id: 'btn-back', action: 'back', icon: '/icons/back.svg', label: 'Halaman Sebelumnya' },
+      { id: 'btn-next', action: 'next', icon: '/icons/next.svg', label: 'Halaman Berikutnya' }
+    ]
+  },
+  {
+    id: 31,
+    pageNumber: 31,
+    type: 'content-page-31',
+    title: 'Pojok Budaya Akhirnya Selesai!',
+    bodyParagraphs: [
+      'Pojok Budaya akhirnya selesai! Teman-teman dan guru-guru datang melihat Pojok Budaya dan jadi tertarik. Peduli budaya bisa dimulai dari hal sederhana.',
+      'Naya, Rafi, Danu, dan Sinta merasa senang dan bangga. Budaya adalah kekayaan Indonesia yang perlu dijaga.',
+      'Kita bisa mulai dengan mengenal budaya daerah. Kita juga bisa meneruskan kebiasaan baik dan memperkenalkannya.'
+    ],
+    assets: {
+      background: '/pages/page-31/background.png',
+      awan: '/pages/page-31/awan.png',
+      hamparanRumput: '/pages/page-31/hamparan-rumput.png',
+      sekolah: '/pages/page-31/sekolah.png',
+      joglo: '/pages/page-31/joglo.png',
+      honai: '/pages/page-31/honai.png',
+      gadang: '/pages/page-31/gadang.png',
+      pohon: '/pages/page-31/pohon.png',
+      bunga: '/pages/page-31/bunga.png',
+      rumput: '/pages/page-31/rumput.png',
+      benderaKecil: '/pages/page-31/bendera-kecil.png',
+      orangRamaiKiri: '/pages/page-31/orang-ramai-kiri.png',
+      penunjukArah: '/pages/page-31/penunjuk-arah.png',
+      pagar: '/pages/page-31/pagar.png',
+      orangRamai: '/pages/page-31/orang-ramai.png',
+      teksCerita: '/pages/page-31/teks-cerita.png'
+    },
+    controls: [
+      { id: 'btn-audio', action: 'audio', icon: '/icons/audio.svg', label: 'Audio' },
+      { id: 'btn-home', action: 'home', icon: '/icons/home.svg', label: 'Beranda' },
+      { id: 'btn-back', action: 'back', icon: '/icons/back.svg', label: 'Halaman Sebelumnya' },
+      { id: 'btn-next', action: 'next', icon: '/icons/next.svg', label: 'Halaman Berikutnya' }
+    ]
+  },
+  {
+    id: 32,
+    pageNumber: 32,
+    type: 'content-page-32',
+    title: 'KUIS CERITA 3',
+    subtitle: 'SOAL 1',
+    question: 'Sikap kepedulian terhadap budaya dapat ditunjukkan dengan ...',
+    options: [
+      { key: 'A', text: 'Mengenal, mempelajari, dan memperkenalkan budaya.', isCorrect: true },
+      { key: 'B', text: 'Membiarkan budaya daerah tidak dikenal.', isCorrect: false },
+      { key: 'C', text: 'Menganggap budaya daerah lain tidak penting.', isCorrect: false }
+    ],
+    correctAnswer: 'A',
+    assets: {
+      background: '/pages/page-32/background.png',
+      awan: '/pages/page-32/awan.png',
+      hamparanRumput: '/pages/page-32/hamparan-rumput.png',
+      sekolah: '/pages/page-32/sekolah.png',
+      pohon: '/pages/page-32/pohon.png',
+      honai: '/pages/page-32/honai.png',
+      julangNgapak: '/pages/page-32/julang-ngapak.png',
+      rumput: '/pages/page-32/rumput.png',
+      pagar: '/pages/page-32/pagar.png',
+      kartuKuis: '/pages/page-32/kartu-kuis.png',
+      kartuPertanyaan: '/pages/page-32/kartu-pertanyaan.png',
+      tandaKuis: '/pages/page-13/tanda-kuis.png',
+      optionA: '/pages/page-32/option-a.png',
+      optionB: '/pages/page-32/option-b.png',
+      optionC: '/pages/page-32/option-c.png',
+      feedbackRight: {
+        popupFull: '/pages/page-32/feedback/page-benar.png',
+        background: '/pages/page-32/feedback/background.png',
+        awan: '/pages/page-32/feedback/awan.png',
+        hamparanRumput: '/pages/page-32/feedback/hamparan-rumput.png',
+        sekolah: '/pages/page-32/feedback/sekolah.png',
+        pohon: '/pages/page-32/feedback/pohon.png',
+        honai: '/pages/page-32/feedback/honai.png',
+        julangNgapak: '/pages/page-32/feedback/julang-ngapak.png',
+        rumput: '/pages/page-32/feedback/rumput.png',
+        kartuKuis: '/pages/page-32/feedback/kartu-kuis.png',
+        jawabanBenar: '/pages/page-32/feedback/jawaban-benar.png',
+        kamuLuarBiasa: '/pages/page-32/feedback/kamu-luar-biasa.png'
+      },
+      feedbackWrong: {
+        background: '/pages/page-32/feedback/background.png',
+        awan: '/pages/page-32/feedback/awan.png',
+        hamparanRumput: '/pages/page-32/feedback/hamparan-rumput.png',
+        sekolah: '/pages/page-32/feedback/sekolah.png',
+        pohon: '/pages/page-32/feedback/pohon.png',
+        honai: '/pages/page-32/feedback/honai.png',
+        julangNgapak: '/pages/page-32/feedback/julang-ngapak.png',
+        rumput: '/pages/page-32/feedback/rumput.png',
+        kartuKuis: '/pages/page-32/feedback/kartu-kuis.png',
+        jawabanSalah: '/pages/page-32/feedback/jawaban-salah.png',
+        cobaLagi: '/pages/page-32/feedback/coba-lagi.png'
+      }
+    },
+    controls: [
+      { id: 'btn-audio', action: 'audio', icon: '/icons/audio.svg', label: 'Audio' },
+      { id: 'btn-home', action: 'home', icon: '/icons/home.svg', label: 'Beranda' },
+      { id: 'btn-back', action: 'back', icon: '/icons/back.svg', label: 'Halaman Sebelumnya' },
+      { id: 'btn-next', action: 'next', icon: '/icons/next.svg', label: 'Halaman Berikutnya' }
+    ]
+  },
+  {
+    id: 33,
+    pageNumber: 33,
+    type: 'content-page-33',
+    title: 'KUIS CERITA 3',
+    subtitle: 'SOAL 2',
+    question: 'Mengapa Naya dan ke tiga temannya, membuat Pojok Budaya?',
+    options: [
+      { key: 'A', text: 'Agar kelas terlihat lebih penuh.', isCorrect: false },
+      { key: 'B', text: 'Agar teman-teman mengenal dan menghargai keberagaman budaya.', isCorrect: true },
+      { key: 'C', text: 'Agar mereka tidak perlu belajar.', isCorrect: false }
+    ],
+    correctAnswer: 'B',
+    assets: {
+      background: '/pages/page-33/background.png',
+      awan: '/pages/page-33/awan.png',
+      hamparanRumput: '/pages/page-33/hamparan-rumput.png',
+      sekolah: '/pages/page-33/sekolah.png',
+      pohon: '/pages/page-33/pohon.png',
+      honai: '/pages/page-33/honai.png',
+      julangNgapak: '/pages/page-33/julang-ngapak.png',
+      rumput: '/pages/page-33/rumput.png',
+      jalanBatu: '/pages/page-33/jalan-batu.png',
+      sing: '/pages/page-33/sing.png',
+      pagar: '/pages/page-33/pagar.png',
+      kartuKuis: '/pages/page-33/kartu-kuis.png',
+      kartuPertanyaan: '/pages/page-33/kartu-pertanyaan.png',
+      tandaKuis: '/pages/page-13/tanda-kuis.png',
+      optionA: '/pages/page-33/option-a.png',
+      optionB: '/pages/page-33/option-b.png',
+      optionC: '/pages/page-33/option-c.png',
+      feedbackRight: {
+        popupFull: '/pages/page-33/feedback/page-benar.png',
+        background: '/pages/page-33/feedback/background.png',
+        awan: '/pages/page-33/feedback/awan.png',
+        hamparanRumput: '/pages/page-33/feedback/hamparan-rumput.png',
+        sekolah: '/pages/page-33/feedback/sekolah.png',
+        pohon: '/pages/page-33/feedback/pohon.png',
+        honai: '/pages/page-33/feedback/honai.png',
+        julangNgapak: '/pages/page-33/feedback/julang-ngapak.png',
+        rumput: '/pages/page-33/feedback/rumput.png',
+        jalanBatu: '/pages/page-33/feedback/jalan-batu.png',
+        sing: '/pages/page-33/feedback/sing.png',
+        pagar: '/pages/page-33/feedback/pagar.png',
+        kartuKuis: '/pages/page-33/feedback/kartu-kuis.png',
+        jawabanBenar: '/pages/page-33/feedback/jawaban-benar.png',
+        kamuLuarBiasa: '/pages/page-33/feedback/kamu-luar-biasa.png'
+      },
+      feedbackWrong: {
+        popupFull: '/pages/page-33/feedback/page-salah.png',
+        background: '/pages/page-33/feedback/background.png',
+        awan: '/pages/page-33/feedback/awan.png',
+        hamparanRumput: '/pages/page-33/feedback/hamparan-rumput.png',
+        sekolah: '/pages/page-33/feedback/sekolah.png',
+        pohon: '/pages/page-33/feedback/pohon.png',
+        honai: '/pages/page-33/feedback/honai.png',
+        julangNgapak: '/pages/page-33/feedback/julang-ngapak.png',
+        rumput: '/pages/page-33/feedback/rumput.png',
+        jalanBatu: '/pages/page-33/feedback/jalan-batu.png',
+        sing: '/pages/page-33/feedback/sing.png',
+        pagar: '/pages/page-33/feedback/pagar.png',
+        kartuKuis: '/pages/page-33/feedback/kartu-kuis.png',
+        jawabanSalah: '/pages/page-33/feedback/jawaban-salah.png',
+        cobaLagi: '/pages/page-33/feedback/coba-lagi.png'
+      }
+    },
+    controls: [
+      { id: 'btn-audio', action: 'audio', icon: '/icons/audio.svg', label: 'Audio' },
+      { id: 'btn-home', action: 'home', icon: '/icons/home.svg', label: 'Beranda' },
+      { id: 'btn-back', action: 'back', icon: '/icons/back.svg', label: 'Halaman Sebelumnya' },
+      { id: 'btn-next', action: 'next', icon: '/icons/next.svg', label: 'Mulai Games 1' }
+    ]
   }
 ];

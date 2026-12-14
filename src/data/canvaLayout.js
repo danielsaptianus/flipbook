@@ -181,7 +181,7 @@ export const canvaLayouts = {
     hills: { x: -1.05, y: 2.83, w: 12.83, h: 5.32, rotate: 0, zIndex: 5 },
 
     // Rumput Bunga Kiri & Kanan (Sama persis seperti halaman sebelumnya)
-    flowersLeft:  { x: -0.49, y: 4.80, w: 2.51, h: 0.72, rotate: 15, zIndex: 8 },
+    flowersLeft:  { x: -0.49, y: 4.85, w: 2.51, h: 0.72, rotate: 15, zIndex: 8 },
     flowersRight: { x: 6.23, y: 4.95, w: 2.53, h: 0.72, rotate: 13, flipH: true, zIndex: 8 },
 
     // Dedaunan Depan Bawah (Sama persis seperti halaman sebelumnya)
@@ -1291,11 +1291,6 @@ export const canvaLayouts = {
     // Rumah Julang Ngapak
     julangNgapak:   { x:  0.95, y: 4.43, w: 1.73, h: 1.51, rotate: 0, zIndex: 8 },
 
-    // Untaian Bendera Kecil Merah Putih (3 Segmen)
-    bendera1:       { x:  1.91, y: 4.52, w: 1.12, h: 0.38, rotate: 0, zIndex: 9 },
-    bendera2:       { x:  2.98, y: 4.54, w: 1.12, h: 0.38, rotate: 0, zIndex: 9 },
-    bendera3:       { x:  4.04, y: 4.54, w: 1.12, h: 0.38, rotate: 0, zIndex: 9 },
-
     // Siswi & Siswa SD di Latar Tengah
     siswiSd:        { x:  2.63, y: 4.92, w: 0.33, h: 0.76, rotate: 0, zIndex: 10 },
     anakSd:         { x:  3.45, y: 4.90, w: 0.37, h: 0.74, rotate: 0, zIndex: 10 },
@@ -1310,6 +1305,292 @@ export const canvaLayouts = {
 
     // Teks Narasi Cerita (Gambar Canva teks-cerita.png)
     teksCerita:     { x:  0.60, y: 1.15, w: 7.05, h: 2.98, rotate: 0, zIndex: 20 },
+  },
+
+  // ==========================================================
+  // HALAMAN 30 (CERITA 3: ANTUSIASME TEMAN-TEMAN DI POJOK BUDAYA)
+  // ==========================================================
+  page30: {
+    // Awan Kiri & Kanan Atas
+    awanLeft:       { x: -0.46, y: -0.02, w: 3.70, h: 1.45, rotate: 0, flipH: true, zIndex: 2 },
+    awanRight:      { x:  4.66, y:  0.02, w: 3.70, h: 1.45, rotate: 0, zIndex: 2 },
+
+    // Hamparan Padang Rumput Hijau
+    hamparanRumput: { x: -0.29, y:  5.20, w: 8.57, h: 2.96, rotate: 0, zIndex: 4 },
+
+    // Pohon Kanan, Rumah Adat Kanan & Sekolah Kiri
+    pohonRight:     { x:  7.04, y:  2.78, w: 2.30, h: 2.72, rotate: 0, zIndex: 5 },
+    joglo:          { x:  5.12, y:  3.62, w: 3.20, h: 1.71, rotate: 0, zIndex: 6 },
+    sekolah:        { x: -0.48, y:  3.39, w: 3.70, h: 2.37, rotate: 0, zIndex: 6 },
+    honai:          { x:  6.58, y:  4.29, w: 1.52, h: 1.20, rotate: 0, zIndex: 7 },
+    julangNgapak:   { x:  7.06, y:  4.38, w: 1.68, h: 1.47, rotate: 0, zIndex: 8 },
+
+    // Rumput & Bunga Kecil di Latar Tengah
+    rumputMid:      { x:  2.65, y:  5.02, w: 0.65, h: 0.34, rotate: 0, zIndex: 7 },
+    bungaMid:       { x:  5.20, y:  4.95, w: 1.00, h: 0.66, rotate: 0, zIndex: 8 },
+
+    // Pagar Kayu Kiri (di belakang Pohon Kiri & Siswa)
+    pagarLeft1:     { x: -0.08, y:  5.49, w: 1.43, h: 0.77, rotate: 0, zIndex: 8 },
+    pagarLeft2:     { x:  1.24, y:  5.49, w: 1.43, h: 0.77, rotate: 0, zIndex: 8 },
+
+    // Pohon Rindang Kiri (batang di depan pagar kiri)
+    pohonLeft:      { x: -1.28, y:  3.14, w: 2.40, h: 2.84, rotate: 0, zIndex: 9 },
+
+    // Bendera Merah Putih Kecil Membentang di Tengah-Kanan
+    bendera1:       { x:  3.23, y:  4.51, w: 1.08, h: 0.31, rotate: 0, zIndex: 10 },
+    bendera2:       { x:  4.34, y:  4.51, w: 1.08, h: 0.31, rotate: 0, zIndex: 10 },
+    bendera3:       { x:  5.42, y:  4.51, w: 1.12, h: 0.33, rotate: 0, zIndex: 10 },
+    bendera4:       { x:  6.54, y:  4.51, w: 1.20, h: 0.35, rotate: 0, zIndex: 10 },
+
+    // Papan Pojok Budaya Indonesia + 4 Sahabat Nusantara (Naya, Rafi, Sinta, Danu)
+    pojokBudaya:    { x:  1.91, y:  4.94, w: 4.30, h: 2.52, rotate: 0, zIndex: 12 },
+
+    // Teman-teman Penonton Kiri (4 anak)
+    siswaSdTas:     { x: -0.08, y:  5.76, w: 0.64, h: 1.56, rotate: 0, zIndex: 13 },
+    siswiSdHijab:   { x:  0.54, y:  5.75, w: 0.49, h: 1.56, rotate: 0, zIndex: 13 },
+    siswaSdKebaya:  { x:  1.06, y:  5.73, w: 0.49, h: 1.61, rotate: 0, zIndex: 13 },
+    siswiSdTas:     { x:  1.58, y:  5.76, w: 0.60, h: 1.58, rotate: 0, zIndex: 13 },
+
+    // Teman-teman Penonton Kanan
+    siswiSdKebaya:  { x:  5.86, y:  5.56, w: 0.78, h: 1.64, rotate: 0, zIndex: 14 },
+    siswiSdBuku:    { x:  6.64, y:  5.57, w: 0.58, h: 1.71, rotate: 0, zIndex: 14 },
+
+    // Bunga Lili Bawah Kiri & Kanan
+    bungaLeft:      { x: -0.21, y:  6.69, w: 2.00, h: 1.32, rotate: 0, zIndex: 16 },
+    bungaRight:     { x:  6.42, y:  6.69, w: 2.00, h: 1.32, rotate: 0, zIndex: 16 },
+
+    // Teks Narasi Cerita (Gambar Canva teks-cerita.png)
+    teksCerita:     { x:  0.66, y:  1.45, w: 6.73, h: 2.17, rotate: 0, zIndex: 20 },
+  },
+
+  // ==========================================================
+  // HALAMAN 31 (CERITA 3: POJOK BUDAYA SELESAI & PENUTUP CERITA 3)
+  // ==========================================================
+  page31: {
+    // Awan Kiri & Kanan Atas
+    awanLeft:       { x: -0.54, y: -0.05, w: 3.40, h: 1.32, rotate: 0, flipH: true, zIndex: 2 },
+    awanRight:      { x:  4.21, y:  0.02, w: 4.20, h: 1.64, rotate: 0, zIndex: 2 },
+
+    // Hamparan Padang Rumput Hijau
+    hamparanRumput: { x: -0.29, y:  5.20, w: 8.57, h: 2.96, rotate: 0, zIndex: 4 },
+
+    // Sekolah Kiri & Rumah Adat Kanan (Joglo, Honai, Gadang)
+    sekolah:        { x: -0.13, y:  3.26, w: 3.90, h: 2.50, rotate: 0, zIndex: 5 },
+    joglo:          { x:  5.12, y:  3.65, w: 3.30, h: 1.77, rotate: 0, zIndex: 5 },
+    honai:          { x:  6.45, y:  4.44, w: 1.52, h: 1.20, rotate: 0, zIndex: 6 },
+    gadang:         { x:  7.10, y:  4.30, w: 1.10, h: 1.35, rotate: 0, zIndex: 7 },
+
+    // Pohon Rindang Kiri & Kanan
+    pohonLeft:      { x: -1.25, y:  3.22, w: 2.50, h: 2.96, rotate: 0, zIndex: 8 },
+    pohonRight:     { x:  6.78, y:  3.42, w: 2.20, h: 2.61, rotate: 0, zIndex: 8 },
+
+    // Bunga & Rumput Latar Tengah/Kanan
+    bungaMid:       { x:  2.94, y:  5.06, w: 0.72, h: 0.47, rotate: 0, zIndex: 9 },
+    rumputMid:      { x:  3.40, y:  5.02, w: 0.78, h: 0.41, rotate: 0, zIndex: 9 },
+    rumputRight:    { x:  7.30, y:  5.60, w: 0.90, h: 0.47, rotate: 0, zIndex: 9 },
+
+    // Untaian Bendera Merah Putih Kecil Membentang
+    bendera1:       { x:  3.45, y:  4.16, w: 1.10, h: 0.32, rotate: -5, zIndex: 10 },
+    bendera2:       { x:  4.52, y:  4.24, w: 1.28, h: 0.37, rotate:  5, zIndex: 10 },
+    bendera3:       { x:  5.82, y:  4.29, w: 1.24, h: 0.36, rotate: -4, zIndex: 10 },
+
+    // Anak-anak Menari & Bermusik di Depan Sekolah (di belakang pagar kiri)
+    orangRamaiKiri: { x:  0.26, y:  4.50, w: 2.86, h: 1.61, rotate: 0, zIndex: 10 },
+
+    // Papan Penunjuk Arah (R. KELAS / POJOK BUDAYA)
+    penunjukArah:   { x:  2.80, y:  4.29, w: 1.50, h: 1.46, rotate: 0, zIndex: 11 },
+
+    // Pagar Kayu Kiri (di depan anak-anak kiri & pohon kiri)
+    pagarLeft1:     { x: -0.08, y:  5.66, w: 1.45, h: 0.76, rotate: 0, zIndex: 12 },
+    pagarLeft2:     { x:  1.34, y:  5.66, w: 1.45, h: 0.76, rotate: 0, zIndex: 12 },
+
+    // Keramaian Guru, Teman-teman & 4 Sahabat Nusantara di Pojok Budaya
+    orangRamai:     { x:  3.12, y:  4.72, w: 5.04, h: 2.84, rotate: 0, zIndex: 13 },
+
+    // Pagar Kayu Bawah Kanan (di depan kaki keramaian kanan)
+    pagarRight1:    { x:  4.62, y:  6.72, w: 1.15, h: 0.61, rotate: 0, zIndex: 14 },
+    pagarRight2:    { x:  5.74, y:  6.72, w: 1.15, h: 0.61, rotate: 0, zIndex: 14 },
+    pagarRight3:    { x:  6.86, y:  6.72, w: 1.15, h: 0.61, rotate: 0, zIndex: 14 },
+
+    // Bunga Lili Bawah Kiri & Kanan
+    bungaLeft:      { x: -0.21, y:  6.69, w: 2.00, h: 1.32, rotate: 0, zIndex: 16 },
+    bungaRight:     { x:  6.32, y:  6.69, w: 2.00, h: 1.32, rotate: 0, zIndex: 16 },
+
+    // Teks Narasi Cerita (Gambar Canva teks-cerita.png)
+    teksCerita:     { x:  0.62, y:  1.30, w: 6.75, h: 2.44, rotate: 0, zIndex: 20 },
+  },
+
+  // ==========================================================
+  // HALAMAN 32 (KUIS CERITA 3 - SOAL 1)
+  // ==========================================================
+  page32: {
+    // Awan Kiri & Kanan Atas
+    awanLeft:        { x: -0.45, y:  0.00, w: 2.65, h: 1.04, rotate: 0, flipH: true, zIndex: 2 },
+    awanRight:       { x:  5.81, y:  0.02, w: 2.60, h: 1.02, rotate: 0, zIndex: 2 },
+
+    // Hamparan Padang Rumput Hijau
+    hamparanRumput:  { x: -0.29, y:  5.20, w: 8.57, h: 2.96, rotate: 0, zIndex: 4 },
+
+    // Sekolah, Pohon & Rumah Adat Latar
+    sekolah:         { x: -0.92, y:  3.30, w: 3.60, h: 2.31, rotate: 0, zIndex: 5 },
+    pohonRight:      { x:  6.75, y:  2.11, w: 2.50, h: 2.96, rotate: 0, zIndex: 5 },
+    honai:           { x:  6.50, y:  4.25, w: 1.50, h: 1.19, rotate: 0, zIndex: 6 },
+    pohonLeft:       { x: -1.18, y:  2.78, w: 2.40, h: 2.85, rotate: 0, zIndex: 7 },
+    julangNgapak:    { x:  7.02, y:  4.32, w: 1.80, h: 1.57, rotate: 0, zIndex: 7 },
+    rumputRight:     { x:  7.39, y:  5.30, w: 1.08, h: 0.57, rotate: 0, zIndex: 8 },
+
+    // Pagar Kayu & Batu Kiri & Kanan Bawah
+    pagarLeft:       { x: -0.24, y:  6.29, w: 2.94, h: 1.73, rotate: 0, zIndex: 14 },
+    pagarRight:      { x:  5.31, y:  6.29, w: 2.94, h: 1.73, rotate: 0, zIndex: 14 },
+
+    // Banner Judul KUIS CERITA 3 SOAL 1 & Tanda Kuis Pojok Kanan Atas
+    kartuKuis:       { x:  1.95, y:  0.00, w: 4.20, h: 0.92, rotate: 0, zIndex: 16 },
+    tandaKuis:       { x:  6.90, y:  0.32, w: 0.60, h: 0.60, rotate: 0, zIndex: 18 },
+
+    // Kartu Pertanyaan Putih + Ilustrasi Kucing
+    kartuPertanyaan: { x: -0.08, y:  0.34, w: 8.05, h: 8.05, rotate: 0, zIndex: 12 },
+
+    // Pilihan Jawaban Interaktif (PNG Canva A, B, C)
+    optionA:         { x:  1.42, y:  3.76, w: 5.64, h: 0.76, rotate: 0, zIndex: 20 },
+    optionB:         { x:  1.42, y:  4.62, w: 5.60, h: 0.52, rotate: 0, zIndex: 20 },
+    optionC:         { x:  1.39, y:  5.30, w: 5.68, h: 0.52, rotate: 0, zIndex: 20 },
+  },
+
+  p32Feedback: {
+    awanLeft:        { x: -0.45, y:  0.00, w: 2.65, h: 1.04, rotate: 0, flipH: true, zIndex: 2 },
+    awanRight:       { x:  5.81, y:  0.02, w: 2.60, h: 1.02, rotate: 0, zIndex: 2 },
+    hamparanRumput:  { x: -0.29, y:  5.20, w: 8.57, h: 2.96, rotate: 0, zIndex: 4 },
+    sekolah:         { x: -0.92, y:  3.30, w: 3.60, h: 2.31, rotate: 0, zIndex: 5 },
+    pohonRight:      { x:  6.75, y:  2.11, w: 2.50, h: 2.96, rotate: 0, zIndex: 5 },
+    honai:           { x:  6.50, y:  4.25, w: 1.50, h: 1.19, rotate: 0, zIndex: 6 },
+    pohonLeft:       { x: -1.18, y:  2.78, w: 2.40, h: 2.85, rotate: 0, zIndex: 7 },
+    julangNgapak:    { x:  7.02, y:  4.32, w: 1.80, h: 1.57, rotate: 0, zIndex: 7 },
+    rumputRight:     { x:  7.39, y:  5.30, w: 1.08, h: 0.57, rotate: 0, zIndex: 8 },
+    kartuKuis:       { x:  1.95, y:  0.00, w: 4.20, h: 0.83, rotate: 0, zIndex: 16 },
+    statusPill:      { x:  2.08, y:  0.96, w: 4.08, h: 1.96, rotate: 0, zIndex: 18 },
+    cardPesan:       { x:  0.69, y:  1.73, w: 6.75, h: 6.75, rotate: 0, zIndex: 14 },
+  },
+
+  // ==========================================================
+  // HALAMAN 33 (KUIS CERITA 3 - SOAL 2)
+  // ==========================================================
+  page33: {
+    // Awan Kiri & Kanan Atas
+    awanLeft:        { x: -0.45, y:  0.00, w: 2.65, h: 1.04, rotate: 0, flipH: true, zIndex: 2 },
+    awanRight:       { x:  5.81, y:  0.02, w: 2.60, h: 1.02, rotate: 0, zIndex: 2 },
+
+    // Hamparan Padang Rumput Hijau
+    hamparanRumput:  { x: -0.29, y:  5.20, w: 8.57, h: 2.96, rotate: 0, zIndex: 4 },
+
+    // Sekolah, Pohon, Rumah Adat, Jalan Batu & Papan Kayu Latar
+    sekolah:         { x: -0.92, y:  3.30, w: 3.60, h: 2.31, rotate: 0, zIndex: 5 },
+    pohonRight:      { x:  6.75, y:  2.11, w: 2.50, h: 2.96, rotate: 0, zIndex: 5 },
+    honai:           { x:  6.50, y:  4.25, w: 1.50, h: 1.19, rotate: 0, zIndex: 6 },
+    pohonLeft:       { x: -1.18, y:  2.78, w: 2.40, h: 2.85, rotate: 0, zIndex: 7 },
+    julangNgapak:    { x:  7.02, y:  4.32, w: 1.80, h: 1.57, rotate: 0, zIndex: 7 },
+    rumputRight:     { x:  7.39, y:  5.30, w: 1.08, h: 0.57, rotate: 0, zIndex: 8 },
+    jalanBatu:       { x:  5.55, y:  5.58, w: 2.45, h: 2.83, rotate: 0, zIndex: 9 },
+    sing:            { x:  5.72, y:  5.18, w: 1.25, h: 1.82, rotate: 0, zIndex: 10 },
+
+    // Pagar Kayu & Batu Kiri & Kanan Bawah
+    pagarLeft:       { x: -0.40, y:  6.22, w: 3.34, h: 1.96, rotate: 0, zIndex: 14 },
+    pagarRight:      { x:  4.99, y:  6.16, w: 3.40, h: 1.99, rotate: 0, zIndex: 14 },
+
+    // Banner Judul KUIS CERITA 3 SOAL 2 & Tanda Kuis Pojok Kanan Atas
+    kartuKuis:       { x:  1.95, y:  0.00, w: 4.20, h: 0.92, rotate: 0, zIndex: 16 },
+    tandaKuis:       { x:  6.90, y:  0.32, w: 0.60, h: 0.60, rotate: 0, zIndex: 18 },
+
+    // Kartu Pertanyaan Putih + Ilustrasi Kucing
+    kartuPertanyaan: { x: -0.08, y:  0.22, w: 8.24, h: 8.24, rotate: 0, zIndex: 12 },
+
+    // Pilihan Jawaban Interaktif (PNG Canva A, B, C)
+    optionA:         { x:  1.62, y:  3.82, w: 5.18, h: 0.51, rotate: 0, zIndex: 20 },
+    optionB:         { x:  1.62, y:  4.40, w: 5.18, h: 0.78, rotate: 0, zIndex: 20 },
+    optionC:         { x:  1.62, y:  5.28, w: 5.18, h: 0.51, rotate: 0, zIndex: 20 },
+  },
+
+  p33Feedback: {
+    awanLeft:        { x: -0.45, y:  0.00, w: 2.65, h: 1.04, rotate: 0, flipH: true, zIndex: 2 },
+    awanRight:       { x:  5.81, y:  0.02, w: 2.60, h: 1.02, rotate: 0, zIndex: 2 },
+    hamparanRumput:  { x: -0.29, y:  5.20, w: 8.57, h: 2.96, rotate: 0, zIndex: 4 },
+    sekolah:         { x: -0.92, y:  3.30, w: 3.60, h: 2.31, rotate: 0, zIndex: 5 },
+    pohonRight:      { x:  6.75, y:  2.11, w: 2.50, h: 2.96, rotate: 0, zIndex: 5 },
+    honai:           { x:  6.50, y:  4.25, w: 1.50, h: 1.19, rotate: 0, zIndex: 6 },
+    pohonLeft:       { x: -1.18, y:  2.78, w: 2.40, h: 2.85, rotate: 0, zIndex: 7 },
+    julangNgapak:    { x:  7.02, y:  4.32, w: 1.80, h: 1.57, rotate: 0, zIndex: 7 },
+    rumputRight:     { x:  7.39, y:  5.30, w: 1.08, h: 0.57, rotate: 0, zIndex: 8 },
+    jalanBatu:       { x:  5.35, y:  5.65, w: 2.45, h: 2.83, rotate: 0, zIndex: 9 },
+    sing:            { x:  5.02, y:  5.15, w: 1.32, h: 1.92, rotate: 0, zIndex: 10 },
+    pagarLeft:       { x: -0.21, y:  6.48, w: 2.98, h: 1.75, rotate: 0, zIndex: 15 },
+    pagarRight:      { x:  5.15, y:  6.42, w: 2.92, h: 1.71, rotate: 0, zIndex: 15 },
+    kartuKuis:       { x:  1.95, y:  0.00, w: 4.20, h: 0.89, rotate: 0, zIndex: 16 },
+    statusPillRight: { x:  2.11, y:  0.80, w: 3.90, h: 2.00, rotate: 0, zIndex: 18 },
+    statusPillWrong: { x:  2.08, y:  0.83, w: 3.72, h: 1.95, rotate: 0, zIndex: 18 },
+    cardPesan:       { x:  0.66, y:  1.26, w: 6.70, h: 6.70, rotate: 0, zIndex: 14 },
+  },
+
+  // ==========================================================
+  // GAMES 1 (MURNI GAME INTERAKTIF: PERTUNJUKAN TIGA STAN)
+  // ==========================================================
+  game1: {
+    // Latar Langit Awan, Bukit Hijau Tengah & Hamparan Rumput
+    backgroundAwan:        { x:  0.00, y:  0.00, w: 8.00, h: 4.50, rotate: 0, zIndex: 1 },
+    backgroundHijauTengah: { x:  0.00, y:  4.18, w: 8.00, h: 1.77, rotate: 0, zIndex: 3 },
+    hamparanRumput:        { x: -0.29, y:  5.20, w: 8.57, h: 2.96, rotate: 0, zIndex: 4 },
+
+    // Header Bar Atas (GAMES 1, Pertunjukan Tiga Stan, 3 Bintang & Ikon Game)
+    templateAtas:          { x:  0.00, y:  0.10, w: 8.00, h: 0.63, rotate: 0, zIndex: 6 },
+    game1Badge:            { x:  0.10, y:  0.13, w: 1.90, h: 0.60, rotate: 0, zIndex: 8 },
+    pertunjukanTiga:       { x:  2.16, y:  0.13, w: 3.00, h: 0.54, rotate: 0, zIndex: 8 },
+    bintang1:              { x:  5.74, y:  0.17, w: 0.46, h: 0.35, rotate: 0, zIndex: 8 },
+    bintang2:              { x:  6.26, y:  0.17, w: 0.46, h: 0.35, rotate: 0, zIndex: 8 },
+    bintang3:              { x:  6.78, y:  0.17, w: 0.46, h: 0.35, rotate: 0, zIndex: 8 },
+    gameIcon:              { x:  7.34, y:  0.08, w: 0.58, h: 0.58, rotate: 0, zIndex: 9 },
+
+    // Instruksi "Tarik kartu ke stan yang tepat!"
+    yangTepat:             { x:  1.92, y:  0.71, w: 4.10, h: 0.54, rotate: 0, zIndex: 8 },
+
+    // 6 Kartu Budaya Interaktif (Grid 2 x 3)
+    cardJulang:            { x:  0.08, y:  1.16, w: 2.52, h: 1.64, rotate: 0, zIndex: 16 },
+    cardGadang:            { x:  2.74, y:  1.16, w: 2.52, h: 1.64, rotate: 0, zIndex: 16 },
+    cardHonai:             { x:  5.36, y:  1.16, w: 2.52, h: 1.64, rotate: 0, zIndex: 16 },
+    cardKlepon:            { x:  0.08, y:  2.72, w: 2.52, h: 1.64, rotate: 0, zIndex: 16 },
+    cardOnde:              { x:  2.74, y:  2.72, w: 2.52, h: 1.64, rotate: 0, zIndex: 16 },
+    cardPapua:             { x:  5.36, y:  2.72, w: 2.52, h: 1.64, rotate: 0, zIndex: 16 },
+
+    // 3 Zona Stan Drop Target (NAYA, RAFI, DANU) — mencakup pill "Tarik kartu ke sini" + stan
+    zoneNaya:              { x:  0.20, y:  4.44, w: 2.22, h: 2.66, rotate: 0, zIndex: 11 },
+    zoneRafi:              { x:  2.86, y:  4.44, w: 2.22, h: 2.66, rotate: 0, zIndex: 11 },
+    zoneDanu:              { x:  5.52, y:  4.44, w: 2.22, h: 2.66, rotate: 0, zIndex: 11 },
+
+    // 3 Karakter Penjaga Stan (Naya, Rafi, Danu)
+    charNaya:              { x: -0.08, y:  5.33, w: 1.02, h: 1.77, rotate: 0, zIndex: 13 },
+    charRafi:              { x:  4.56, y:  5.30, w: 0.73, h: 1.60, rotate: 0, zIndex: 13 },
+    charDanu:              { x:  7.23, y:  5.09, w: 0.73, h: 1.93, rotate: 0, zIndex: 13 },
+
+    // Tombol PERIKSA JAWABAN (di atas dock navigasi tanpa bertabrakan)
+    periksaJawaban:        { x:  2.43, y:  6.52, w: 3.15, h: 0.74, rotate: 0, zIndex: 22 },
+  },
+
+  game1Feedback: {
+    awanKiri:      { x:  0.00, y:  0.00, w: 1.25, h: 1.25, rotate: 0, zIndex: 2 },
+    awanKanan:     { x:  6.62, y:  0.10, w: 1.40, h: 2.16, rotate: 0, zIndex: 2 },
+    kelapaKiri:    { x:  0.00, y:  5.12, w: 0.65, h: 1.29, rotate: 0, zIndex: 4 },
+    kelapaKanan:   { x:  7.26, y:  5.12, w: 0.75, h: 1.24, rotate: 0, zIndex: 4 },
+    gadang:        { x:  0.26, y:  5.49, w: 1.65, h: 1.15, rotate: 0, zIndex: 5 },
+    julangNgapak:  { x:  2.40, y:  6.02, w: 1.45, h: 1.21, rotate: 0, zIndex: 6 },
+    honai:         { x:  7.17, y:  5.89, w: 0.85, h: 0.97, rotate: 0, zIndex: 6 },
+    angklung:      { x:  3.89, y:  6.78, w: 0.72, h: 0.84, rotate: 0, zIndex: 7 },
+    bungaTengah:   { x:  2.26, y:  7.38, w: 1.25, h: 0.77, rotate: 0, zIndex: 8 },
+    tigaWarna:     { x:  4.53, y:  5.50, w: 2.70, h: 1.48, rotate: 0, zIndex: 11 },
+    pagarLeft:     { x: -0.19, y:  6.59, w: 2.65, h: 1.20, rotate: 0, zIndex: 10 },
+    pagarRight:    { x:  5.50, y:  6.86, w: 2.55, h: 1.15, rotate: 0, zIndex: 10 },
+    hasilGame:     { x:  1.92, y:  0.00, w: 4.20, h: 1.12, rotate: 0, zIndex: 15 },
+    tandaLeft:     { x:  1.15, y:  0.53, w: 0.85, h: 0.85, rotate: 0, zIndex: 14 },
+    tandaRight:    { x:  6.02, y:  0.53, w: 0.85, h: 0.85, rotate: 0, flipH: true, zIndex: 14 },
+    cardBenar:     { x:  0.03, y:  1.02, w: 7.80, h: 4.59, rotate: 0, zIndex: 13 },
+    cardSalah:     { x:  0.00, y:  1.38, w: 7.86, h: 4.24, rotate: 0, zIndex: 13 },
+    cardSelamat:   { x:  0.00, y:  0.61, w: 7.86, h: 5.12, rotate: 0, zIndex: 14 },
   },
 
   // ==========================================================
