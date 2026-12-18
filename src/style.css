@@ -3800,6 +3800,444 @@ body {
 }
 
 /* =========================================
+   PAGE 34 (REFLEKSI BERSAMA)
+   ========================================= */
+.page-34-canvas {
+  position: relative;
+  overflow: hidden;
+}
+
+.layer-p34-bg {
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.layer-p34-awan {
+  pointer-events: none;
+  opacity: 0.92;
+  filter: brightness(1.06);
+}
+
+.layer-p34-awan-left {
+  animation: cloudFloatMirrored 18s ease-in-out infinite alternate;
+}
+
+.layer-p34-awan-right {
+  animation: cloudFloat 22s ease-in-out infinite alternate-reverse;
+}
+
+.layer-p34-hamparan,
+.layer-p34-card {
+  pointer-events: none;
+}
+
+.layer-p34-pohon,
+.layer-p34-house {
+  pointer-events: none;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.14));
+}
+
+.layer-p34-card {
+  filter: drop-shadow(0 10px 24px rgba(45, 25, 10, 0.28));
+}
+
+.p34-reflection-form {
+  position: absolute;
+  inset: 0;
+  z-index: 18;
+  pointer-events: none;
+}
+
+.p34-reflection-input {
+  position: absolute;
+  pointer-events: auto;
+  background: transparent;
+  border: none;
+  border-radius: 8px;
+  padding: 0 8px 2px;
+  font-family: 'Fredoka', 'Nunito', sans-serif;
+  font-size: clamp(11px, 2.05cqw, 18px);
+  font-weight: 600;
+  color: #fffbeb;
+  caret-color: #fde68a;
+  outline: none;
+  box-sizing: border-box;
+  transition: background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.p34-reflection-input::placeholder {
+  color: rgba(254, 243, 199, 0.42);
+  font-weight: 500;
+}
+
+.p34-reflection-input:hover {
+  background: rgba(255, 251, 235, 0.08);
+}
+
+.p34-reflection-input:focus {
+  background: rgba(255, 251, 235, 0.14);
+  box-shadow: 0 0 0 2px rgba(253, 230, 138, 0.55);
+}
+
+.floating-nav-dock--p34 {
+  bottom: 2.0%;
+  gap: clamp(6px, 1.4cqw, 14px);
+  z-index: 25;
+}
+
+/* =========================================
+   PAGE 35 (PESAN UTAMA)
+   ========================================= */
+.page-35-canvas {
+  position: relative;
+  overflow: hidden;
+}
+
+.layer-p35-bg {
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.layer-p35-awan {
+  pointer-events: none;
+  opacity: 0.92;
+  filter: brightness(1.06);
+}
+
+.layer-p35-awan-left {
+  animation: cloudFloatMirrored 18s ease-in-out infinite alternate;
+}
+
+.layer-p35-awan-right {
+  animation: cloudFloat 22s ease-in-out infinite alternate-reverse;
+}
+
+.layer-p35-daun {
+  pointer-events: none;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.08));
+}
+
+.layer-p35-daun-left {
+  animation: leafSwayMirrored 6s ease-in-out infinite alternate;
+}
+
+.layer-p35-daun-right {
+  animation: leafSway 6.5s ease-in-out infinite alternate;
+}
+
+.layer-p35-bird {
+  pointer-events: none;
+  filter: drop-shadow(0 3px 6px rgba(15, 23, 42, 0.14));
+}
+
+.layer-p35-bird-left {
+  animation: birdHover 4.5s ease-in-out infinite alternate;
+}
+
+.layer-p35-bird-right {
+  animation: birdHoverMirrored 5.2s ease-in-out infinite alternate;
+}
+
+.layer-p35-hamparan {
+  pointer-events: none;
+}
+
+.layer-p35-pohon,
+.layer-p35-house {
+  pointer-events: none;
+  filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.16));
+}
+
+.layer-p35-card {
+  pointer-events: none;
+  filter: drop-shadow(0 10px 24px rgba(45, 25, 10, 0.28));
+}
+
+.floating-nav-dock--p35 {
+  bottom: 2.0%;
+  gap: clamp(6px, 1.4cqw, 14px);
+  z-index: 25;
+}
+
+/* =========================================
+   PAGE 36 (GLOSARIUM)
+   ========================================= */
+.page-36-canvas {
+  position: relative;
+  overflow: hidden;
+}
+
+.layer-p36-bg {
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.layer-p36-awan {
+  pointer-events: none;
+  opacity: 0.92;
+  filter: brightness(1.06);
+}
+
+.layer-p36-awan-left {
+  animation: cloudFloatMirrored 18s ease-in-out infinite alternate;
+}
+
+.layer-p36-awan-right {
+  animation: cloudFloat 22s ease-in-out infinite alternate-reverse;
+}
+
+.layer-p36-bird {
+  pointer-events: none;
+  filter: drop-shadow(0 3px 6px rgba(15, 23, 42, 0.14));
+}
+
+.layer-p36-bird-1 {
+  animation: birdHover 4.6s ease-in-out infinite alternate;
+}
+
+.layer-p36-bird-2 {
+  animation: birdHover 5.4s ease-in-out infinite alternate-reverse;
+}
+
+.layer-p36-bird-3 {
+  animation: birdHover 4.2s ease-in-out infinite alternate;
+}
+
+.layer-p36-hamparan,
+.layer-p36-bunga {
+  pointer-events: none;
+}
+
+.layer-p36-pohon,
+.layer-p36-house {
+  pointer-events: none;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.14));
+}
+
+.layer-p36-card {
+  pointer-events: none;
+  filter: drop-shadow(0 10px 24px rgba(45, 25, 10, 0.28));
+}
+
+.floating-nav-dock--p36 {
+  bottom: 2.0%;
+  gap: clamp(6px, 1.4cqw, 14px);
+  z-index: 25;
+}
+
+/* =========================================
+   PAGE 37 (PROFIL PENULIS)
+   ========================================= */
+.page-37-canvas {
+  position: relative;
+  overflow: hidden;
+}
+
+.layer-p37-bg {
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.layer-p37-hamparan,
+.layer-p37-bunga {
+  pointer-events: none;
+}
+
+.layer-p37-bird {
+  pointer-events: none;
+  filter: drop-shadow(0 3px 6px rgba(15, 23, 42, 0.14));
+  animation: birdHover 4.8s ease-in-out infinite alternate;
+}
+
+.layer-p37-title {
+  pointer-events: none;
+  filter: drop-shadow(0 5px 12px rgba(45, 25, 10, 0.22));
+}
+
+.layer-p37-card {
+  pointer-events: none;
+  filter: drop-shadow(0 10px 24px rgba(45, 25, 10, 0.28));
+}
+
+.floating-nav-dock--p37 {
+  bottom: 2.0%;
+  gap: clamp(6px, 1.4cqw, 14px);
+  z-index: 25;
+}
+
+/* =========================================
+   PAGE 38 (PENUTUP - TERIMA KASIH & SAMPAI JUMPA)
+   ========================================= */
+.page-38-canvas {
+  position: relative;
+  overflow: hidden;
+}
+
+.layer-p38-bg {
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.layer-p38-awan {
+  pointer-events: none;
+  opacity: 0.78;
+}
+
+.layer-p38-awan-a {
+  animation: cloudFloat 19s ease-in-out infinite alternate;
+}
+
+.layer-p38-awan-b {
+  animation: cloudFloat 23s ease-in-out infinite alternate-reverse;
+}
+
+.layer-p38-ground,
+.layer-p38-decor {
+  pointer-events: none;
+}
+
+.layer-p38-pohon,
+.layer-p38-house,
+.layer-p38-prop {
+  pointer-events: none;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.16));
+}
+
+.layer-p38-bird {
+  pointer-events: none;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.18));
+  animation: birdHover 4.4s ease-in-out infinite alternate;
+}
+
+.layer-p38-title {
+  pointer-events: none;
+  filter: drop-shadow(0 8px 18px rgba(45, 25, 10, 0.28));
+}
+
+.floating-nav-dock--p38 {
+  bottom: 2.0%;
+  gap: clamp(8px, 1.8cqw, 18px);
+  z-index: 25;
+}
+
+/* =========================================
+   PAGE 39 (CATATAN: HAL MENARIK YANG AKU TEMUKAN)
+   ========================================= */
+.page-39-canvas {
+  position: relative;
+  overflow: hidden;
+}
+
+.layer-p39-bg {
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.layer-p39-cahaya,
+.layer-p39-ground,
+.layer-p39-notebook,
+.layer-p39-banner,
+.layer-p39-rafflesia {
+  pointer-events: none;
+}
+
+.layer-p39-bunga {
+  pointer-events: none;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.08));
+}
+
+.layer-p39-bunga-left {
+  animation: leafSwayMirrored 6s ease-in-out infinite alternate;
+}
+
+.layer-p39-bunga-right {
+  animation: leafSway 6.5s ease-in-out infinite alternate;
+}
+
+.layer-p39-bird {
+  pointer-events: none;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.18));
+  animation: birdHover 4.6s ease-in-out infinite alternate;
+}
+
+.layer-p39-notebook {
+  filter: drop-shadow(0 10px 22px rgba(45, 25, 10, 0.22));
+}
+
+.layer-p39-banner {
+  filter: drop-shadow(0 5px 12px rgba(45, 25, 10, 0.16));
+}
+
+.layer-p39-rafflesia {
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.2));
+}
+
+.p39-notes-textarea {
+  position: absolute;
+  pointer-events: auto;
+  background: transparent;
+  border: none;
+  border-radius: 6px;
+  padding: 0 4px;
+  resize: none;
+  overflow-y: auto;
+  font-family: 'Fredoka', 'Nunito', sans-serif;
+  font-size: clamp(11px, 2.05cqw, 17px);
+  line-height: 4.75cqw;
+  font-weight: 600;
+  color: #2c1e16;
+  caret-color: #9f1239;
+  outline: none;
+  box-sizing: border-box;
+  transition: background 0.2s ease;
+}
+
+.p39-notes-textarea::placeholder {
+  color: rgba(44, 30, 22, 0.36);
+  font-weight: 500;
+}
+
+.p39-notes-textarea:focus {
+  background: rgba(255, 251, 235, 0.24);
+}
+
+.floating-nav-dock--p39 {
+  bottom: 2.0%;
+  gap: clamp(6px, 1.4cqw, 14px);
+  z-index: 25;
+}
+
+/* =========================================
    GAMES 1 (MURNI GAME INTERAKTIF: PERTUNJUKAN TIGA STAN)
    ========================================= */
 .game-1-canvas {
@@ -4207,6 +4645,625 @@ body {
 .floating-nav-dock--g1 .floating-nav-btn {
   width: clamp(40px, 8.2cqw, 72px);
   height: clamp(40px, 8.2cqw, 72px);
+}
+
+/* =========================================
+   GAMES 2 (MURNI GAME INTERAKTIF: PANGGUNG GOTONG ROYONG)
+   ========================================= */
+.game-2-canvas {
+  position: relative;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.layer-g2-bg {
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.layer-g2-decor,
+.layer-g2-stage,
+.layer-g2-stage-tumpeng,
+.layer-g2-bubble,
+.layer-g2-fb-decor,
+.layer-g2-fb-card {
+  pointer-events: none;
+}
+
+.layer-g2-stage-art {
+  pointer-events: none;
+  opacity: 0.72;
+  transition: opacity 0.35s ease, transform 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275), filter 0.35s ease;
+}
+
+.layer-g2-stage-art.is-completed {
+  opacity: 1;
+  transform: scale(1.06);
+  filter: contrast(1.22) saturate(1.42) drop-shadow(0 0 10px rgba(250, 204, 21, 0.78));
+}
+
+.layer-g2-star {
+  pointer-events: none;
+  transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), filter 0.3s ease;
+}
+
+.layer-g2-star.is-lit {
+  filter: drop-shadow(0 0 8px rgba(250, 204, 21, 0.85));
+  animation: g1StarPop 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.g2-char-dropzone {
+  position: absolute;
+  pointer-events: auto;
+  border-radius: 18px;
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.g2-char-dropzone.is-selectable {
+  cursor: pointer;
+  filter: drop-shadow(0 0 10px rgba(16, 185, 129, 0.65));
+}
+
+.g2-char-dropzone.is-drag-over {
+  transform: translateY(-4px) scale(1.04);
+  filter: drop-shadow(0 0 14px rgba(16, 185, 129, 0.9));
+}
+
+.g2-char-box-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  pointer-events: none;
+}
+
+.g2-char-slot {
+  position: absolute;
+  left: 4%;
+  right: 4%;
+  bottom: 4%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.g2-placed-pill {
+  width: 100%;
+  pointer-events: none;
+  border-radius: 10px;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.24));
+  animation: g1ChipDrop 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.g2-placed-pill img {
+  width: 100%;
+  height: auto;
+  display: block;
+  pointer-events: none;
+}
+
+.g2-placed-pill.is-correct {
+  filter: drop-shadow(0 0 10px rgba(34, 197, 94, 0.92));
+}
+
+.g2-placed-pill.is-wrong {
+  filter: drop-shadow(0 0 10px rgba(239, 68, 68, 0.95));
+  animation: g1CardNudge 0.4s ease;
+}
+
+.g2-card-btn {
+  position: absolute;
+  display: block;
+  pointer-events: auto;
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: grab;
+  touch-action: none;
+  outline: none;
+  transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.22s ease, filter 0.2s ease;
+}
+
+.g2-card-btn:hover:not(.is-placed) {
+  transform: translateY(-2px) scale(1.03);
+  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.16));
+}
+
+.g2-card-btn:active:not(.is-placed) {
+  cursor: grabbing;
+}
+
+.g2-card-btn.is-selected {
+  transform: translateY(-3px) scale(1.04);
+  filter: drop-shadow(0 0 12px rgba(245, 158, 11, 0.9));
+}
+
+.g2-card-btn.is-dragging {
+  opacity: 0.28;
+  transform: scale(0.95);
+}
+
+.g2-card-btn.is-placed {
+  opacity: 0.22;
+  filter: grayscale(0.5);
+  cursor: default;
+  pointer-events: none;
+}
+
+.g2-card-btn.is-nudge {
+  animation: g1CardNudge 0.45s ease;
+}
+
+.g2-card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  pointer-events: none;
+}
+
+.g2-check-btn {
+  position: absolute;
+  display: block;
+  pointer-events: auto;
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  outline: none;
+  transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275), filter 0.2s ease;
+}
+
+.g2-check-btn:hover {
+  transform: translateY(-2px) scale(1.04);
+  filter: drop-shadow(0 8px 16px rgba(16, 185, 129, 0.42));
+}
+
+.g2-check-btn:active {
+  transform: scale(0.97);
+}
+
+.g2-check-btn.is-ready {
+  animation: g1CheckPulse 1.6s ease-in-out infinite;
+}
+
+.g2-check-img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+  filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.2));
+}
+
+.g2-feedback-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 80;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.28s ease;
+}
+
+.g2-feedback-layer.is-active {
+  pointer-events: auto;
+  opacity: 1;
+}
+
+.g2-feedback-modal-view,
+.g2-feedback-canvas {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.layer-g2-fb-bg {
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.layer-g2-fb-awan {
+  pointer-events: none;
+  animation: cloudFloat 16s ease-in-out infinite alternate;
+}
+
+.layer-g2-fb-card {
+  filter: drop-shadow(0 10px 22px rgba(0, 0, 0, 0.2));
+  animation: g1ChipDrop 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.floating-nav-dock--g2 {
+  left: 53.5%;
+  bottom: 2.4%;
+  gap: clamp(5px, 1.0cqw, 10px);
+  z-index: 25;
+}
+
+.floating-nav-dock--g2 .floating-nav-btn {
+  width: clamp(42px, 8.6cqw, 72px);
+  height: clamp(42px, 8.6cqw, 72px);
+}
+
+/* =========================================
+   GAMES 3 (MURNI GAME INTERAKTIF: SELAMATKAN POJOK BUDAYA)
+   ========================================= */
+.game-3-canvas {
+  position: relative;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.layer-g3-bg {
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.layer-g3-decor,
+.layer-g3-char,
+.layer-g3-fb-decor,
+.layer-g3-fb-card {
+  pointer-events: none;
+}
+
+.layer-g3-char {
+  filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.16));
+}
+
+.layer-g3-star {
+  pointer-events: none;
+  transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), filter 0.3s ease;
+}
+
+.layer-g3-star.is-lit {
+  filter: drop-shadow(0 0 8px rgba(250, 204, 21, 0.85));
+  animation: g1StarPop 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.g3-dropzone {
+  position: absolute;
+  pointer-events: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  border-radius: 18px;
+  transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275), filter 0.2s ease;
+}
+
+.g3-dropzone.is-selectable {
+  cursor: pointer;
+  filter: drop-shadow(0 0 12px rgba(16, 185, 129, 0.7));
+}
+
+.g3-dropzone.is-drag-over {
+  transform: translateY(-4px) scale(1.03);
+  filter: drop-shadow(0 0 16px rgba(16, 185, 129, 0.92));
+}
+
+.g3-zone-visual {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.g3-zone-visual--pojok {
+  height: 77.6%;
+}
+
+.g3-zone-visual--terlupakan {
+  height: 62%;
+}
+
+.g3-zone-bg-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  pointer-events: none;
+}
+
+.g3-zone-pill-img {
+  width: 82%;
+  height: auto;
+  max-height: 23%;
+  object-fit: contain;
+  display: block;
+  pointer-events: none;
+  transition: transform 0.2s ease;
+}
+
+.g3-dropzone--terlupakan .g3-zone-pill-img {
+  width: 100%;
+  max-height: 24%;
+}
+
+.g3-dropzone.is-drag-over .g3-zone-pill-img,
+.g3-dropzone.is-selectable .g3-zone-pill-img {
+  transform: scale(1.04);
+}
+
+.g3-zone-cards {
+  position: absolute;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  align-content: center;
+  gap: 3px;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.g3-zone-cards--pojok {
+  top: 23%;
+  left: 6%;
+  right: 6%;
+  bottom: 9%;
+}
+
+.g3-zone-cards--terlupakan {
+  top: 52%;
+  left: 6%;
+  right: 6%;
+  bottom: 4%;
+}
+
+.g3-placed-card {
+  width: 44%;
+  max-height: 48%;
+  pointer-events: none;
+  border-radius: 6px;
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.24));
+  animation: g1ChipDrop 0.26s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.g3-zone-cards[data-count="1"] .g3-placed-card {
+  width: 56%;
+  max-height: 82%;
+}
+
+.g3-zone-cards[data-count="5"] .g3-placed-card,
+.g3-zone-cards[data-count="6"] .g3-placed-card,
+.g3-zone-cards[data-count="7"] .g3-placed-card {
+  width: 30%;
+  max-height: 44%;
+}
+
+.g3-zone-cards--terlupakan .g3-placed-card {
+  width: 38%;
+  max-height: 92%;
+}
+
+.g3-zone-cards--terlupakan[data-count="1"] .g3-placed-card {
+  width: 46%;
+}
+
+.g3-placed-card img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 6px;
+  pointer-events: none;
+}
+
+.g3-placed-card.is-correct {
+  filter: drop-shadow(0 0 8px rgba(34, 197, 94, 0.95));
+}
+
+.g3-placed-card.is-wrong {
+  filter: drop-shadow(0 0 8px rgba(239, 68, 68, 0.95));
+  animation: g1CardNudge 0.4s ease;
+}
+
+.g3-card-deck {
+  position: absolute;
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.g3-deck-stack-back {
+  position: absolute;
+  inset: 4% 2% -4% 4%;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.82);
+  border: 2px solid #2e8b57;
+  box-shadow: 0 5px 12px rgba(0, 0, 0, 0.14);
+  transform: rotate(2.5deg);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.g3-active-card {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: auto;
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: grab;
+  touch-action: none;
+  outline: none;
+  transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.2s ease, filter 0.2s ease;
+  animation: g1ChipDrop 0.28s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.g3-active-card:hover {
+  transform: translateY(-3px) scale(1.03);
+  filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.18));
+}
+
+.g3-active-card:active {
+  cursor: grabbing;
+}
+
+.g3-active-card.is-selected {
+  transform: translateY(-4px) scale(1.04);
+  filter: drop-shadow(0 0 14px rgba(245, 158, 11, 0.92));
+}
+
+.g3-active-card.is-dragging {
+  opacity: 0.28;
+  transform: scale(0.95);
+}
+
+.g3-active-card.is-nudge {
+  animation: g1CardNudge 0.45s ease;
+}
+
+.g3-active-card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  pointer-events: none;
+}
+
+.g3-deck-empty {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.g3-deck-empty-badge {
+  background: rgba(255, 255, 255, 0.92);
+  color: #15803d;
+  border: 2px dashed #22c55e;
+  border-radius: 14px;
+  padding: clamp(6px, 1.2cqw, 12px) clamp(10px, 1.6cqw, 16px);
+  font-family: 'Fredoka', 'Nunito', sans-serif;
+  font-size: clamp(11px, 1.7cqw, 15px);
+  font-weight: 700;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.g3-card-counter {
+  position: absolute;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Fredoka', 'Nunito', sans-serif;
+  font-size: clamp(12px, 2cqw, 18px);
+  font-weight: 700;
+  color: #3f2a1d;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+.g3-check-btn {
+  position: absolute;
+  display: block;
+  pointer-events: auto;
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  outline: none;
+  transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275), filter 0.2s ease;
+}
+
+.g3-check-btn:hover {
+  transform: translateY(-2px) scale(1.04);
+  filter: drop-shadow(0 8px 16px rgba(16, 185, 129, 0.42));
+}
+
+.g3-check-btn:active {
+  transform: scale(0.97);
+}
+
+.g3-check-btn.is-ready {
+  animation: g1CheckPulse 1.6s ease-in-out infinite;
+}
+
+.g3-check-img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+  filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.2));
+}
+
+.g3-feedback-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 80;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.28s ease;
+}
+
+.g3-feedback-layer.is-active {
+  pointer-events: auto;
+  opacity: 1;
+}
+
+.g3-feedback-modal-view,
+.g3-feedback-canvas {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.layer-g3-fb-bg {
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.layer-g3-fb-awan {
+  pointer-events: none;
+  animation: cloudFloat 16s ease-in-out infinite alternate;
+}
+
+.layer-g3-fb-card {
+  filter: drop-shadow(0 10px 22px rgba(0, 0, 0, 0.2));
+  animation: g1ChipDrop 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.floating-nav-dock--g3 {
+  bottom: 0.9%;
+  gap: clamp(6px, 1.3cqw, 12px);
+  z-index: 25;
+}
+
+.floating-nav-dock--g3 .floating-nav-btn {
+  width: clamp(40px, 8.2cqw, 70px);
+  height: clamp(40px, 8.2cqw, 70px);
 }
 
 /* =========================================

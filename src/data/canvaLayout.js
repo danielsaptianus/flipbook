@@ -1530,6 +1530,122 @@ export const canvaLayouts = {
   },
 
   // ==========================================================
+  // HALAMAN 34 (REFLEKSI BERSAMA)
+  // ==========================================================
+  page34: {
+    awanLeft:              { x: -0.05, y: -0.04, w: 4.10, h: 1.60, rotate: 0, flipH: true, zIndex: 2 },
+    awanRight:             { x:  4.00, y: -0.04, w: 4.10, h: 1.60, rotate: 0, zIndex: 2 },
+    gadang:                { x:  0.20, y:  4.10, w: 1.48, h: 1.82, rotate: 0, zIndex: 3 },
+    pohon:                 { x: -0.75, y:  2.95, w: 2.38, h: 2.82, rotate: 0, zIndex: 4 },
+    julangNgapak:          { x:  6.50, y:  3.46, w: 2.40, h: 2.10, rotate: 0, zIndex: 4 },
+    hamparanRumput:        { x: -0.18, y:  5.16, w: 8.36, h: 2.88, rotate: 0, zIndex: 5 },
+    kartuRefleksiBersama:  { x:  0.88, y:  0.62, w: 7.40, h: 6.78, rotate: 0, zIndex: 12 },
+    inputLine1:            { x:  1.86, y:  4.50, w: 4.38, h: 0.44, rotate: 0, zIndex: 18 },
+    inputLine2:            { x:  1.86, y:  5.22, w: 4.38, h: 0.44, rotate: 0, zIndex: 18 },
+    inputLine3:            { x:  1.86, y:  5.93, w: 4.38, h: 0.44, rotate: 0, zIndex: 18 },
+  },
+
+  // ==========================================================
+  // HALAMAN 35 (PESAN UTAMA)
+  // ==========================================================
+  page35: {
+    awanLeft:        { x: -0.05, y: -0.04, w: 4.10, h: 1.60, rotate: 0, flipH: true, zIndex: 2 },
+    awanRight:       { x:  4.00, y: -0.04, w: 4.10, h: 1.60, rotate: 0, zIndex: 2 },
+    daunAtasLeft:    { x: -0.04, y: -0.04, w: 2.95, h: 3.03, rotate: 0, flipH: true, zIndex: 4 },
+    daunAtasRight:   { x:  5.09, y: -0.04, w: 2.95, h: 3.03, rotate: 0, zIndex: 4 },
+    gadang:          { x:  0.32, y:  3.30, w: 2.30, h: 2.83, rotate: 0, zIndex: 4 },
+    pohonLeft:       { x: -0.68, y:  3.24, w: 2.40, h: 2.85, rotate: 0, zIndex: 5 },
+    honai:           { x:  4.62, y:  4.26, w: 2.38, h: 1.89, rotate: 0, zIndex: 4 },
+    julangNgapak:    { x:  6.18, y:  3.82, w: 2.65, h: 2.32, rotate: 0, zIndex: 5 },
+    hamparanRumput:  { x: -0.18, y:  5.16, w: 8.36, h: 2.88, rotate: 0, zIndex: 6 },
+    pesanUtama:      { x:  0.93, y:  0.37, w: 6.24, h: 3.33, rotate: 0, zIndex: 12 },
+  },
+
+  // ==========================================================
+  // HALAMAN 36 (GLOSARIUM)
+  // ==========================================================
+  page36: {
+    awanLeft:        { x: -0.05, y: -0.04, w: 4.10, h: 1.60, rotate: 0, flipH: true, zIndex: 2 },
+    awanRight:       { x:  4.00, y: -0.04, w: 4.10, h: 1.60, rotate: 0, zIndex: 2 },
+    burung1:         { x:  0.50, y:  0.06, w: 1.05, h: 1.05, rotate: 0, zIndex: 5 },
+    burung2:         { x:  4.74, y:  0.94, w: 0.95, h: 0.95, rotate: 0, zIndex: 5 },
+    burung3:         { x:  5.88, y:  0.06, w: 1.92, h: 1.92, rotate: 0, zIndex: 6 },
+    gadang:          { x:  0.20, y:  4.10, w: 1.48, h: 1.82, rotate: 0, zIndex: 3 },
+    pohon:           { x: -0.75, y:  2.95, w: 2.38, h: 2.82, rotate: 0, zIndex: 4 },
+    julangNgapak:    { x:  6.50, y:  3.46, w: 2.40, h: 2.10, rotate: 0, zIndex: 4 },
+    hamparanRumput:  { x: -0.18, y:  5.16, w: 8.36, h: 2.88, rotate: 0, zIndex: 5 },
+    glosarium:       { x:  0.88, y:  1.81, w: 6.24, h: 4.51, rotate: 0, zIndex: 12 },
+    bungaBawah:      { x: -0.25, y:  6.84, w: 8.50, h: 1.16, rotate: 0, zIndex: 14 },
+  },
+
+  // ==========================================================
+  // HALAMAN 37 (PROFIL PENULIS)
+  // ==========================================================
+  page37: {
+    hamparanRumput:   { x: -0.25, y:  5.10, w: 8.50, h: 2.94, rotate: 0, zIndex: 3 },
+    burung:           { x:  1.03, y:  0.82, w: 1.16, h: 1.17, rotate: 0, zIndex: 5 },
+    bungaTopLeft:     { x:  0.00, y:  0.00, w: 3.35, h: 2.96, rotate: 0, flipH: true, zIndex: 6 },
+    bungaTopRight:    { x:  4.65, y:  0.00, w: 3.35, h: 2.96, rotate: 0, zIndex: 6 },
+    bungaBottomLeft:  { x:  0.00, y:  5.04, w: 3.35, h: 2.96, rotate: 0, flipH: true, flipV: true, zIndex: 6 },
+    bungaBottomRight: { x:  4.65, y:  5.04, w: 3.35, h: 2.96, rotate: 0, flipV: true, zIndex: 6 },
+    profilPenulis:    { x:  2.38, y:  1.08, w: 3.24, h: 0.91, rotate: 0, zIndex: 12 },
+    kartuPenulis:     { x:  0.12, y:  2.21, w: 7.68, h: 3.77, rotate: 0, zIndex: 12 },
+  },
+
+  // ==========================================================
+  // HALAMAN 38 (PENUTUP - TERIMA KASIH & SAMPAI JUMPA)
+  // ==========================================================
+  page38: {
+    // 8 Awan Mega Mendung (4 Kiri, 4 Kanan)
+    awan1:            { x: -0.25, y:  0.00, w: 2.20, h: 0.86, rotate: 0, zIndex: 2 },
+    awan2:            { x: -0.55, y:  0.85, w: 2.15, h: 0.84, rotate: 0, zIndex: 2 },
+    awan3:            { x:  1.55, y:  0.42, w: 2.22, h: 0.87, rotate: 0, zIndex: 2 },
+    awan4:            { x:  0.82, y:  1.48, w: 2.00, h: 0.78, rotate: 0, zIndex: 2 },
+    awan5:            { x:  5.55, y:  0.00, w: 2.20, h: 0.86, rotate: 0, zIndex: 2 },
+    awan6:            { x:  6.65, y:  0.86, w: 2.20, h: 0.86, rotate: 0, zIndex: 2 },
+    awan7:            { x:  5.18, y:  1.30, w: 2.18, h: 0.85, rotate: 0, zIndex: 2 },
+    awan8:            { x:  6.52, y:  1.86, w: 2.20, h: 0.86, rotate: 0, zIndex: 2 },
+
+    // Bukit Kuning, Jalan Setapak & Kolam Air
+    jalanSetapak:     { x:  0.00, y:  5.50, w: 8.00, h: 2.54, rotate: 0, zIndex: 5 },
+    air:              { x:  1.48, y:  6.78, w: 2.33, h: 0.82, rotate: 0, zIndex: 7 },
+
+    // Pohon Kiri, Rumah Julang Ngapak Kanan & Pohon Kanan
+    pohonKiri:        { x: -0.02, y:  2.58, w: 2.24, h: 3.99, rotate: 0, zIndex: 8 },
+    julangNgapak:     { x:  6.26, y:  4.54, w: 1.78, h: 2.18, rotate: 0, zIndex: 7 },
+    pohonKanan:       { x:  5.32, y:  2.64, w: 3.57, h: 3.74, rotate: 0, zIndex: 8 },
+
+    // Semak Bunga Bawah Kiri & Kanan
+    bungaBawahLeft:   { x: -0.18, y:  5.74, w: 2.70, h: 2.34, rotate: 0, flipH: true, zIndex: 10 },
+    bungaBawahRight:  { x:  5.30, y:  5.56, w: 2.86, h: 2.48, rotate: 0, zIndex: 10 },
+
+    // Alat Musik Tradisional (Kiri) & Bunga Rafflesia (Kanan)
+    alatMusikLainnya: { x:  1.88, y:  6.14, w: 1.19, h: 0.59, rotate: 0, zIndex: 11 },
+    gendang:          { x:  0.78, y:  5.69, w: 1.52, h: 1.34, rotate: 0, zIndex: 12 },
+    bungaAngrek:      { x:  5.96, y:  5.97, w: 1.66, h: 1.06, rotate: 0, zIndex: 12 },
+
+    // Burung Cenderawasih & Teks Penutup 3D Kayu
+    burung:           { x:  0.85, y:  0.43, w: 1.42, h: 1.23, rotate: 0, zIndex: 13 },
+    terimaKasih:      { x:  1.10, y:  1.29, w: 5.97, h: 2.54, rotate: 0, zIndex: 14 },
+    sampaiJumpa:      { x:  0.78, y:  3.60, w: 6.53, h: 1.88, rotate: 0, zIndex: 14 },
+  },
+
+  // ==========================================================
+  // HALAMAN 39 (CATATAN: HAL MENARIK YANG AKU TEMUKAN)
+  // ==========================================================
+  page39: {
+    cahaya:        { x: -0.10, y:  0.00, w: 8.20, h: 2.40, rotate: 0, zIndex: 2 },
+    bungaLeft:     { x: -0.02, y: -0.02, w: 2.70, h: 2.76, rotate: 0, flipH: true, zIndex: 4 },
+    bungaRight:    { x:  5.32, y: -0.02, w: 2.70, h: 2.76, rotate: 0, zIndex: 4 },
+    burung:        { x:  0.25, y:  0.42, w: 1.10, h: 0.96, rotate: 0, zIndex: 6 },
+    hamparanDaun:  { x: -0.12, y:  4.96, w: 8.24, h: 3.33, rotate: 0, zIndex: 5 },
+    kertas:        { x:  1.66, y:  1.22, w: 4.60, h: 5.65, rotate: 0, zIndex: 10 },
+    halMenarik:    { x:  1.82, y: -0.02, w: 4.35, h: 1.42, rotate: 0, zIndex: 12 },
+    anggrek:       { x:  6.90, y:  6.86, w: 1.38, h: 1.08, rotate: 0, zIndex: 14 },
+    notesArea:     { x:  2.34, y:  1.54, w: 3.44, h: 5.02, rotate: 0, zIndex: 15 },
+  },
+
+  // ==========================================================
   // GAMES 1 (MURNI GAME INTERAKTIF: PERTUNJUKAN TIGA STAN)
   // ==========================================================
   game1: {
@@ -1591,6 +1707,134 @@ export const canvaLayouts = {
     cardBenar:     { x:  0.03, y:  1.02, w: 7.80, h: 4.59, rotate: 0, zIndex: 13 },
     cardSalah:     { x:  0.00, y:  1.38, w: 7.86, h: 4.24, rotate: 0, zIndex: 13 },
     cardSelamat:   { x:  0.00, y:  0.61, w: 7.86, h: 5.12, rotate: 0, zIndex: 14 },
+  },
+
+  // ==========================================================
+  // GAMES 2 (MURNI GAME INTERAKTIF: PANGGUNG GOTONG ROYONG)
+  // ==========================================================
+  game2: {
+    // Jendela Kelas Kiri & Kanan
+    jendelaLeft:      { x: -0.06, y:  1.05, w: 0.56, h: 3.58, rotate: 0, zIndex: 2 },
+    jendelaRight:     { x:  7.48, y:  1.02, w: 0.58, h: 3.71, rotate: 0, flipH: true, zIndex: 2 },
+
+    // Header Bar Atas (GAMES 2, Panggung Gotong Royong, 3 Bintang & Ikon Game)
+    templateAtas:     { x:  0.29, y:  0.22, w: 7.40, h: 0.61, rotate: 0, zIndex: 6 },
+    game2Badge:       { x:  0.38, y:  0.26, w: 1.85, h: 0.49, rotate: 0, zIndex: 8 },
+    panggungGotong:   { x:  2.43, y:  0.26, w: 3.30, h: 0.50, rotate: 0, zIndex: 8 },
+    bintang1:         { x:  5.92, y:  0.26, w: 0.46, h: 0.46, rotate: 0, zIndex: 8 },
+    bintang2:         { x:  6.40, y:  0.26, w: 0.46, h: 0.46, rotate: 0, zIndex: 8 },
+    bintang3:         { x:  6.88, y:  0.26, w: 0.46, h: 0.46, rotate: 0, zIndex: 8 },
+    gameIcon:         { x:  7.36, y:  0.21, w: 0.56, h: 0.56, rotate: 0, zIndex: 9 },
+
+    // Subjudul "Seperti Bebie: kerja bersama, cepat selesai!"
+    sepertiBebie:     { x:  1.49, y:  0.86, w: 5.26, h: 0.38, rotate: 0, zIndex: 8 },
+
+    // Panggung & 4 Hiasan Budaya di Atas Panggung
+    panggung:         { x:  0.50, y:  1.39, w: 4.46, h: 2.60, rotate: 0, zIndex: 5 },
+    stageJoglo:       { x:  1.36, y:  1.88, w: 1.25, h: 0.88, rotate: 0, zIndex: 6 },
+    stageJulang:      { x:  3.16, y:  1.86, w: 1.25, h: 0.88, rotate: 0, zIndex: 6 },
+    stageHonai:       { x:  0.98, y:  2.62, w: 0.86, h: 0.74, rotate: 0, zIndex: 7 },
+    stageTumpeng:     { x:  2.37, y:  2.50, w: 1.00, h: 0.88, rotate: 0, zIndex: 7 },
+
+    // 3 Balon Ucapan Masalah
+    bubbleSinta:      { x:  0.42, y:  3.98, w: 1.65, h: 0.71, rotate: 0, zIndex: 10 },
+    bubbleNaya:       { x:  2.16, y:  3.98, w: 1.65, h: 0.82, rotate: 0, zIndex: 10 },
+    bubbleDanu:       { x:  3.80, y:  3.98, w: 1.65, h: 0.82, rotate: 0, zIndex: 10 },
+
+    // 3 Kotak Karakter Drop Target (Sinta, Naya, Danu)
+    boxSinta:         { x:  0.40, y:  4.74, w: 1.68, h: 2.16, rotate: 0, zIndex: 11 },
+    boxNaya:          { x:  2.16, y:  4.74, w: 1.56, h: 2.16, rotate: 0, zIndex: 11 },
+    boxDanu:          { x:  3.78, y:  4.74, w: 1.68, h: 2.16, rotate: 0, zIndex: 11 },
+
+    // 5 Slot Kartu Bantuan Interaktif (Kolom Kanan, Diacak Tiap Permainan)
+    cardSlot1:        { x:  5.52, y:  1.44, w: 2.12, h: 0.86, rotate: 0, zIndex: 16 },
+    cardSlot2:        { x:  5.52, y:  2.26, w: 2.12, h: 0.86, rotate: 0, zIndex: 16 },
+    cardSlot3:        { x:  5.52, y:  3.10, w: 2.12, h: 0.76, rotate: 0, zIndex: 16 },
+    cardSlot4:        { x:  5.52, y:  3.88, w: 2.12, h: 0.76, rotate: 0, zIndex: 16 },
+    cardSlot5:        { x:  5.52, y:  4.65, w: 2.12, h: 0.90, rotate: 0, zIndex: 16 },
+
+    // 2 Kursi Kelas Bawah Kiri
+    kursi1:           { x: -0.06, y:  7.05, w: 1.45, h: 1.60, rotate: 0, zIndex: 14 },
+    kursi2:           { x:  1.40, y:  7.05, w: 1.55, h: 1.71, rotate: 0, zIndex: 14 },
+
+    // Tombol PERIKSA JAWABAN (Bawah Kanan)
+    periksaJawaban:   { x:  5.72, y:  7.12, w: 2.16, h: 0.54, rotate: 0, zIndex: 22 },
+  },
+
+  game2Feedback: {
+    awanKiri:      { x:  0.00, y:  0.00, w: 1.25, h: 1.25, rotate: 0, zIndex: 2 },
+    awanKanan:     { x:  6.66, y:  0.16, w: 1.35, h: 2.09, rotate: 0, zIndex: 2 },
+    pohonKelapa:   { x: -0.03, y:  5.09, w: 0.70, h: 1.26, rotate: 0, zIndex: 4 },
+    aula:          { x:  0.02, y:  5.52, w: 2.24, h: 1.24, rotate: 0, zIndex: 5 },
+    panggung:      { x:  2.22, y:  5.52, w: 3.92, h: 1.96, rotate: 0, zIndex: 6 },
+    bendera:       { x:  5.58, y:  5.76, w: 0.96, h: 1.08, rotate: 0, zIndex: 7 },
+    honai:         { x:  6.88, y:  5.44, w: 1.16, h: 1.54, rotate: 0, zIndex: 6 },
+    bungaLeft:     { x:  2.34, y:  7.40, w: 1.20, h: 0.60, rotate: 0, zIndex: 9 },
+    bungaRight:    { x:  4.52, y:  7.40, w: 1.20, h: 0.60, rotate: 0, flipH: true, zIndex: 9 },
+    pagarLeft:     { x:  0.00, y:  6.50, w: 2.50, h: 1.50, rotate: 0, zIndex: 10 },
+    satuPanggung:  { x:  5.60, y:  6.90, w: 2.40, h: 1.08, rotate: 0, zIndex: 11 },
+    hasilGame:     { x:  1.86, y:  0.00, w: 4.25, h: 1.12, rotate: 0, zIndex: 15 },
+    tandaLeft:     { x:  1.18, y:  0.50, w: 0.72, h: 0.72, rotate: 0, zIndex: 14 },
+    tandaRight:    { x:  6.10, y:  0.50, w: 0.72, h: 0.72, rotate: 0, flipH: true, zIndex: 14 },
+    cardBenar:     { x:  0.00, y:  0.99, w: 8.00, h: 4.57, rotate: 0, zIndex: 13 },
+    cardSalah:     { x:  0.00, y:  0.99, w: 7.90, h: 4.64, rotate: 0, zIndex: 13 },
+    cardSelamat:   { x:  0.03, y:  0.64, w: 7.84, h: 4.98, rotate: 0, zIndex: 14 },
+  },
+
+  // ==========================================================
+  // GAMES 3 (MURNI GAME INTERAKTIF: SELAMATKAN POJOK BUDAYA)
+  // ==========================================================
+  game3: {
+    // Header Bar Atas (GAMES 3, Selamatkan Pojok Budaya, 3 Bintang & Ikon Game)
+    templateAtas:          { x: 0.00, y: 0.13, w: 8.00, h: 0.62, rotate: 0, zIndex: 6 },
+    game3Badge:            { x: 0.13, y: 0.13, w: 2.00, h: 0.51, rotate: 0, zIndex: 8 },
+    selamatkanPojok:       { x: 2.10, y: 0.13, w: 3.70, h: 0.56, rotate: 0, zIndex: 8 },
+    bintang1:              { x: 5.79, y: 0.14, w: 0.45, h: 0.45, rotate: 0, zIndex: 8 },
+    bintang2:              { x: 6.27, y: 0.14, w: 0.45, h: 0.45, rotate: 0, zIndex: 8 },
+    bintang3:              { x: 6.75, y: 0.14, w: 0.45, h: 0.45, rotate: 0, zIndex: 8 },
+    gameIcon:              { x: 7.30, y: 0.12, w: 0.61, h: 0.61, rotate: 0, zIndex: 9 },
+
+    // Subjudul Instruksi "Geser kartu ke Pojok Budaya atau ke Budaya Terlupakan!"
+    geserKartuKe:          { x: 0.17, y: 0.77, w: 7.66, h: 0.48, rotate: 0, zIndex: 8 },
+
+    // Dua Area Drop Target: Kiri = Pojok Budaya, Kanan = Budaya Terlupakan
+    zonePojokBudaya:       { x: 0.42, y: 1.30, w: 3.38, h: 2.95, rotate: 0, zIndex: 10 },
+    zoneBudayaTerlupakan:  { x: 4.86, y: 1.54, w: 2.77, h: 2.71, rotate: 0, zIndex: 10 },
+
+    // 4 Karakter Sahabat Nusantara di Bawah Kiri & Kanan
+    charSinta:             { x: 0.63, y: 4.85, w: 0.82, h: 2.14, rotate: 0, zIndex: 12 },
+    charRafi:              { x: 1.68, y: 4.68, w: 0.75, h: 2.27, rotate: 0, zIndex: 12 },
+    charNaya:              { x: 5.62, y: 4.82, w: 0.85, h: 2.18, rotate: 0, zIndex: 12 },
+    charDanu:              { x: 6.74, y: 4.68, w: 0.74, h: 2.33, rotate: 0, zIndex: 12 },
+
+    // Area Dek Kartu Aktif di Tengah Bawah + Indikator Jumlah Kartu
+    cardDeck:              { x: 3.00, y: 4.88, w: 2.02, h: 1.51, rotate: 0, zIndex: 18 },
+    cardCounter:           { x: 3.30, y: 6.38, w: 1.40, h: 0.24, rotate: 0, zIndex: 18 },
+
+    // Tombol PERIKSA JAWABAN
+    periksaJawaban:        { x: 2.62, y: 6.62, w: 2.75, h: 0.63, rotate: 0, zIndex: 22 },
+  },
+
+  game3Feedback: {
+    awanKiri:            { x: 0.03, y: 0.29, w: 1.90, h: 0.95, rotate: 0, zIndex: 2 },
+    awanKanan:           { x: 6.03, y: 0.26, w: 1.96, h: 1.10, rotate: 0, zIndex: 2 },
+    kelapaKiri:          { x: 0.00, y: 5.13, w: 0.61, h: 1.34, rotate: 0, zIndex: 4 },
+    kelapaKanan:         { x: 7.39, y: 5.20, w: 0.61, h: 1.12, rotate: 0, zIndex: 4 },
+    pojokBudayaBanner:   { x: 3.19, y: 5.62, w: 1.62, h: 0.62, rotate: 0, zIndex: 6 },
+    pojokSumatraBarat:   { x: 0.14, y: 5.38, w: 1.64, h: 1.50, rotate: 0, zIndex: 7 },
+    patung:              { x: 1.58, y: 5.87, w: 0.68, h: 0.91, rotate: 0, zIndex: 8 },
+    pojokJawaBarat:      { x: 2.26, y: 6.00, w: 1.54, h: 1.38, rotate: 0, zIndex: 8 },
+    pojokJawaTengah:     { x: 3.92, y: 5.75, w: 2.06, h: 1.82, rotate: 0, zIndex: 8 },
+    tiang:               { x: 6.06, y: 5.87, w: 0.44, h: 0.99, rotate: 0, zIndex: 8 },
+    pojokPapua:          { x: 6.64, y: 5.62, w: 1.36, h: 1.48, rotate: 0, zIndex: 7 },
+    pagar:               { x: 0.00, y: 6.50, w: 2.50, h: 1.50, rotate: 0, zIndex: 10 },
+    ayoJaga:             { x: 5.50, y: 6.86, w: 2.50, h: 1.12, rotate: 0, zIndex: 10 },
+    bungaDaunKiri:       { x: 2.32, y: 7.26, w: 1.32, h: 0.74, rotate: 0, flipH: true, zIndex: 11 },
+    bungaDaunKanan:      { x: 4.50, y: 7.36, w: 1.25, h: 0.64, rotate: 0, zIndex: 11 },
+    hasilGame3:          { x: 1.89, y: 0.00, w: 4.20, h: 0.99, rotate: 0, zIndex: 15 },
+    cardBenar:           { x: 0.08, y: 0.99, w: 7.84, h: 4.60, rotate: 0, zIndex: 14 },
+    cardSalah:           { x: 0.08, y: 0.99, w: 7.84, h: 4.61, rotate: 0, zIndex: 14 },
+    cardSelamat:         { x: 0.08, y: 0.62, w: 7.84, h: 4.98, rotate: 0, zIndex: 14 },
   },
 
   // ==========================================================
@@ -1749,6 +1993,9 @@ export function getCanvaStyle(pageKey, layerKey, extraStyle = '') {
   const transforms = [];
   if (item.flipH) {
     transforms.push('scaleX(-1)');
+  }
+  if (item.flipV) {
+    transforms.push('scaleY(-1)');
   }
   if (rot !== 0) {
     transforms.push(`rotate(${rot}deg)`);

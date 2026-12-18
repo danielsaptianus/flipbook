@@ -1393,5 +1393,166 @@ export const pagesData = [
       { id: 'btn-back', action: 'back', icon: '/icons/back.svg', label: 'Halaman Sebelumnya' },
       { id: 'btn-next', action: 'next', icon: '/icons/next.svg', label: 'Mulai Games 1' }
     ]
+  },
+  {
+    id: 34,
+    pageNumber: 34,
+    type: 'content-page-35',
+    title: 'PESAN UTAMA',
+    messages: [
+      'Menghargai Perbedaan: Setiap daerah memiliki budaya yang unik.',
+      'Bekerja Sama: Perbedaan tidak menghalangi kita mencapai tujuan bersama.',
+      'Peduli Budaya: Budaya perlu dikenal, dihargai, dan dijaga.',
+      'Bangga terhadap Keberagaman: Keberagaman merupakan bagian dari kekayaan Indonesia.'
+    ],
+    assets: {
+      background: '/pages/page-35/background.png',
+      awan: '/pages/page-35/awan.png',
+      daunAtas: '/pages/page-35/daun-atas.png',
+      burung: '/pages/page-35/burung.png',
+      pohon: '/pages/page-35/pohon.png',
+      hamparanRumput: '/pages/page-35/hamparan-rumput.png',
+      gadang: '/pages/page-35/gadang.png',
+      honai: '/pages/page-35/honai.png',
+      julangNgapak: '/pages/page-35/julang-ngapak.png',
+      pesanUtama: '/pages/page-35/pesan-utama.png'
+    },
+    controls: [
+      { id: 'btn-audio', action: 'audio', icon: '/icons/audio.svg', label: 'Audio Pesan Utama' },
+      { id: 'btn-home', action: 'home', icon: '/icons/home.svg', label: 'Beranda' },
+      { id: 'btn-back', action: 'back', icon: '/icons/back.svg', label: 'Kembali ke Games 3' },
+      { id: 'btn-next', action: 'next', icon: '/icons/next.svg', label: 'Lanjut ke Halaman 35' }
+    ]
+  },
+  {
+    id: 35,
+    pageNumber: 35,
+    type: 'content-page-39',
+    title: 'Hal menarik yang aku temukan dari buku ini:',
+    assets: {
+      background: '/pages/page-39/background.png',
+      cahaya: '/pages/page-39/cahaya.png',
+      bunga: '/pages/page-39/bunga.png',
+      burung: '/pages/page-39/burung.png',
+      hamparanDaun: '/pages/page-39/hamparan-daun.png',
+      kertas: '/pages/page-39/kertas.png',
+      halMenarik: '/pages/page-39/hal-menarik.png',
+      anggrek: '/pages/page-39/anggrek.png'
+    },
+    controls: [
+      { id: 'btn-audio', action: 'audio', icon: '/icons/audio.svg', label: 'Audio Catatan' },
+      { id: 'btn-home', action: 'home', icon: '/icons/home.svg', label: 'Beranda' },
+      { id: 'btn-back', action: 'back', icon: '/icons/back.svg', label: 'Kembali ke Halaman 34' },
+      { id: 'btn-next', action: 'next', icon: '/icons/next.svg', label: 'Lanjut ke Halaman 36' }
+    ]
+  },
+  {
+    id: 36,
+    pageNumber: 36,
+    type: 'content-page-34',
+    title: 'REFLEKSI BERSAMA',
+    introText: 'Setelah membaca ketiga cerita, coba pikirkan:',
+    questions: [
+      '1. Apa yang kamu pelajari tentang keberagaman budaya?',
+      '2. Bagaimana sikapmu ketika bertemu teman yang memiliki budaya berbeda?',
+      '3. Apa yang dapat kamu lakukan untuk menjaga budaya Indonesia?'
+    ],
+    assets: {
+      background: '/pages/page-34/background.png',
+      awan: '/pages/page-34/awan.png',
+      gadang: '/pages/page-34/gadang.png',
+      pohon: '/pages/page-34/pohon.png',
+      julangNgapak: '/pages/page-34/julang-ngapak.png',
+      hamparanRumput: '/pages/page-34/hamparan-rumput.png',
+      kartuRefleksiBersama: '/pages/page-34/kartu-refleksi-bersama.png'
+    },
+    controls: [
+      { id: 'btn-audio', action: 'audio', icon: '/icons/audio.svg', label: 'Audio Refleksi' },
+      { id: 'btn-home', action: 'home', icon: '/icons/home.svg', label: 'Beranda' },
+      { id: 'btn-back', action: 'back', icon: '/icons/back.svg', label: 'Kembali ke Halaman 35' },
+      { id: 'btn-next', action: 'next', icon: '/icons/next.svg', label: 'Lanjut ke Halaman 37' }
+    ]
+  },
+  {
+    id: 37,
+    pageNumber: 37,
+    type: 'content-page-36',
+    title: 'GLOSARIUM',
+    terms: [
+      'Keberagaman: Keadaan yang menunjukkan adanya berbagai perbedaan.',
+      'Budaya: Cara hidup dan hasil karya yang berkembang dalam masyarakat.',
+      'Toleransi: Sikap menghargai perbedaan.',
+      'Kerja sama: Kegiatan yang dilakukan bersama untuk mencapai tujuan.',
+      'Kepedulian: Sikap memperhatikan dan menjaga sesuatu yang dianggap penting.',
+      'Rumah adat: Rumah tradisional yang menjadi ciri khas suatu daerah.'
+    ],
+    assets: {
+      background: '/pages/page-36/background.png',
+      awan: '/pages/page-36/awan.png',
+      burung: '/pages/page-35/burung.png',
+      gadang: '/pages/page-36/gadang.png',
+      pohon: '/pages/page-36/pohon.png',
+      julangNgapak: '/pages/page-36/julang-ngapak.png',
+      hamparanRumput: '/pages/page-36/hamparan-rumput.png',
+      glosarium: '/pages/page-36/glosarium.png',
+      bungaBawah: '/pages/page-36/bunga-bawah.png'
+    },
+    controls: [
+      { id: 'btn-audio', action: 'audio', icon: '/icons/audio.svg', label: 'Audio Glosarium' },
+      { id: 'btn-home', action: 'home', icon: '/icons/home.svg', label: 'Beranda' },
+      { id: 'btn-back', action: 'back', icon: '/icons/back.svg', label: 'Kembali ke Halaman 36' },
+      { id: 'btn-next', action: 'next', icon: '/icons/next.svg', label: 'Lanjut ke Halaman 38' }
+    ]
+  },
+  {
+    id: 38,
+    pageNumber: 38,
+    type: 'content-page-37',
+    title: 'Profil Penulis',
+    authorName: 'Syafira Rama Dhani Novianingsih',
+    authorRole: 'Penulis dan Pengembang Buku Cerita Anak',
+    authorBio: 'Syafira memiliki ketertarikan dalam dunia pendidikan, literasi, dan penulisan cerita anak. Melalui buku ini, ia ingin mengajak anak-anak mengenal kekayaan budaya Nusantara serta belajar menghargai perbedaan melalui cerita yang menyenangkan.',
+    assets: {
+      background: '/pages/page-37/background.png',
+      hamparanRumput: '/pages/page-37/hamparan-rumput.png',
+      burung: '/pages/page-37/burung.png',
+      bunga: '/pages/page-37/bunga.png',
+      profilPenulis: '/pages/page-37/profil-penulis.png',
+      kartuPenulis: '/pages/page-37/kartu-penulis.png'
+    },
+    controls: [
+      { id: 'btn-audio', action: 'audio', icon: '/icons/audio.svg', label: 'Audio Profil Penulis' },
+      { id: 'btn-home', action: 'home', icon: '/icons/home.svg', label: 'Beranda' },
+      { id: 'btn-back', action: 'back', icon: '/icons/back.svg', label: 'Kembali ke Halaman 37' },
+      { id: 'btn-next', action: 'next', icon: '/icons/next.svg', label: 'Lanjut ke Halaman 39' }
+    ]
+  },
+  {
+    id: 39,
+    pageNumber: 39,
+    type: 'content-page-38',
+    title: 'TERIMA KASIH SUDAH MEMBACA! KAMU LUAR BIASA!',
+    subtitle: 'SAMPAI JUMPA DI CERITA BERIKUTNYA!',
+    assets: {
+      background: '/pages/page-38/background.png',
+      awan: '/pages/page-38/awan.png',
+      jalanSetapak: '/pages/page-38/jalan-setapak.png',
+      air: '/pages/page-38/air.png',
+      pohonKiri: '/pages/page-38/pohon-kiri.png',
+      pohon: '/pages/page-38/pohon.png',
+      julangNgapak: '/pages/page-38/julang-ngapak.png',
+      bungaBawah: '/pages/page-38/bunga-bawah.png',
+      alatMusikLainnya: '/pages/page-38/alat-musik-lainnya.png',
+      gendang: '/pages/page-38/gendang.png',
+      bungaAngrek: '/pages/page-38/bunga-angrek.png',
+      burung: '/pages/page-38/burung.png',
+      terimaKasih: '/pages/page-38/terima-kasih.png',
+      sampaiJumpa: '/pages/page-38/sampai-jumpa.png'
+    },
+    controls: [
+      { id: 'btn-audio', action: 'audio', icon: '/icons/audio.svg', label: 'Audio Penutup' },
+      { id: 'btn-home', action: 'home', icon: '/icons/home.svg', label: 'Kembali ke Beranda' },
+      { id: 'btn-back', action: 'back', icon: '/icons/back.svg', label: 'Kembali ke Halaman 38' }
+    ]
   }
 ];

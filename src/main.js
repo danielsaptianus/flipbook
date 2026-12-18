@@ -6,6 +6,8 @@ import { getMissionById } from './data/missionsData.js';
 import { renderMissionModalHTML, renderFeedbackRightHTML, renderFeedbackWrongHTML } from './components/missionModal.js';
 import { getGameById } from './data/gamesData.js';
 import { renderGame1HTML, initGame1Interaction } from './components/game1Controller.js';
+import { renderGame2HTML, initGame2Interaction } from './components/game2Controller.js';
+import { renderGame3HTML, initGame3Interaction } from './components/game3Controller.js';
 
 let currentPageIndex = 0;
 let activeGameId = null;
@@ -30,10 +32,27 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Keyboard navigation
   window.addEventListener('keydown', (e) => {
+    const tag = e.target?.tagName;
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || e.target?.isContentEditable) {
+      return;
+    }
+
     if (activeGameId) {
+      const gameData = getGameById(activeGameId);
       if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
-        const gameData = getGameById(activeGameId);
-        goToPage(gameData?.returnPage || pagesData.length, 'backward');
+        if (gameData?.prevGame) {
+          openGame(gameData.prevGame, 'backward');
+        } else {
+          goToPage(gameData?.returnPage || pagesData.length, 'backward');
+        }
+      } else if (e.key === 'ArrowRight' || e.key === 'PageDown') {
+        if (activeGameId === 'game-1') {
+          openGame('game-2', 'forward');
+        } else if (activeGameId === 'game-2') {
+          openGame('game-3', 'forward');
+        } else if (activeGameId === 'game-3') {
+          goToPage(34, 'forward');
+        }
       }
       return;
     }
@@ -47,15 +66,20 @@ document.addEventListener('DOMContentLoaded', () => {
           return;
         }
       }
-      if (currentPageIndex < pagesData.length - 1) {
-        goToPage(currentPageIndex + 2, 'forward');
-      } else if (currentPage?.id === 33) {
+      if (currentPage?.id === 33) {
         openGame('game-1', 'forward');
+      } else if (currentPageIndex < pagesData.length - 1) {
+        goToPage(currentPageIndex + 2, 'forward');
+      } else if (currentPage?.id === 39) {
+        showTemporaryNotice('🎉 Terima kasih sudah membaca seluruh buku Ceritara! Kamu luar biasa!');
       } else {
         showTemporaryNotice('Halaman berikutnya segera hadir!');
       }
     } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
-      if (currentPageIndex > 0) {
+      const currentPage = pagesData[currentPageIndex];
+      if (currentPage?.id === 34) {
+        openGame('game-3', 'backward');
+      } else if (currentPageIndex > 0) {
         goToPage(currentPageIndex, 'backward');
       }
     }
@@ -123,6 +147,10 @@ function openGame(gameId, direction = '') {
 
   if (gameId === 'game-1') {
     stage.innerHTML = renderGame1HTML(gameData);
+  } else if (gameId === 'game-2') {
+    stage.innerHTML = renderGame2HTML(gameData);
+  } else if (gameId === 'game-3') {
+    stage.innerHTML = renderGame3HTML(gameData);
   }
 
   const canvas = stage.querySelector('.page-canvas');
@@ -130,14 +158,18 @@ function openGame(gameId, direction = '') {
     canvas.classList.add(direction === 'forward' ? 'page-transition-forward' : 'page-transition-backward');
   }
 
-  // Bind navigasi game (Audio, Home, Back ke Hal 33, Next ke Game berikutnya)
+  // Bind navigasi game (Audio, Home, Back, Next)
   const nextBtn = stage.querySelector('.floating-nav-btn--next');
   const backBtn = stage.querySelector('.floating-nav-btn--back');
   const homeBtn = stage.querySelector('.floating-nav-btn--home');
   const audioBtn = stage.querySelector('.floating-nav-btn--audio');
 
   backBtn?.addEventListener('click', () => {
-    goToPage(gameData.returnPage || 33, 'backward');
+    if (gameData.prevGame) {
+      openGame(gameData.prevGame, 'backward');
+    } else {
+      goToPage(gameData.returnPage || 33, 'backward');
+    }
   });
   homeBtn?.addEventListener('click', () => {
     goToPage(1, 'backward');
@@ -146,7 +178,15 @@ function openGame(gameId, direction = '') {
     toggleAudioNarration(audioBtn);
   });
   nextBtn?.addEventListener('click', () => {
-    showTemporaryNotice('🎮 Games 2 segera hadir!');
+    if (gameId === 'game-1') {
+      openGame('game-2', 'forward');
+    } else if (gameId === 'game-2') {
+      openGame('game-3', 'forward');
+    } else if (gameId === 'game-3') {
+      goToPage(34, 'forward');
+    } else {
+      showTemporaryNotice('🎉 Semua Games sudah selesai! Terima kasih sudah bermain.');
+    }
   });
 
   const cleanupFloat = initFloatingCursorButtons();
@@ -157,10 +197,28 @@ function openGame(gameId, direction = '') {
           gameData,
           showNotice: showTemporaryNotice,
           onNextGame: () => {
-            showTemporaryNotice('🎉 Games 1 selesai! Games 2 segera hadir.');
+            openGame('game-2', 'forward');
           }
         })
-      : null;
+      : gameId === 'game-2'
+        ? initGame2Interaction({
+            stage,
+            gameData,
+            showNotice: showTemporaryNotice,
+            onNextGame: () => {
+              openGame('game-3', 'forward');
+            }
+          })
+        : gameId === 'game-3'
+          ? initGame3Interaction({
+              stage,
+              gameData,
+              showNotice: showTemporaryNotice,
+              onNextGame: () => {
+                goToPage(34, 'forward');
+              }
+            })
+          : null;
 
   cleanupAnimation = () => {
     if (cleanupFloat) cleanupFloat();
@@ -212,10 +270,12 @@ function setupInteractions() {
           return;
         }
       }
-      if (currentPageIndex < pagesData.length - 1) {
-        goToPage(currentPageIndex + 2, 'forward');
-      } else if (currentPage?.id === 33) {
+      if (currentPage?.id === 33) {
         openGame('game-1', 'forward');
+      } else if (currentPageIndex < pagesData.length - 1) {
+        goToPage(currentPageIndex + 2, 'forward');
+      } else if (currentPage?.id === 39) {
+        showTemporaryNotice('🎉 Terima kasih sudah membaca seluruh buku Ceritara! Kamu luar biasa!');
       } else {
         showTemporaryNotice('Halaman berikutnya segera hadir!');
       }
@@ -224,7 +284,10 @@ function setupInteractions() {
 
   if (backBtn) {
     backBtn.addEventListener('click', () => {
-      if (currentPageIndex > 0) {
+      const currentPage = pagesData[currentPageIndex];
+      if (currentPage?.id === 34) {
+        openGame('game-3', 'backward');
+      } else if (currentPageIndex > 0) {
         goToPage(currentPageIndex, 'backward');
       }
     });
@@ -487,10 +550,10 @@ function setupInteractions() {
               audioService.stop();
               feedbackLayer.classList.remove('is-active');
               feedbackLayer.innerHTML = '';
-              if (currentPageIndex + 1 < pagesData.length) {
-                goToPage(currentPageIndex + 2, 'forward');
-              } else if (pageId === 33) {
+              if (pageId === 33) {
                 openGame('game-1', 'forward');
+              } else if (currentPageIndex + 1 < pagesData.length) {
+                goToPage(currentPageIndex + 2, 'forward');
               } else {
                 showTemporaryNotice(endNoticeText);
               }
@@ -603,6 +666,52 @@ function setupInteractions() {
     endNoticeText: '🎉 Kuis Cerita 3 selesai! Membuka Games 1...'
   });
 
+  // Interactive Reflection Inputs on Page 34 (Refleksi Bersama - auto-save ke localStorage)
+  const p34Inputs = stage.querySelectorAll('.p34-reflection-input');
+  if (p34Inputs.length > 0) {
+    const STORAGE_KEY = 'ceritara_reflection_p34';
+    let saved = {};
+    try {
+      saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}') || {};
+    } catch {
+      saved = {};
+    }
+
+    p34Inputs.forEach((input) => {
+      const idx = input.dataset.reflectionIdx;
+      if (saved[idx]) {
+        input.value = saved[idx];
+      }
+      input.addEventListener('input', () => {
+        saved[idx] = input.value;
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(saved));
+        } catch {
+          // Abaikan bila storage penuh / private mode
+        }
+      });
+    });
+  }
+
+  // Interactive Notes Textarea on Page 39 (Hal menarik yang aku temukan - auto-save ke localStorage)
+  const p39Notes = stage.querySelector('#p39-notes-textarea');
+  if (p39Notes) {
+    const NOTES_KEY = 'ceritara_notes_p39';
+    try {
+      const savedNotes = localStorage.getItem(NOTES_KEY);
+      if (savedNotes) p39Notes.value = savedNotes;
+    } catch {
+      // Abaikan bila storage tidak tersedia
+    }
+    p39Notes.addEventListener('input', () => {
+      try {
+        localStorage.setItem(NOTES_KEY, p39Notes.value);
+      } catch {
+        // Abaikan bila storage penuh / private mode
+      }
+    });
+  }
+
   // Interactive Book Illustration on Page 15 (Saatnya Lanjut)
   const p15BukuPeta = stage.querySelector('#btn-p15-buku-peta');
   if (p15BukuPeta) {
@@ -691,6 +800,10 @@ function toggleAudioNarration(audioBtn) {
 
   if (activeGameId === 'game-1') {
     textToRead = `Games 1. Pertunjukan Tiga Stan. Tarik kartu ke stan yang tepat! Pasangkan Rumah Julang Ngapak, Rumah Gadang, Rumah Honai, Klepon, Onde-onde, dan Pakaian khas Papua ke stan Naya dari Jawa Barat, Rafi dari Sumatera Barat, dan Danu dari Papua. Seret kartu atau ketuk kartu lalu ketuk stannya. Setelah semua terpasang, tekan Periksa Jawaban.`;
+  } else if (activeGameId === 'game-2') {
+    textToRead = `Games 2. Panggung Gotong Royong. Seperti Bebie: kerja bersama, cepat selesai! Pasangkan kartu bantuan yang tepat untuk Sinta yang kesulitan menggambar atap Joglo, Naya yang papannya belum selesai dihias, dan Danu yang bingung menyusun informasi. Seret kartu atau ketuk kartu lalu ketuk kotak teman yang membutuhkan, lalu tekan Periksa Jawaban.`;
+  } else if (activeGameId === 'game-3') {
+    textToRead = `Games 3. Selamatkan Pojok Budaya. Geser kartu ke Pojok Budaya atau ke Budaya Terlupakan! Seret kartu atau ketuk kartu lalu pilih Pojok Budaya untuk sikap yang menjaga budaya, atau Budaya Terlupakan untuk sikap yang mengabaikan budaya. Setelah semua kartu tersusun, tekan Periksa Jawaban.`;
   } else if (currentPage.type === 'cover-page-01') {
     textToRead = `${currentPage.titleTop} ${currentPage.titleBottom}. ${currentPage.subtitleTop} ${currentPage.subtitleBottom}. Selamat datang di buku interaktif keberagaman budaya Indonesia!`;
   } else if (currentPage.type === 'content-page-02') {
@@ -775,6 +888,18 @@ function toggleAudioNarration(audioBtn) {
     textToRead = `Kuis Cerita 3. Soal satu. Sikap kepedulian terhadap budaya dapat ditunjukkan dengan ... Pilihan A: Mengenal, mempelajari, dan memperkenalkan budaya. Pilihan B: Membiarkan budaya daerah tidak dikenal. Pilihan C: Menganggap budaya daerah lain tidak penting. Tekan salah satu pilihan jawabanmu.`;
   } else if (currentPage.type === 'content-page-33') {
     textToRead = `Kuis Cerita 3. Soal dua. Mengapa Naya dan ketiga temannya membuat Pojok Budaya? Pilihan A: Agar kelas terlihat lebih penuh. Pilihan B: Agar teman-teman mengenal dan menghargai keberagaman budaya. Pilihan C: Agar mereka tidak perlu belajar. Tekan salah satu pilihan jawabanmu.`;
+  } else if (currentPage.type === 'content-page-34') {
+    textToRead = `Refleksi Bersama. Setelah membaca ketiga cerita, coba pikirkan: Satu, Apa yang kamu pelajari tentang keberagaman budaya? Dua, Bagaimana sikapmu ketika bertemu teman yang memiliki budaya berbeda? Tiga, Apa yang dapat kamu lakukan untuk menjaga budaya Indonesia? Kamu bisa menuliskan jawabanmu langsung pada garis titik-titik yang tersedia.`;
+  } else if (currentPage.type === 'content-page-35') {
+    textToRead = `Pesan Utama. Menghargai Perbedaan: Setiap daerah memiliki budaya yang unik. Bekerja Sama: Perbedaan tidak menghalangi kita mencapai tujuan bersama. Peduli Budaya: Budaya perlu dikenal, dihargai, dan dijaga. Bangga terhadap Keberagaman: Keberagaman merupakan bagian dari kekayaan Indonesia.`;
+  } else if (currentPage.type === 'content-page-36') {
+    textToRead = `Glosarium. Keberagaman: Keadaan yang menunjukkan adanya berbagai perbedaan. Budaya: Cara hidup dan hasil karya yang berkembang dalam masyarakat. Toleransi: Sikap menghargai perbedaan. Kerja sama: Kegiatan yang dilakukan bersama untuk mencapai tujuan. Kepedulian: Sikap memperhatikan dan menjaga sesuatu yang dianggap penting. Rumah adat: Rumah tradisional yang menjadi ciri khas suatu daerah.`;
+  } else if (currentPage.type === 'content-page-37') {
+    textToRead = `Profil Penulis. ${currentPage.authorName}, ${currentPage.authorRole}. ${currentPage.authorBio}`;
+  } else if (currentPage.type === 'content-page-38') {
+    textToRead = `Terima kasih sudah membaca! Kamu luar biasa! Sampai jumpa di cerita berikutnya!`;
+  } else if (currentPage.type === 'content-page-39') {
+    textToRead = `Hal menarik yang aku temukan dari buku ini. Yuk, tuliskan semua cerita, budaya, atau hal seru yang paling kamu sukai di buku catatan bergaris ini!`;
   }
 
   isAudioSpeaking = true;
