@@ -75,11 +75,18 @@ body {
   padding: clamp(10px, 2.5vmin, 28px);
 }
 
-.flipbook-back-landing {
+.flipbook-top-bar {
   position: fixed;
   top: clamp(10px, 2vmin, 18px);
   left: clamp(10px, 2vmin, 20px);
   z-index: 60;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.flipbook-back-landing {
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -5786,4 +5793,258 @@ body.modal-open #page-stage * {
   .layer-bird {
     animation: none;
   }
+}
+
+/* =========================================
+   MODE KELOMPOK: BADGE & POP-UP PILIH KELOMPOK
+   ========================================= */
+.flipbook-group-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 13px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1.5px solid rgba(58, 86, 146, 0.18);
+  box-shadow: 0 6px 18px rgba(34, 72, 118, 0.12);
+  backdrop-filter: blur(8px);
+  color: #1e3a5f;
+  font-family: var(--font-title);
+  font-size: clamp(12px, 1.35vw, 14px);
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.flipbook-group-badge:hover {
+  transform: translateY(-1px);
+  background: #ffffff;
+  box-shadow: 0 10px 22px rgba(34, 72, 118, 0.18);
+}
+
+.flipbook-group-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--group-accent, #10b981);
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
+  flex-shrink: 0;
+}
+
+.flipbook-group-caret {
+  font-size: 0.85em;
+  opacity: 0.7;
+}
+
+.group-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100000;
+  background: rgba(15, 23, 42, 0.72);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(12px, 3vw, 24px);
+  box-sizing: border-box;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.24s ease, visibility 0.24s ease;
+}
+
+.group-modal-backdrop.is-open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.group-modal-card {
+  position: relative;
+  width: min(94vw, 540px);
+  max-height: 92dvh;
+  overflow-y: auto;
+  background: linear-gradient(180deg, #fffdf7 0%, #f4fbff 100%);
+  border: 3px solid #f59e0b;
+  border-radius: 26px;
+  padding: clamp(20px, 3.6vw, 30px);
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.35);
+  text-align: center;
+  transform: translateY(12px) scale(0.96);
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.group-modal-backdrop.is-open .group-modal-card {
+  transform: translateY(0) scale(1);
+}
+
+.group-modal-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(30, 58, 95, 0.08);
+  color: #1e3a5f;
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.18s ease, transform 0.18s ease;
+}
+
+.group-modal-close:hover {
+  background: rgba(30, 58, 95, 0.16);
+  transform: scale(1.06);
+}
+
+.group-modal-kicker {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: #fef3c7;
+  color: #b45309;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.group-modal-title {
+  font-family: var(--font-title);
+  font-size: clamp(20px, 3.6vw, 26px);
+  font-weight: 800;
+  color: #1e3a5f;
+  margin-bottom: 6px;
+}
+
+.group-modal-subtitle {
+  font-family: 'Nunito', sans-serif;
+  font-size: clamp(13px, 1.8vw, 15px);
+  font-weight: 600;
+  color: #475569;
+  line-height: 1.45;
+  margin-bottom: 18px;
+}
+
+.group-modal-options {
+  display: grid;
+  gap: 11px;
+  text-align: left;
+}
+
+.group-option-btn {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 13px 16px;
+  border-radius: 18px;
+  border: 2.5px solid #e2e8f0;
+  background: #ffffff;
+  cursor: pointer;
+  text-align: left;
+  transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275), border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.group-option-btn:hover {
+  transform: translateY(-2px);
+  border-color: var(--opt-accent, #10b981);
+  box-shadow: 0 10px 22px rgba(15, 23, 42, 0.1);
+}
+
+.group-option-btn.is-active {
+  border-color: var(--opt-accent, #10b981);
+  background: #f8fafc;
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.18);
+}
+
+.group-option-num {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: var(--opt-accent, #10b981);
+  color: #ffffff;
+  font-family: var(--font-title);
+  font-size: 20px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.14);
+}
+
+.group-option-body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+  min-width: 0;
+}
+
+.group-option-name {
+  font-family: var(--font-title);
+  font-size: clamp(15px, 2.2vw, 17px);
+  font-weight: 800;
+  color: #1e293b;
+}
+
+.group-option-meta {
+  font-family: 'Nunito', sans-serif;
+  font-size: clamp(12px, 1.6vw, 13.5px);
+  font-weight: 700;
+  color: #475569;
+  line-height: 1.35;
+}
+
+.group-option-pill {
+  font-family: 'Nunito', sans-serif;
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--opt-accent, #10b981);
+  background: rgba(15, 23, 42, 0.04);
+  padding: 4px 9px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.group-modal-footer {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px dashed #cbd5e1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.group-all-btn {
+  background: transparent;
+  border: 1.5px solid #cbd5e1;
+  color: #475569;
+  border-radius: 999px;
+  padding: 7px 16px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.group-all-btn:hover,
+.group-all-btn.is-active {
+  border-color: #6366f1;
+  color: #4f46e5;
+  background: #eef2ff;
+}
+
+.group-modal-hint {
+  font-family: 'Nunito', sans-serif;
+  font-size: 11.5px;
+  color: #64748b;
 }

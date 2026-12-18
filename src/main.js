@@ -8,80 +8,267 @@ import { getGameById } from './data/gamesData.js';
 import { renderGame1HTML, initGame1Interaction } from './components/game1Controller.js';
 import { renderGame2HTML, initGame2Interaction } from './components/game2Controller.js';
 import { renderGame3HTML, initGame3Interaction } from './components/game3Controller.js';
+import {
+  GROUPS_CONFIG,
+  GROUP_STORAGE_KEY,
+  normalizeGroupId,
+  getGroupConfig,
+  isStepAllowedInGroup,
+  getNextStepInGroup,
+  getPrevStepInGroup
+} from './data/groupsConfig.js';
 
 let currentPageIndex = 0;
 let activeGameId = null;
+let activeGroupId = '1';
 let isAudioSpeaking = false;
 let cleanupAnimation = null;
 
+function getCurrentStep() {
+  if (activeGameId) {
+    return { type: 'game', id: activeGameId };
+  }
+  const page = pagesData[currentPageIndex];
+  return { type: 'page', id: page ? page.id : 1 };
+}
+
+function navigateToStep(step, direction = 'forward') {
+  if (!step) return;
+  if (step.type === 'game') {
+    openGame(step.id, direction);
+  } else {
+    goToPage(step.id, direction);
+  }
+}
+
+function goNextInGroup() {
+  if (!activeGameId) {
+    const currentPage = pagesData[currentPageIndex];
+    if (currentPage?.hasMission && currentPage?.missionId) {
+      const answer = quizService.getAnswer(currentPage.missionId);
+      if (!answer || !answer.isCorrect) {
+        openMissionModal(currentPage.missionId);
+        return;
+      }
+    }
+  }
+
+  const cur = getCurrentStep();
+  const nextStep = getNextStepInGroup(activeGroupId, cur.type, cur.id);
+  if (nextStep) {
+    navigateToStep(nextStep, 'forward');
+  } else {
+    showTemporaryNotice('🎉 Terima kasih sudah membaca seluruh buku Ceritara! Kamu luar biasa!');
+  }
+}
+
+function goPrevInGroup() {
+  const cur = getCurrentStep();
+  const prevStep = getPrevStepInGroup(activeGroupId, cur.type, cur.id);
+  if (prevStep) {
+    navigateToStep(prevStep, 'backward');
+  }
+}
+
+function updateGroupBadgeUI() {
+  const cfg = getGroupConfig(activeGroupId);
+  const badgeBtn = document.getElementById('btn-group-switcher');
+  const labelEl = document.getElementById('group-badge-label');
+  if (labelEl) {
+    labelEl.textContent = cfg.shortLabel;
+  }
+  if (badgeBtn) {
+    badgeBtn.style.setProperty('--group-accent', cfg.accentColor);
+    badgeBtn.title = `Aktif: ${cfg.name} (${cfg.storyTitle}). Klik untuk ganti kelompok.`;
+  }
+}
+
+function setActiveGroup(groupId, { resetToStart = false, announce = true } = {}) {
+  const normalized = normalizeGroupId(groupId) || '1';
+  activeGroupId = normalized;
+
+  try {
+    localStorage.setItem(GROUP_STORAGE_KEY, normalized);
+  } catch {
+    // Abaikan bila storage tidak tersedia
+  }
+
+  // Sinkronkan query ?kelompok=... tanpa reload halaman
+  try {
+    const url = new URL(window.location.href);
+    url.searchParams.set('kelompok', normalized);
+    window.history.replaceState(null, '', url.toString());
+  } catch {
+    // Abaikan bila history API terbatas
+  }
+
+  updateGroupBadgeUI();
+
+  const cur = getCurrentStep();
+  const allowedHere = isStepAllowedInGroup(activeGroupId, cur.type, cur.id);
+  if (resetToStart || !allowedHere) {
+    goToPage(1, 'forward');
+  }
+
+  if (announce) {
+    const cfg = getGroupConfig(activeGroupId);
+    showTemporaryNotice(`👥 ${cfg.name} aktif! (${cfg.storyTitle})`);
+  }
+}
+
+function openGroupSelectorModal({ canDismiss = true } = {}) {
+  const modalRoot = document.getElementById('group-modal-root');
+  if (!modalRoot) return;
+
+  const groupKeys = ['1', '2', '3'];
+  const cardsHTML = groupKeys
+    .map((key) => {
+      const g = GROUPS_CONFIG[key];
+      const isCurrent = activeGroupId === key;
+      return `
+        <button
+          type="button"
+          class="group-option-btn ${isCurrent ? 'is-active' : ''}"
+          data-select-group="${key}"
+          style="--opt-accent: ${g.accentColor};"
+        >
+          <span class="group-option-num">${key}</span>
+          <span class="group-option-body">
+            <span class="group-option-name">${g.name}</span>
+            <span class="group-option-meta">${g.storyTitle} &amp; ${g.gameLabel.split(':')[0]}</span>
+          </span>
+          <span class="group-option-pill">${g.valueLabel}</span>
+        </button>
+      `;
+    })
+    .join('');
+
+  modalRoot.innerHTML = `
+    <div class="group-modal-backdrop" id="group-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="group-modal-title">
+      <div class="group-modal-card">
+        ${canDismiss ? '<button type="button" class="group-modal-close" id="btn-group-modal-close" aria-label="Tutup">&times;</button>' : ''}
+        <span class="group-modal-kicker">Mode Belajar Kelompok</span>
+        <h2 class="group-modal-title" id="group-modal-title">Kamu Kelompok Berapa?</h2>
+        <p class="group-modal-subtitle">
+          Pilih kelompokmu agar kamu langsung membaca cerita, mengerjakan kuis, bermain games, lalu menuju <strong>Pesan Utama</strong> sesuai bagian kelompokmu!
+        </p>
+
+        <div class="group-modal-options">
+          ${cardsHTML}
+        </div>
+
+        <div class="group-modal-footer">
+          <button
+            type="button"
+            class="group-all-btn ${activeGroupId === 'all' ? 'is-active' : ''}"
+            data-select-group="all"
+          >
+            📚 Mode Lengkap / Guru (Baca Semua Cerita)
+          </button>
+          <span class="group-modal-hint">Bisa diganti kapan saja dari tombol kelompok di pojok kiri atas.</span>
+        </div>
+      </div>
+    </div>
+  `;
+
+  const backdrop = document.getElementById('group-modal-backdrop');
+  requestAnimationFrame(() => {
+    backdrop?.classList.add('is-open');
+  });
+
+  const closeModal = () => {
+    backdrop?.classList.remove('is-open');
+    setTimeout(() => {
+      modalRoot.innerHTML = '';
+    }, 240);
+  };
+
+  if (canDismiss) {
+    document.getElementById('btn-group-modal-close')?.addEventListener('click', closeModal);
+    backdrop?.addEventListener('click', (e) => {
+      if (e.target === backdrop) closeModal();
+    });
+  }
+
+  modalRoot.querySelectorAll('[data-select-group]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const chosen = btn.dataset.selectGroup;
+      const isChanging = chosen !== activeGroupId;
+      audioService.playClickSound();
+      closeModal();
+      setActiveGroup(chosen, { resetToStart: isChanging && !canDismiss ? true : false, announce: true });
+    });
+  });
+}
+
 document.addEventListener('DOMContentLoaded', () => {
-  // Check initial hash for standalone game (#game-1) or page number (#page-1, #page-2, ...)
+  // 1. Tentukan kelompok aktif dari query (?kelompok=1/2/3/all) atau localStorage
+  const params = new URLSearchParams(window.location.search);
+  const urlGroup = normalizeGroupId(params.get('kelompok') || params.get('group'));
+  let storedGroup = null;
+  try {
+    storedGroup = normalizeGroupId(localStorage.getItem(GROUP_STORAGE_KEY));
+  } catch {
+    storedGroup = null;
+  }
+
+  const needsInitialSelection = !urlGroup && !storedGroup;
+  activeGroupId = urlGroup || storedGroup || '1';
+  if (urlGroup) {
+    try {
+      localStorage.setItem(GROUP_STORAGE_KEY, urlGroup);
+    } catch {
+      // Abaikan
+    }
+  }
+  updateGroupBadgeUI();
+
+  // Bind tombol ganti kelompok di pojok kiri atas
+  document.getElementById('btn-group-switcher')?.addEventListener('click', () => {
+    audioService.playClickSound();
+    openGroupSelectorModal({ canDismiss: true });
+  });
+
+  // 2. Cek hash awal (#game-X atau #page-X), tetap patuh pada rute kelompok aktif
   const gameHashMatch = window.location.hash.match(/^#?(game-\d+)$/i);
   if (gameHashMatch && getGameById(gameHashMatch[1].toLowerCase())) {
-    openGame(gameHashMatch[1].toLowerCase());
+    const gId = gameHashMatch[1].toLowerCase();
+    if (isStepAllowedInGroup(activeGroupId, 'game', gId)) {
+      openGame(gId);
+    } else {
+      currentPageIndex = 0;
+      renderCurrentPage();
+    }
   } else {
     const hashMatch = window.location.hash.match(/page-(\d+)/i) || window.location.hash.match(/(\d+)/);
     if (hashMatch) {
       const pageNum = parseInt(hashMatch[1], 10);
-      if (pageNum >= 1 && pageNum <= pagesData.length) {
+      if (pageNum >= 1 && pageNum <= pagesData.length && isStepAllowedInGroup(activeGroupId, 'page', pageNum)) {
         currentPageIndex = pageNum - 1;
       }
     }
     renderCurrentPage();
   }
 
-  // Keyboard navigation
+  // 3. Jika belum ada kelompok dipilih di URL maupun localStorage, tampilkan pop-up pilih kelompok
+  if (needsInitialSelection) {
+    openGroupSelectorModal({ canDismiss: false });
+  }
+
+  // Keyboard navigation mengikuti rute kelompok aktif
   window.addEventListener('keydown', (e) => {
     const tag = e.target?.tagName;
     if (tag === 'INPUT' || tag === 'TEXTAREA' || e.target?.isContentEditable) {
       return;
     }
-
-    if (activeGameId) {
-      const gameData = getGameById(activeGameId);
-      if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
-        if (gameData?.prevGame) {
-          openGame(gameData.prevGame, 'backward');
-        } else {
-          goToPage(gameData?.returnPage || pagesData.length, 'backward');
-        }
-      } else if (e.key === 'ArrowRight' || e.key === 'PageDown') {
-        if (activeGameId === 'game-1') {
-          openGame('game-2', 'forward');
-        } else if (activeGameId === 'game-2') {
-          openGame('game-3', 'forward');
-        } else if (activeGameId === 'game-3') {
-          goToPage(34, 'forward');
-        }
-      }
+    if (document.getElementById('group-modal-backdrop')) {
       return;
     }
 
     if (e.key === 'ArrowRight' || e.key === 'PageDown') {
-      const currentPage = pagesData[currentPageIndex];
-      if (currentPage?.hasMission && currentPage?.missionId) {
-        const answer = quizService.getAnswer(currentPage.missionId);
-        if (!answer || !answer.isCorrect) {
-          openMissionModal(currentPage.missionId);
-          return;
-        }
-      }
-      if (currentPage?.id === 33) {
-        openGame('game-1', 'forward');
-      } else if (currentPageIndex < pagesData.length - 1) {
-        goToPage(currentPageIndex + 2, 'forward');
-      } else if (currentPage?.id === 39) {
-        showTemporaryNotice('🎉 Terima kasih sudah membaca seluruh buku Ceritara! Kamu luar biasa!');
-      } else {
-        showTemporaryNotice('Halaman berikutnya segera hadir!');
-      }
+      goNextInGroup();
     } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
-      const currentPage = pagesData[currentPageIndex];
-      if (currentPage?.id === 34) {
-        openGame('game-3', 'backward');
-      } else if (currentPageIndex > 0) {
-        goToPage(currentPageIndex, 'backward');
-      }
+      goPrevInGroup();
     }
   });
 
@@ -91,7 +278,14 @@ document.addEventListener('DOMContentLoaded', () => {
     if (gameMatch) {
       const gId = gameMatch[1].toLowerCase();
       if (getGameById(gId) && activeGameId !== gId) {
-        openGame(gId, 'forward');
+        if (isStepAllowedInGroup(activeGroupId, 'game', gId)) {
+          openGame(gId, 'forward');
+        } else {
+          const cfg = getGroupConfig(activeGroupId);
+          showTemporaryNotice(`Bagian ini khusus kelompok lain. Kamu di ${cfg.name}.`);
+          const cur = getCurrentStep();
+          window.location.hash = cur.type === 'game' ? `#${cur.id}` : `#page-${cur.id}`;
+        }
       }
       return;
     }
@@ -101,7 +295,14 @@ document.addEventListener('DOMContentLoaded', () => {
       const pageNum = parseInt(match[1], 10);
       const targetIndex = pageNum - 1;
       if (targetIndex >= 0 && targetIndex < pagesData.length && (activeGameId !== null || targetIndex !== currentPageIndex)) {
-        goToPage(pageNum, activeGameId !== null ? 'backward' : (targetIndex > currentPageIndex ? 'forward' : 'backward'));
+        if (isStepAllowedInGroup(activeGroupId, 'page', pageNum)) {
+          goToPage(pageNum, activeGameId !== null ? 'backward' : (targetIndex > currentPageIndex ? 'forward' : 'backward'));
+        } else {
+          const cfg = getGroupConfig(activeGroupId);
+          showTemporaryNotice(`Halaman ini khusus kelompok lain. Kamu di ${cfg.name}.`);
+          const cur = getCurrentStep();
+          window.location.hash = cur.type === 'game' ? `#${cur.id}` : `#page-${cur.id}`;
+        }
       }
     }
   });
@@ -165,11 +366,7 @@ function openGame(gameId, direction = '') {
   const audioBtn = stage.querySelector('.floating-nav-btn--audio');
 
   backBtn?.addEventListener('click', () => {
-    if (gameData.prevGame) {
-      openGame(gameData.prevGame, 'backward');
-    } else {
-      goToPage(gameData.returnPage || 33, 'backward');
-    }
+    goPrevInGroup();
   });
   homeBtn?.addEventListener('click', () => {
     goToPage(1, 'backward');
@@ -178,15 +375,7 @@ function openGame(gameId, direction = '') {
     toggleAudioNarration(audioBtn);
   });
   nextBtn?.addEventListener('click', () => {
-    if (gameId === 'game-1') {
-      openGame('game-2', 'forward');
-    } else if (gameId === 'game-2') {
-      openGame('game-3', 'forward');
-    } else if (gameId === 'game-3') {
-      goToPage(34, 'forward');
-    } else {
-      showTemporaryNotice('🎉 Semua Games sudah selesai! Terima kasih sudah bermain.');
-    }
+    goNextInGroup();
   });
 
   const cleanupFloat = initFloatingCursorButtons();
@@ -197,7 +386,7 @@ function openGame(gameId, direction = '') {
           gameData,
           showNotice: showTemporaryNotice,
           onNextGame: () => {
-            openGame('game-2', 'forward');
+            goNextInGroup();
           }
         })
       : gameId === 'game-2'
@@ -206,7 +395,7 @@ function openGame(gameId, direction = '') {
             gameData,
             showNotice: showTemporaryNotice,
             onNextGame: () => {
-              openGame('game-3', 'forward');
+              goNextInGroup();
             }
           })
         : gameId === 'game-3'
@@ -215,7 +404,7 @@ function openGame(gameId, direction = '') {
               gameData,
               showNotice: showTemporaryNotice,
               onNextGame: () => {
-                goToPage(34, 'forward');
+                goNextInGroup();
               }
             })
           : null;
@@ -262,34 +451,13 @@ function setupInteractions() {
 
   if (nextBtn) {
     nextBtn.addEventListener('click', () => {
-      const currentPage = pagesData[currentPageIndex];
-      if (currentPage?.hasMission && currentPage?.missionId) {
-        const answer = quizService.getAnswer(currentPage.missionId);
-        if (!answer || !answer.isCorrect) {
-          openMissionModal(currentPage.missionId);
-          return;
-        }
-      }
-      if (currentPage?.id === 33) {
-        openGame('game-1', 'forward');
-      } else if (currentPageIndex < pagesData.length - 1) {
-        goToPage(currentPageIndex + 2, 'forward');
-      } else if (currentPage?.id === 39) {
-        showTemporaryNotice('🎉 Terima kasih sudah membaca seluruh buku Ceritara! Kamu luar biasa!');
-      } else {
-        showTemporaryNotice('Halaman berikutnya segera hadir!');
-      }
+      goNextInGroup();
     });
   }
 
   if (backBtn) {
     backBtn.addEventListener('click', () => {
-      const currentPage = pagesData[currentPageIndex];
-      if (currentPage?.id === 34) {
-        openGame('game-3', 'backward');
-      } else if (currentPageIndex > 0) {
-        goToPage(currentPageIndex, 'backward');
-      }
+      goPrevInGroup();
     });
   }
 
@@ -307,17 +475,23 @@ function setupInteractions() {
 
   if (kuisBtn) {
     kuisBtn.addEventListener('click', () => {
-      goToPage(13, currentPageIndex + 1 < 13 ? 'forward' : 'backward');
+      const targetQuiz = getGroupConfig(activeGroupId).quizPage || 13;
+      goToPage(targetQuiz, currentPageIndex + 1 < targetQuiz ? 'forward' : 'backward');
     });
   }
 
-  // Interactive Table of Contents items on Page 3
+  // Interactive Table of Contents items on Page 3 (patuh pada kelompok aktif)
   const tocItems = stage.querySelectorAll('.p3-toc-item');
   tocItems.forEach((item) => {
     item.addEventListener('click', () => {
       const targetPage = parseInt(item.dataset.targetPage, 10);
       if (targetPage <= pagesData.length) {
-        goToPage(targetPage, targetPage > currentPageIndex + 1 ? 'forward' : 'backward');
+        if (isStepAllowedInGroup(activeGroupId, 'page', targetPage)) {
+          goToPage(targetPage, targetPage > currentPageIndex + 1 ? 'forward' : 'backward');
+        } else {
+          const cfg = getGroupConfig(activeGroupId);
+          showTemporaryNotice(`Bagian ini untuk kelompok lain. Yuk fokus di ${cfg.name}!`);
+        }
       } else {
         showTemporaryNotice(`Halaman ${targetPage} segera hadir!`);
       }
@@ -379,11 +553,7 @@ function setupInteractions() {
                 feedbackLayer.classList.remove('is-active');
                 feedbackLayer.innerHTML = '';
                 showTemporaryNotice('🎉 Selamat! Kamu telah menyelesaikan Kuis Cerita 1!');
-                if (currentPageIndex + 1 < pagesData.length) {
-                  goToPage(currentPageIndex + 2, 'forward');
-                } else {
-                  showTemporaryNotice('🎉 Kuis Cerita 1 selesai! Halaman berikutnya segera hadir.');
-                }
+                goNextInGroup();
               });
             }
           }, 450);
@@ -460,11 +630,7 @@ function setupInteractions() {
                 feedbackLayer.classList.remove('is-active');
                 feedbackLayer.innerHTML = '';
                 showTemporaryNotice('🎉 Selamat! Kamu telah menyelesaikan Kuis Cerita 1 Soal 2!');
-                if (currentPageIndex + 1 < pagesData.length) {
-                  goToPage(currentPageIndex + 2, 'forward');
-                } else {
-                  showTemporaryNotice('🎉 Kuis Cerita 1 selesai! Halaman berikutnya segera hadir.');
-                }
+                goNextInGroup();
               });
             }
           }, 450);
@@ -550,13 +716,7 @@ function setupInteractions() {
               audioService.stop();
               feedbackLayer.classList.remove('is-active');
               feedbackLayer.innerHTML = '';
-              if (pageId === 33) {
-                openGame('game-1', 'forward');
-              } else if (currentPageIndex + 1 < pagesData.length) {
-                goToPage(currentPageIndex + 2, 'forward');
-              } else {
-                showTemporaryNotice(endNoticeText);
-              }
+              goNextInGroup();
             });
           } else {
             feedbackLayer.innerHTML = renderWrong(currentPage.assets);

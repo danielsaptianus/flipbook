@@ -11,10 +11,23 @@
   <link rel="stylesheet" href="./src/style.css" />
 </head>
 <body>
-  <a href="./" class="flipbook-back-landing" aria-label="Kembali ke Beranda Ceritara" title="Kembali ke Halaman Utama Ceritara">
-    <span aria-hidden="true">←</span>
-    <span>Ceritara</span>
-  </a>
+  <div class="flipbook-top-bar">
+    <a href="./" class="flipbook-back-landing" aria-label="Kembali ke Beranda Ceritara" title="Kembali ke Halaman Utama Ceritara">
+      <span aria-hidden="true">←</span>
+      <span>Ceritara</span>
+    </a>
+    <button
+      type="button"
+      id="btn-group-switcher"
+      class="flipbook-group-badge"
+      aria-label="Pilih atau Ganti Kelompok"
+      title="Klik untuk memilih atau mengganti kelompok"
+    >
+      <span class="flipbook-group-dot" aria-hidden="true"></span>
+      <span id="group-badge-label">Pilih Kelompok</span>
+      <span class="flipbook-group-caret" aria-hidden="true">▾</span>
+    </button>
+  </div>
 
   <div id="app">
     <main class="book-stage" aria-label="Buku Digital Interaktif Ceritara">
@@ -25,6 +38,7 @@
   </div>
 
   <div id="mission-modal-root"></div>
+  <div id="group-modal-root"></div>
 
   <script type="module" src="./src/main.js"></script>
 </body>
