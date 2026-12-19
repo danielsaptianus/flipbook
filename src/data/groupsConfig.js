@@ -54,7 +54,7 @@ export const GROUPS_CONFIG = {
     id: '3',
     name: 'Kelompok 3',
     shortLabel: 'Kelompok 3',
-    storyTitle: 'Cerita 3: Warisan yang Harus Dijaga',
+    storyTitle: 'Cerita 3: Ayo Jaga Budaya Kita',
     valueLabel: 'Nilai Kepedulian',
     gameLabel: 'Games 3: Selamatkan Pojok Budaya',
     accentColor: '#3b82f6',

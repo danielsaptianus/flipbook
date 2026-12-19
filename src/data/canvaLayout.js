@@ -1055,45 +1055,7 @@ export const canvaLayouts = {
   },
 
   // ==========================================================
-  // HALAMAN 25 (CERITA 3: WARISAN YANG HARUS DIJAGA)
-  // ==========================================================
-  page25: {
-    // Awan Kiri & Kanan Atas
-    awanLeft:       { x: -0.33, y: 0.05, w: 4.14, h: 1.61, rotate: 0, flipH: true, zIndex: 2 },
-    awanRight:      { x:  4.34, y: 0.05, w: 4.14, h: 1.61, rotate: 0, zIndex: 2 },
-
-    // Rumah Adat Belakang (Kiri, Gadang, Honai, Kanan)
-    gadang:         { x:  1.02, y: 3.32, w: 2.34, h: 2.89, rotate: 0, zIndex: 4 },
-    rumahKiri:      { x: -0.25, y: 4.02, w: 3.21, h: 1.72, rotate: 0, zIndex: 5 },
-    pohon:          { x: -0.45, y: 2.82, w: 2.60, h: 3.08, rotate: 0, zIndex: 6 },
-    honai:          { x:  4.35, y: 3.90, w: 2.58, h: 2.05, rotate: 0, zIndex: 5 },
-    rumahKanan:     { x:  5.80, y: 3.55, w: 2.78, h: 2.44, rotate: 0, zIndex: 5 },
-
-    // Hamparan Padang Rumput Hijau
-    hamparanRumput: { x: -0.29, y: 5.20, w: 8.57, h: 2.96, rotate: 0, zIndex: 9 },
-
-    // 4 Segmen Pagar Kayu Bawah (tumpuk tiang ujung merata tanpa celah)
-    pagar1:         { x: -0.09, y: 6.86, w: 2.71, h: 1.44, rotate: 0, zIndex: 14 },
-    pagar2:         { x:  2.45, y: 6.86, w: 2.71, h: 1.44, rotate: 0, zIndex: 14 },
-    pagar3:         { x:  4.99, y: 6.86, w: 2.71, h: 1.44, rotate: 0, zIndex: 14 },
-    pagar4:         { x:  7.53, y: 6.86, w: 2.71, h: 1.44, rotate: 0, zIndex: 14 },
-
-    // 4 Tokoh Sahabat Nusantara (Naya, Rafi, Sinta, Danu)
-    charNaya:       { x:  0.69, y: 4.02, w: 1.60, h: 3.52, rotate: 0, zIndex: 15 },
-    charRafi:       { x:  2.42, y: 3.80, w: 1.51, h: 3.84, rotate: 0, zIndex: 15 },
-    charSinta:      { x:  4.06, y: 3.99, w: 1.57, h: 3.46, rotate: 0, zIndex: 15 },
-    charDanu:       { x:  5.52, y: 3.60, w: 1.80, h: 3.84, rotate: 0, zIndex: 15 },
-
-    // Kupu-kupu Kiri & Kanan Atas
-    kupuLeft:       { x:  0.04, y: 1.01, w: 1.53, h: 1.56, rotate: 0, zIndex: 16 },
-    kupuRight:      { x:  6.40, y: 1.01, w: 1.53, h: 1.56, rotate: 0, flipH: true, zIndex: 16 },
-
-    // Judul Utama: WARISAN YANG HARUS DIJAGA
-    warisanTitle:   { x:  1.44, y: 0.80, w: 5.20, h: 2.06, rotate: 0, zIndex: 18 },
-  },
-
-  // ==========================================================
-  // HALAMAN 25 (CERITA 3: WARISAN YANG HARUS DIJAGA)
+  // HALAMAN 25 (CERITA 3: AYO JAGA BUDAYA KITA)
   // ==========================================================
   page25: {
     // Awan Kiri & Kanan Atas
@@ -1126,8 +1088,8 @@ export const canvaLayouts = {
     kupuLeft:       { x:  0.04, y: 1.01, w: 1.53, h: 1.56, rotate: 0, zIndex: 16 },
     kupuRight:      { x:  6.40, y: 1.01, w: 1.53, h: 1.56, rotate: 0, flipH: true, zIndex: 16 },
 
-    // Judul Utama: WARISAN YANG HARUS DIJAGA
-    warisanTitle:   { x:  1.44, y: 0.80, w: 5.20, h: 2.06, rotate: 0, zIndex: 18 },
+    // Judul Utama: CERITA 3 - AYO JAGA BUDAYA KITA
+    warisanTitle:   { x:  2.07, y: 0.78, w: 4.04, h: 2.75, rotate: 0, zIndex: 18 },
   },
 
   // ==========================================================
@@ -1164,7 +1126,7 @@ export const canvaLayouts = {
     bungaRight:     { x:  6.41, y: 6.69, w: 1.98, h: 1.31, rotate: 0, zIndex: 15 },
 
     // Teks Narasi Cerita (Gambar Canva teks-cerita.png)
-    teksCerita:     { x:  0.59, y: 1.44, w: 7.05, h: 2.75, rotate: 0, zIndex: 20 },
+    teksCerita:     { x:  0.63, y: 1.23, w: 6.82, h: 2.16, rotate: 0, zIndex: 20 },
   },
 
   // ==========================================================
@@ -1360,7 +1322,7 @@ export const canvaLayouts = {
     bungaRight:     { x:  6.42, y:  6.69, w: 2.00, h: 1.32, rotate: 0, zIndex: 16 },
 
     // Teks Narasi Cerita (Gambar Canva teks-cerita.png)
-    teksCerita:     { x:  0.66, y:  1.45, w: 6.73, h: 2.17, rotate: 0, zIndex: 20 },
+    teksCerita:     { x:  0.66, y:  1.25, w: 6.65, h: 2.34, rotate: 0, zIndex: 20 },
   },
 
   // ==========================================================

@@ -90,7 +90,7 @@ export const pagesData = [
       { title: 'Cerita 2 – Panggung Budaya Kita Buat Bersama (Kerja Sama)...', page: 14 },
       { title: 'Kuis Cerita 2', page: 19 },
       { title: 'Saatnya Lanjut', page: 21 },
-      { title: 'Cerita 3 – Warisan yang Harus Dijaga (Kepedulian)', page: 22 },
+      { title: 'Cerita 3 – Ayo Jaga Budaya Kita (Kepedulian)', page: 22 },
       { title: 'Kuis Cerita 3', page: 27 },
       { title: 'Games: Petualangan Penjaga Budaya', page: 29 },
       { title: 'Aturan Main Bersama', page: 29 },
@@ -980,7 +980,7 @@ export const pagesData = [
     id: 25,
     pageNumber: 25,
     type: 'content-page-25',
-    title: 'Cerita 3: Warisan yang Harus Dijaga',
+    title: 'Cerita 3: Ayo Jaga Budaya Kita',
     subtitle: 'Warisan Budaya Indonesia',
     characters: [
       { name: 'Naya', origin: 'Jawa Barat' },
@@ -989,7 +989,7 @@ export const pagesData = [
       { name: 'Danu', origin: 'Papua' }
     ],
     bodyParagraphs: [
-      'Warisan yang Harus Dijaga! Bersama Naya dari Jawa Barat, Rafi dari Sumatera Barat, Sinta dari Jawa Tengah, dan Danu dari Papua.'
+      'Cerita 3. Ayo Jaga Budaya Kita! Bersama Naya dari Jawa Barat, Rafi dari Sumatera Barat, Sinta dari Jawa Tengah, dan Danu dari Papua.'
     ],
     assets: {
       background: '/pages/page-25/background.png',
@@ -1021,8 +1021,8 @@ export const pagesData = [
     type: 'content-page-26',
     title: 'Tugas Keberagaman Budaya',
     bodyParagraphs: [
-      'Naya, Rafi, Sinta, dan Danu mengerjakan tugas tentang keberagaman budaya. Mereka melihat banyak gambar rumah adat dan pakaian adat.',
-      'Naya mengenalkan Alat musik Angklung. Rafi menunjukkan Rumah Gadang. Sinta menunjukkan alat musik bonang dari jawa tengah. Dan Danu memperlihatkan Rumah Honai. Mereka kagum karena setiap warisan budaya memiliki bentuk dan ciri berbeda.'
+      'Naya, Rafi, Sinta, dan Danu mengerjakan tugas tentang keberagaman budaya. Mereka melihat banyak gambar rumah adat, pakaian adat dan alat musik.',
+      'Naya mengenalkan Alat musik Angklung. Rafi menunjukkan pakaian adat sumatera barat. Sinta menunjukkan alat musik bonang dari jawa tengah. Dan Danu memperlihatkan Rumah Honai. Mereka kagum karena setiap warisan budaya memiliki bentuk dan ciri berbeda.'
     ],
     assets: {
       background: '/pages/page-26/background.png',
@@ -1053,7 +1053,7 @@ export const pagesData = [
     type: 'content-page-27',
     title: 'Menjaga Warisan Budaya',
     bodyParagraphs: [
-      'Danu berkata, "Budaya kita banyak sekali. Bagaimana kalau suatu hari anak-anak tidak mengenalnya?"',
+      'Kemudian Danu berkata, "Budaya kita banyak sekali. Bagaimana kalau suatu hari anak-anak tidak mengenalnya?"',
       'Naya terdiam. Ia sadar mengenal budaya tidak cukup saat tugas sekolah saja.',
       'Rafi dan Sinta saling berpandangan. Sinta bertanya, "Lalu, apa yang bisa kita lakukan?" Mereka mulai berpikir.'
     ],
@@ -1190,8 +1190,9 @@ export const pagesData = [
     type: 'content-page-30',
     title: 'Antusiasme di Pojok Budaya Indonesia',
     bodyParagraphs: [
-      'Akhirnya gambar pakaian adat dan informasi budaya sudah terpasang indah di papan.',
-      'Teman-teman pun mulai berdatangan dan berkumpul di depan papan dengan antusias. Sinta menjelaskan bahwa nasi tumpeng adalah tanda syukur masyarakat Jawa, sementara teman-teman lain ikut kagum melihat beragam budaya daerah yang dipajang.'
+      'Akhirnya semua warisan budaya dan informasinya terpasang indah di papan. Teman-teman pun berdatangan dan berkumpul di depan papan dengan antusias.',
+      'Sinta mengajak, "Monggo, lihat nasi tumpeng ini!" Ia menjelaskan, "Nasi tumpeng adalah tanda syukur masyarakat Jawa." Teman-teman ikut kagum melihat beragam budaya daerah yang dipajang.',
+      'Rafi berseru, "Rancak bana, bagus sekali!" Danu tersenyum, "Wa, wa, wa, selamat datang!"'
     ],
     assets: {
       background: '/pages/page-30/background.png',

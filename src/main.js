@@ -1035,15 +1035,15 @@ function toggleAudioNarration(audioBtn) {
   } else if (currentPage.type === 'content-page-24') {
     textToRead = `Saatnya lanjut! Yuk, lanjut ke cerita berikutnya! Ketuk gambar buku terbuka atau tombol lanjut untuk meneruskan petualangan.`;
   } else if (currentPage.type === 'content-page-25') {
-    textToRead = `Cerita 3. Warisan yang Harus Dijaga! Bersama Naya dari Jawa Barat, Rafi dari Sumatera Barat, Sinta dari Jawa Tengah, dan Danu dari Papua.`;
+    textToRead = `Cerita 3. Ayo Jaga Budaya Kita! Bersama Naya dari Jawa Barat, Rafi dari Sumatera Barat, Sinta dari Jawa Tengah, dan Danu dari Papua.`;
   } else if (currentPage.type === 'content-page-26') {
     textToRead = currentPage.bodyParagraphs && currentPage.bodyParagraphs.length > 0
       ? currentPage.bodyParagraphs.join(' ')
-      : `Naya, Rafi, Sinta, dan Danu mengerjakan tugas tentang keberagaman budaya. Mereka melihat banyak gambar rumah adat dan pakaian adat. Naya mengenalkan Alat musik Angklung. Rafi menunjukkan Rumah Gadang. Sinta menunjukkan alat musik bonang dari jawa tengah. Dan Danu memperlihatkan Rumah Honai. Mereka kagum karena setiap warisan budaya memiliki bentuk dan ciri berbeda.`;
+      : `Naya, Rafi, Sinta, dan Danu mengerjakan tugas tentang keberagaman budaya. Mereka melihat banyak gambar rumah adat, pakaian adat dan alat musik. Naya mengenalkan Alat musik Angklung. Rafi menunjukkan pakaian adat sumatera barat. Sinta menunjukkan alat musik bonang dari jawa tengah. Dan Danu memperlihatkan Rumah Honai. Mereka kagum karena setiap warisan budaya memiliki bentuk dan ciri berbeda.`;
   } else if (currentPage.type === 'content-page-27') {
     textToRead = currentPage.bodyParagraphs && currentPage.bodyParagraphs.length > 0
       ? currentPage.bodyParagraphs.join(' ')
-      : `Danu berkata, "Budaya kita banyak sekali. Bagaimana kalau suatu hari anak-anak tidak mengenalnya?" Naya terdiam. Ia sadar mengenal budaya tidak cukup saat tugas sekolah saja. Rafi dan Sinta saling berpandangan. Sinta bertanya, "Lalu, apa yang bisa kita lakukan?" Mereka mulai berpikir.`;
+      : `Kemudian Danu berkata, "Budaya kita banyak sekali. Bagaimana kalau suatu hari anak-anak tidak mengenalnya?" Naya terdiam. Ia sadar mengenal budaya tidak cukup saat tugas sekolah saja. Rafi dan Sinta saling berpandangan. Sinta bertanya, "Lalu, apa yang bisa kita lakukan?" Mereka mulai berpikir.`;
   } else if (currentPage.type === 'content-page-28') {
     textToRead = `Misi! ${currentPage.introText} ${currentPage.question} Pilihan A: Membuat Pojok Budaya di kelas dan mengenalkan budaya kepada teman. Pilihan B: Membiarkan saja, karena budaya tidak perlu dikenal. Pilihan C: Menunggu anak lain belajar budaya sendiri. Tekan salah satu pilihan jawabanmu.`;
   } else if (currentPage.type === 'content-page-29') {
@@ -1053,7 +1053,7 @@ function toggleAudioNarration(audioBtn) {
   } else if (currentPage.type === 'content-page-30') {
     textToRead = currentPage.bodyParagraphs && currentPage.bodyParagraphs.length > 0
       ? currentPage.bodyParagraphs.join(' ')
-      : `Akhirnya gambar pakaian adat dan informasi budaya sudah terpasang indah di papan. Teman-teman pun mulai berdatangan dan berkumpul di depan papan dengan antusias. Sinta menjelaskan bahwa nasi tumpeng adalah tanda syukur masyarakat Jawa, sementara teman-teman lain ikut kagum melihat beragam budaya daerah yang dipajang.`;
+      : `Akhirnya semua warisan budaya dan informasinya terpasang indah di papan. Teman-teman pun berdatangan dan berkumpul di depan papan dengan antusias. Sinta mengajak, "Monggo, lihat nasi tumpeng ini!" Ia menjelaskan, "Nasi tumpeng adalah tanda syukur masyarakat Jawa." Teman-teman ikut kagum melihat beragam budaya daerah yang dipajang. Rafi berseru, "Rancak bana, bagus sekali!" Danu tersenyum, "Wa, wa, wa, selamat datang!"`;
   } else if (currentPage.type === 'content-page-31') {
     textToRead = currentPage.bodyParagraphs && currentPage.bodyParagraphs.length > 0
       ? currentPage.bodyParagraphs.join(' ')
