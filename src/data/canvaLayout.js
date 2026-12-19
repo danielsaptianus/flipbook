@@ -1503,10 +1503,10 @@ export const canvaLayouts = {
     // Kartu Pertanyaan Putih + Ilustrasi Kucing
     kartuPertanyaan: { x: -0.08, y:  0.22, w: 8.24, h: 8.24, rotate: 0, zIndex: 12 },
 
-    // Pilihan Jawaban Interaktif (PNG Canva A, B, C)
-    optionA:         { x:  1.62, y:  3.82, w: 5.18, h: 0.51, rotate: 0, zIndex: 20 },
-    optionB:         { x:  1.62, y:  4.40, w: 5.18, h: 0.78, rotate: 0, zIndex: 20 },
-    optionC:         { x:  1.62, y:  5.28, w: 5.18, h: 0.51, rotate: 0, zIndex: 20 },
+    // Pilihan Jawaban Interaktif (PNG Canva A, B, C — A & B 1 baris, C 2 baris)
+    optionA:         { x:  1.35, y:  3.90, w: 5.66, h: 0.52, rotate: 0, zIndex: 20 },
+    optionB:         { x:  1.35, y:  4.57, w: 5.51, h: 0.58, rotate: 0, zIndex: 20 },
+    optionC:         { x:  1.35, y:  5.14, w: 5.51, h: 0.79, rotate: 0, zIndex: 20 },
   },
 
   p33Feedback: {

@@ -1327,13 +1327,13 @@ export const pagesData = [
     type: 'content-page-33',
     title: 'KUIS CERITA 3',
     subtitle: 'SOAL 2',
-    question: 'Mengapa Naya dan ke tiga temannya, membuat Pojok Budaya?',
+    question: 'Danu menemukan buku cerita rakyat daerah di sudut kelas. Buku itu berdebu dan jarang dibaca. Manakah contoh kepedulian terhadap budaya?',
     options: [
-      { key: 'A', text: 'Agar kelas terlihat lebih penuh.', isCorrect: false },
-      { key: 'B', text: 'Agar teman-teman mengenal dan menghargai keberagaman budaya.', isCorrect: true },
-      { key: 'C', text: 'Agar mereka tidak perlu belajar.', isCorrect: false }
+      { key: 'A', text: 'Danu membiarkan buku itu tetap berdebu.', isCorrect: false },
+      { key: 'B', text: 'Danu menyimpan buku itu di gudang.', isCorrect: false },
+      { key: 'C', text: 'Danu membersihkan buku itu, lalu membacakannya kepada teman.', isCorrect: true }
     ],
-    correctAnswer: 'B',
+    correctAnswer: 'C',
     assets: {
       background: '/pages/page-33/background.png',
       awan: '/pages/page-33/awan.png',

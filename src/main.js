@@ -814,7 +814,7 @@ function setupInteractions() {
     optionSelector: '.p33-quiz-option-btn',
     feedbackLayerId: '#p33-feedback-layer',
     pageId: 33,
-    defaultCorrectKey: 'B',
+    defaultCorrectKey: 'C',
     preloadUrls: [
       ...Object.values(currentPage.assets?.feedbackRight || {}),
       ...Object.values(currentPage.assets?.feedbackWrong || {})
@@ -823,9 +823,9 @@ function setupInteractions() {
     renderWrong: renderP33FeedbackWrongHTML,
     continueBtnId: '#btn-p33-feedback-continue',
     retryBtnId: '#btn-p33-feedback-retry',
-    rightAudioText: 'Jawaban benar! Kamu luar biasa! Pojok Budaya membantu teman-teman mengenal berbagai budaya Indonesia. Itu salah satu cara menjaga budaya.',
-    wrongAudioText: 'Jawaban salah! Coba lagi, ya! Pojok Budaya bukan hanya untuk menghias kelas. Tujuannya agar teman mengenal, menghargai, dan peduli pada budaya.',
-    endNoticeText: '🎉 Kuis Cerita 3 selesai! Membuka Games 1...'
+    rightAudioText: 'Jawaban benar! Kamu luar biasa! Danu merawat buku itu dan memperkenalkannya kepada teman. Peduli budaya dimulai dari mengenalnya dan membagikannya.',
+    wrongAudioText: 'Jawaban salah! Coba lagi, ya! Membiarkan atau menyimpan buku di gudang membuat budaya terlupakan. Pikirkan lagi cara menjaga budaya!',
+    endNoticeText: '🎉 Kuis Cerita 3 selesai! Membuka Games...'
   });
 
   // Interactive Reflection Inputs on Page 34 (Refleksi Bersama - auto-save ke localStorage)
@@ -1049,7 +1049,7 @@ function toggleAudioNarration(audioBtn) {
   } else if (currentPage.type === 'content-page-32') {
     textToRead = `Kuis Cerita 3. Soal satu. Sikap kepedulian terhadap budaya dapat ditunjukkan dengan ... Pilihan A: Mengenal, mempelajari, dan memperkenalkan budaya. Pilihan B: Membiarkan budaya daerah tidak dikenal. Pilihan C: Menganggap budaya daerah lain tidak penting. Tekan salah satu pilihan jawabanmu.`;
   } else if (currentPage.type === 'content-page-33') {
-    textToRead = `Kuis Cerita 3. Soal dua. Mengapa Naya dan ketiga temannya membuat Pojok Budaya? Pilihan A: Agar kelas terlihat lebih penuh. Pilihan B: Agar teman-teman mengenal dan menghargai keberagaman budaya. Pilihan C: Agar mereka tidak perlu belajar. Tekan salah satu pilihan jawabanmu.`;
+    textToRead = `Kuis Cerita 3. Soal dua. Danu menemukan buku cerita rakyat daerah di sudut kelas. Buku itu berdebu dan jarang dibaca. Manakah contoh kepedulian terhadap budaya? Pilihan A: Danu membiarkan buku itu tetap berdebu. Pilihan B: Danu menyimpan buku itu di gudang. Pilihan C: Danu membersihkan buku itu, lalu membacakannya kepada teman. Tekan salah satu pilihan jawabanmu.`;
   } else if (currentPage.type === 'content-page-34') {
     textToRead = `Refleksi Bersama. Setelah membaca ketiga cerita, coba pikirkan: Satu, Apa yang kamu pelajari tentang keberagaman budaya? Dua, Bagaimana sikapmu ketika bertemu teman yang memiliki budaya berbeda? Tiga, Apa yang dapat kamu lakukan untuk menjaga budaya Indonesia? Kamu bisa menuliskan jawabanmu langsung pada garis titik-titik yang tersedia.`;
   } else if (currentPage.type === 'content-page-35') {

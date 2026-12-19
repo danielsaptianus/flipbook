@@ -2753,7 +2753,7 @@ function renderPage33(data) {
           class="p33-quiz-option-btn p33-quiz-option-btn--a"
           data-key="A"
           style="${getCanvaStyle('page33', 'optionA')}"
-          aria-label="Pilihan A: Agar kelas terlihat lebih penuh."
+          aria-label="Pilihan A: Danu membiarkan buku itu tetap berdebu."
           title="Pilih Jawaban A"
         >
           <img src="${assets.optionA}" alt="Pilihan A" class="p33-quiz-option-img" draggable="false" />
@@ -2764,7 +2764,7 @@ function renderPage33(data) {
           class="p33-quiz-option-btn p33-quiz-option-btn--b"
           data-key="B"
           style="${getCanvaStyle('page33', 'optionB')}"
-          aria-label="Pilihan B: Agar teman-teman mengenal dan menghargai keberagaman budaya."
+          aria-label="Pilihan B: Danu menyimpan buku itu di gudang."
           title="Pilih Jawaban B"
         >
           <img src="${assets.optionB}" alt="Pilihan B" class="p33-quiz-option-img" draggable="false" />
@@ -2775,7 +2775,7 @@ function renderPage33(data) {
           class="p33-quiz-option-btn p33-quiz-option-btn--c"
           data-key="C"
           style="${getCanvaStyle('page33', 'optionC')}"
-          aria-label="Pilihan C: Agar mereka tidak perlu belajar."
+          aria-label="Pilihan C: Danu membersihkan buku itu, lalu membacakannya kepada teman."
           title="Pilih Jawaban C"
         >
           <img src="${assets.optionC}" alt="Pilihan C" class="p33-quiz-option-img" draggable="false" />
@@ -2827,8 +2827,8 @@ function renderP33FeedbackHTML({ isRight, assets }) {
 
   const statusAlt = isRight ? 'Jawaban Benar' : 'Jawaban Salah';
   const cardAlt = isRight
-    ? 'Kamu Luar Biasa! Pojok Budaya membantu teman-teman mengenal berbagai budaya Indonesia. Itu salah satu cara menjaga budaya.'
-    : 'Coba lagi, ya! Pojok Budaya bukan hanya untuk menghias kelas. Tujuannya agar teman mengenal, menghargai, dan peduli pada budaya.';
+    ? 'Kamu Luar Biasa! Danu merawat buku itu dan memperkenalkannya kepada teman. Peduli budaya dimulai dari mengenalnya dan membagikannya.'
+    : 'Coba lagi, ya! Membiarkan atau menyimpan buku di gudang membuat budaya terlupakan. Pikirkan lagi cara menjaga budaya!';
 
   const viewClass = isRight ? 'p33-feedback-modal-view--right' : 'p33-feedback-modal-view--wrong';
   const viewId = isRight ? 'p33-feedback-right-view' : 'p33-feedback-wrong-view';
