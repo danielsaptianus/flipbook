@@ -1007,7 +1007,7 @@ function toggleAudioNarration(audioBtn) {
   } else if (currentPage.type === 'content-page-15') {
     textToRead = `Saatnya lanjut! Yuk, lanjut petualangan ke cerita berikutnya dan temukan keindahan alat musik tradisional Indonesia bersama sahabat nusantara! Ketuk buku peta atau tombol lanjut untuk memulai Cerita dua.`;
   } else if (currentPage.type === 'content-page-16') {
-    textToRead = `Cerita 2. Satu Panggung, Banyak Budaya. Nilai: Kerja Sama. Bersama para sahabat nusantara: Sinta dari Jawa Tengah, Naya dari Jawa Barat, dan Danu dari Papua. Mari kita dengarkan dan mainkan alunan musik tradisional Indonesia bersama-sama!`;
+    textToRead = `Cerita 2. Panggung Budaya Kita Buat Bersama. Nilai: Kerja Sama. Bersama para sahabat nusantara: Sinta dari Jawa Tengah, Naya dari Jawa Barat, dan Danu dari Papua. Mari kita dengarkan dan mainkan alunan musik tradisional Indonesia bersama-sama!`;
   } else if (currentPage.type === 'content-page-17') {
     textToRead = currentPage.bodyParagraphs && currentPage.bodyParagraphs.length > 0
       ? currentPage.bodyParagraphs.join(' ')
@@ -1016,6 +1016,18 @@ function toggleAudioNarration(audioBtn) {
     textToRead = currentPage.bodyParagraphs && currentPage.bodyParagraphs.length > 0
       ? currentPage.bodyParagraphs.join(' ')
       : `Sinta mulai menggambar atap Rumah Joglo. Naya menghias papan panggung. Danu mencari informasi tentang budaya Papua. Sinta kesulitan menggambar atap Joglo. Naya belum selesai menghias. Danu bingung menyusun informasi. Bu Guru bercerita tentang Bebie di Muara Enim, Sumatera Selatan. Masyarakat menanam padi bersama agar panen cepat selesai. Setelah panen, mereka bersyukur bersama.`;
+  } else if (currentPage.type === 'content-page-19') {
+    textToRead = currentPage.bodyParagraphs && currentPage.bodyParagraphs.length > 0
+      ? currentPage.bodyParagraphs.join(' ')
+      : `Kemudian Naya membantu Sinta menggambar atap Joglo. Sinta membantu Naya menghias papan. Dan Danu menyiapkan bagian tulisan. Mereka membagi tugas menggambar, menghias, menulis, dan menata panggung. Semua bekerja bersama seperti Bebie. Itulah gotong royong. Pekerjaan berat jadi lebih ringan.`;
+  } else if (currentPage.type === 'content-page-20') {
+    textToRead = currentPage.bodyParagraphs && currentPage.bodyParagraphs.length > 0
+      ? currentPage.bodyParagraphs.join(' ')
+      : `Sudah terlihat panggung mereka tampak indah. Ada Rumah Joglo, Rumah Julang Ngapak, dan Rumah Honai. Sinta menaruh gambar nasi tumpeng. Nasi tumpeng adalah ungkapan rasa syukur masyarakat Jawa. Naya menjelaskan pakaian adat Sunda. Danu menjelaskan pakaian dan Rumah Honai dari Papua.`;
+  } else if (currentPage.type === 'content-page-21') {
+    textToRead = currentPage.bodyParagraphs && currentPage.bodyParagraphs.length > 0
+      ? currentPage.bodyParagraphs.join(' ')
+      : `Pertunjukan dimulai. Penonton bertepuk tangan. Sinta, Naya, dan Danu merasa bangga. Kerja sama bukan berarti semua mengerjakan hal yang sama. Kerja sama berarti membagi tugas dan saling membantu.`;
   } else if (currentPage.type === 'content-page-22') {
     textToRead = `Kuis Cerita 2. Soal satu. Manakah contoh kerja sama yang dilakukan Sinta, Naya, dan Danu dalam cerita? Pilihan A: Mengerjakan semua tugas sendiri. Pilihan B: Membagi tugas dan saling membantu menyelesaikan panggung. Pilihan C: Meninggalkan teman yang sedang kesulitan. Tekan salah satu pilihan jawabanmu.`;
   } else if (currentPage.type === 'content-page-23') {

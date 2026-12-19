@@ -36,7 +36,7 @@ export const GROUPS_CONFIG = {
     id: '2',
     name: 'Kelompok 2',
     shortLabel: 'Kelompok 2',
-    storyTitle: 'Cerita 2: Satu Panggung, Banyak Budaya',
+    storyTitle: 'Cerita 2: Panggung Budaya Kita Buat Bersama',
     valueLabel: 'Nilai Kerja Sama',
     gameLabel: 'Games 2: Panggung Gotong Royong',
     accentColor: '#f59e0b',

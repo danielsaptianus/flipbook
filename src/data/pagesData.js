@@ -87,7 +87,7 @@ export const pagesData = [
       { title: 'Cerita 1 – Semua Budaya Boleh Tampil (Toleransi)', page: 6 },
       { title: 'Kuis Cerita 1', page: 11 },
       { title: 'Saatnya Lanjut', page: 13 },
-      { title: 'Cerita 2 – Satu Panggung, Banyak Budaya (Kerja Sama)...', page: 14 },
+      { title: 'Cerita 2 – Panggung Budaya Kita Buat Bersama (Kerja Sama)...', page: 14 },
       { title: 'Kuis Cerita 2', page: 19 },
       { title: 'Saatnya Lanjut', page: 21 },
       { title: 'Cerita 3 – Warisan yang Harus Dijaga (Kepedulian)', page: 22 },
@@ -595,7 +595,7 @@ export const pagesData = [
     id: 16,
     pageNumber: 16,
     type: 'content-page-16',
-    title: 'Cerita 2: Satu Panggung, Banyak Budaya',
+    title: 'Cerita 2: Panggung Budaya Kita Buat Bersama',
     subtitle: 'Kerja Sama',
     value: 'Kerja Sama',
     characters: [
@@ -728,8 +728,8 @@ export const pagesData = [
     type: 'content-page-19',
     title: 'Cerita 2: Gotong Royong Membuat Pekerjaan Ringan',
     bodyParagraphs: [
-      'Naya membantu Sinta menggambar atap Joglo. Sinta membantu Naya menghias papan. Danu menyiapkan bagian tulisan.',
-      'Mereka membagi tugas: menggambar, menghias, menulis, dan menata panggung. Semua bekerja bersama seperti Bebie.',
+      'Kemudian Naya membantu Sinta menggambar atap Joglo. Sinta membantu Naya menghias papan. Dan Danu menyiapkan bagian tulisan.',
+      'Mereka membagi tugas menggambar, menghias, menulis, dan menata panggung. Semua bekerja bersama seperti Bebie.',
       'Itulah gotong royong. Pekerjaan berat jadi lebih ringan.'
     ],
     characters: [
@@ -763,7 +763,7 @@ export const pagesData = [
     type: 'content-page-20',
     title: 'Cerita 2: Panggung Budaya yang Indah',
     bodyParagraphs: [
-      'Panggung mereka tampak indah. Ada Rumah Joglo, Rumah Julang Ngapak, dan Rumah Honai.',
+      'Sudah terlihat panggung mereka tampak indah. Ada Rumah Joglo, Rumah Julang Ngapak, dan Rumah Honai.',
       'Sinta menaruh gambar nasi tumpeng. Nasi tumpeng adalah ungkapan rasa syukur masyarakat Jawa.',
       'Naya menjelaskan pakaian adat Sunda. Danu menjelaskan pakaian dan Rumah Honai dari Papua.'
     ],

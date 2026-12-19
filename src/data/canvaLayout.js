@@ -625,8 +625,8 @@ export const canvaLayouts = {
     // Background Langit Cerah Lembut (Canva coords)
     background: { x: -0.38, y: -3.96, w: 11.78, h: 9.11, rotate: 0, zIndex: 1 },
 
-    // Judul Utama (Cerita 2: Satu Panggung, Banyak Budaya)
-    title: { x: 1.68, y: 0.07, w: 3.84, h: 2.49, rotate: 0, zIndex: 16 },
+    // Judul Utama (Cerita 2: Panggung Budaya Kita Buat Bersama)
+    title: { x: 1.31, y: 0.88, w: 5.37, h: 2.71, rotate: 0, zIndex: 16 },
 
     // Awan-awan Atas
     clouds: { x: 1.92, y: -0.12, w: 6.4, h: 3.07, rotate: 0, zIndex: 3 },
@@ -818,7 +818,7 @@ export const canvaLayouts = {
     warnaWarni: { x: -0.60, y: -0.40, w: 9.16, h: 1.16, rotate: 0, zIndex: 15 },
 
     // Teks Cerita Narasi Utama (Gambar dari Canva)
-    teksCerita: { x: 0.88,  y: 1.66,  w: 6.17, h: 2.24, rotate: 0, zIndex: 20 },
+    teksCerita: { x: 0.72,  y: 1.57,  w: 6.48, h: 2.11, rotate: 0, zIndex: 20 },
   },
 
   // ==========================================================
@@ -863,7 +863,7 @@ export const canvaLayouts = {
     rumputBawah:          { x: -0.20, y: 7.08,  w: 8.91, h: 0.94, rotate: 0, zIndex: 18 },
 
     // Teks Cerita Narasi Utama (Gambar dari Canva)
-    teksCerita:           { x: 0.88,  y: 1.79,  w: 6.25, h: 2.22, rotate: 0, zIndex: 20 },
+    teksCerita:           { x: 0.81,  y: 1.72,  w: 6.41, h: 1.80, rotate: 0, zIndex: 20 },
   },
 
   // ==========================================================
