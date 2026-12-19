@@ -545,7 +545,7 @@ function setupInteractions() {
               feedbackLayer.classList.add('is-active');
 
               // Narasi audio penjelasan benar
-              audioService.speak('Jawaban benar! Sinta bersikap toleran dengan mengajak teman menghargai pakaian adat Rafi. Toleransi berarti menghargai perbedaan.');
+              audioService.speak('Jawaban benar! Hebat! Sinta menghargai pakaian adat Rafi. Ia juga mengajak teman lain menghargainya. Toleransi berarti menghargai perbedaan.');
 
               // Tombol Lanjut Cerita
               const continueBtn = feedbackLayer.querySelector('#btn-p13-feedback-continue');
@@ -569,7 +569,7 @@ function setupInteractions() {
               feedbackLayer.classList.add('is-active');
 
               // Narasi audio penjelasan salah
-              audioService.speak('Jawaban belum tepat, coba lagi ya! Toleransi berarti saling menghargai budaya teman, bukan menertawakan atau meminta mengganti pakaian adatnya.');
+              audioService.speak('Jawaban belum tepat, coba lagi, ya! Menertawakan atau menolak pakaian teman bukan toleransi. Toleransi berarti menghargai perbedaan. Pikirkan lagi apa yang sebaiknya Sinta lakukan, lalu pilih jawaban yang tepat!');
 
               // Tombol Coba Lagi
               const retryBtn = feedbackLayer.querySelector('#btn-p13-feedback-retry');

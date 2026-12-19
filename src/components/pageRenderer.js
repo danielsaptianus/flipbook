@@ -1081,7 +1081,7 @@ export function renderP13FeedbackRightHTML(assets) {
     layoutGroup: 'p13FeedbackRight',
     fbAssets: assets?.feedbackRight || {},
     altPill: 'Jawaban Benar!',
-    altCard: 'Hebat! Naya, Rafi, dan Danu bersikap toleran.',
+    altCard: 'Hebat! Sinta menghargai pakaian adat Rafi. Ia juga mengajak teman lain menghargainya. Toleransi berarti menghargai perbedaan.',
     btnId: 'btn-p13-feedback-continue',
     btnLabel: 'Lanjut Cerita',
     defaultPaths: {
@@ -1102,7 +1102,7 @@ export function renderP13FeedbackWrongHTML(assets) {
     layoutGroup: 'p13FeedbackWrong',
     fbAssets: assets?.feedbackWrong || {},
     altPill: 'Jawaban Salah!',
-    altCard: 'Coba lagi, ya! Ingat cerita Naya, Rafi, dan Danu.',
+    altCard: 'Coba lagi, ya! Menertawakan atau menolak pakaian teman bukan toleransi. Toleransi berarti menghargai perbedaan. Pikirkan lagi apa yang sebaiknya Sinta lakukan, lalu pilih jawaban yang tepat!',
     btnId: 'btn-p13-feedback-retry',
     btnLabel: 'Coba Lagi',
     defaultPaths: {
