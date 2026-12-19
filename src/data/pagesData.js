@@ -84,7 +84,7 @@ export const pagesData = [
       { title: 'Kenali Tombol', page: 3 },
       { title: 'Petunjuk Penggunaan', page: 4 },
       { title: 'Yuk, Kita Mulai! Kenalan dengan Tokoh', page: 5 },
-      { title: 'Cerita 1 – Tiga Warna di Festival Sekolah (Toleransi)', page: 6 },
+      { title: 'Cerita 1 – Semua Budaya Boleh Tampil (Toleransi)', page: 6 },
       { title: 'Kuis Cerita 1', page: 11 },
       { title: 'Saatnya Lanjut', page: 13 },
       { title: 'Cerita 2 – Satu Panggung, Banyak Budaya (Kerja Sama)...', page: 14 },
@@ -240,7 +240,7 @@ export const pagesData = [
     id: 7,
     pageNumber: 7,
     type: 'content-page-07',
-    title: 'Cerita 1: Tiga Warna di Festival Sekolah',
+    title: 'Cerita 1: Semua Budaya Boleh Tampil',
     subtitle: 'Toleransi',
     characters: [
       { name: 'Rafi', origin: '(Sumatera Barat)' },
@@ -281,7 +281,7 @@ export const pagesData = [
     type: 'content-page-08',
     title: 'Cerita 1: Menuju Sekolah',
     bodyParagraphs: [
-      'Hari ini sekolah Naya mengadakan Festival Budaya Indonesia. Setiap kelompok menampilkan budaya dari beberapa daerah.',
+      'Hari ini sekolah Naya mengadakan Pertunjukan Budaya Indonesia. Setiap kelompok menampilkan budaya dari beberapa daerah.',
       'Naya memakai pakaian adat Sunda dan membawa gambar Rumah Julang Ngapak. Rafi memakai pakaian adat Minangkabau dan membawa gambar Rumah Gadang. Danu membawa gambar Rumah Honai dari Papua.',
       'Mereka bertiga satu kelompok. Awalnya mereka sangat bersemangat.'
     ],
@@ -316,9 +316,9 @@ export const pagesData = [
     type: 'content-page-09',
     title: 'Cerita 1: Berbeda Keinginan',
     bodyParagraphs: [
-      'Naya berkata, "Kita tampilkan budaya Jawa Barat saja, ya."',
+      'Namun kemudian Naya berkata, "Kita tampilkan budaya Jawa Barat saja, ya."',
       'Rafi menggeleng. "Aku juga ingin mengenalkan Rumah Gadang."',
-      'Danu menambahkan, "Aku ingin kalian mengenal Rumah Honai." Tidak ada yang mau mengalah.'
+      'Danu menambahkan, "Aku ingin kalian mengenal Rumah Honai." Mereka tidak ada yang mau mengalah.'
     ],
     characters: [
       { name: 'Naya', role: 'Siswi' },
@@ -354,7 +354,7 @@ export const pagesData = [
     type: 'content-page-10',
     title: 'Cerita 1: Tampil Bersama',
     bodyParagraphs: [
-      'Mereka memilih tampil bersama. Guru tersenyum dan berkata, "Setiap budaya itu unik."',
+      'Guru tersenyum dan berkata, "Setiap budaya itu unik." Dan mereka memilih tampil bersama.',
       'Naya mengenalkan Rumah Julang Ngapak. Atapnya seperti burung julang yang mengepakkan sayap. Rafi mengenalkan Rumah Gadang yang atapnya bergonjong.',
       'Danu mengenalkan Rumah Honai yang bulat dan beratap jerami. Rumah itu hangat di pegunungan Papua yang dingin.'
     ],
@@ -391,8 +391,8 @@ export const pagesData = [
     type: 'content-page-11',
     title: 'Cerita 1: Berbagi Makanan Tradisional',
     bodyParagraphs: [
-      'Naya membagikan klepon, kue bulat berisi gula merah. Rafi berseru, "Di kampungku namanya onde-onde!"',
-      'Kue yang sama punya nama berbeda di tiap daerah. Itu salah satu keragaman budaya yang patut kita syukuri.',
+      'Naya membagikan klepon, "Mangga, cicipi klepon, kue bulat berisi gula merah!" Rafi berseru, "Di kampungku ada kue bulat juga namanya onde-onde minang, lamak bana, enak sekali!"',
+      'Kue yang mirip punya nama berbeda di tiap daerah. Itu salah satu keragaman budaya yang patut kita syukuri.',
       'Indonesia punya banyak suku, bahasa, pakaian, dan makanan. Semuanya membuat Indonesia kaya.'
     ],
     characters: [
@@ -429,7 +429,7 @@ export const pagesData = [
     type: 'content-page-12',
     title: 'Cerita 1: Belajar Menghargai Budaya',
     bodyParagraphs: [
-      'Festival berlangsung meriah. Teman-teman tertarik pada rumah adat dari tiga daerah. Naya, Rafi, dan Danu merasa bangga.',
+      'Pertunjukan berlangsung meriah. Teman-teman tertarik pada rumah adat dari tiga daerah. Naya, Rafi, dan Danu merasa bangga.',
       'Mereka belajar menghargai budaya teman. Teman diberi kesempatan mengenalkan budayanya. Perbedaan membuat Indonesia indah dan unik.'
     ],
     characters: [

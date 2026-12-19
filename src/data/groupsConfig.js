@@ -18,7 +18,7 @@ export const GROUPS_CONFIG = {
     id: '1',
     name: 'Kelompok 1',
     shortLabel: 'Kelompok 1',
-    storyTitle: 'Cerita 1: Tiga Warna di Festival Sekolah',
+    storyTitle: 'Cerita 1: Semua Budaya Boleh Tampil',
     valueLabel: 'Nilai Toleransi',
     gameLabel: 'Games 1: Pertunjukan Tiga Stan',
     accentColor: '#10b981',

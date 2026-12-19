@@ -248,8 +248,8 @@ export const canvaLayouts = {
   // - Toleransi: ukuran 18,5
   // ==========================================================
   page07: {
-    // Judul Utama (Cerita 1: Tiga Warna di Festival Sekolah - Toleransi)
-    title: { x: 1.7, y: 0.37, w: 4.99, h: 2.57, rotate: 0, zIndex: 16 },
+    // Judul Utama (Cerita 1: Semua Budaya Boleh Tampil)
+    title: { x: 1.36, y: 0.57, w: 5.58, h: 2.63, rotate: 0, zIndex: 16 },
 
     // Awan-awan Atas
     cloudsLeft: { x: 0, y: -0.01, w: 5.21, h: 1.98, rotate: 0, zIndex: 3 },
@@ -298,8 +298,8 @@ export const canvaLayouts = {
   // ==========================================================
   page08: {
     // Teks Narasi Cerita (Gambar kalimat.png dari Canva)
-    kalimat: { x: 0.76, y: 1.23, w: 6.38, h: 2.77, rotate: 0, zIndex: 15 },
-    storyBox: { x: 0.76, y: 1.23, w: 6.38, h: 2.77, rotate: 0, zIndex: 15 },
+    kalimat: { x: 0.68, y: 1.15, w: 6.54, h: 2.65, rotate: 0, zIndex: 15 },
+    storyBox: { x: 0.68, y: 1.15, w: 6.54, h: 2.65, rotate: 0, zIndex: 15 },
 
     // Awan Cerah Kiri & Kanan Atas
     cloudsRight: { x: 0, y: 1.57, w: 4.02, h: 2.33, rotate: 0, zIndex: 3 },
@@ -329,7 +329,7 @@ export const canvaLayouts = {
   // ==========================================================
   page09: {
     // Teks Narasi Cerita (teks-cerita.png dari Canva)
-    storyText: { x: 0.73, y: 1.92, w: 6.55, h: 1.71, rotate: 0, zIndex: 15 },
+    storyText: { x: 0.65, y: 1.84, w: 6.71, h: 1.86, rotate: 0, zIndex: 15 },
 
     // Dedaunan Hias Atas Kiri & Kanan
     foliageLeft: { x: -0.28, y: -0.09, w: 2.88, h: 2.40, rotate: 0, zIndex: 14 },
@@ -361,7 +361,7 @@ export const canvaLayouts = {
   // ==========================================================
   page10: {
     // Teks Narasi Cerita (teks-cerita.png dari Canva)
-    storyText: { x: 0.81, y: 1.63, w: 6.65, h: 2.58, rotate: 0, zIndex: 15 },
+    storyText: { x: 0.39, y: 1.50, w: 7.23, h: 2.16, rotate: 0, zIndex: 15 },
 
     // Mentari Kanan Atas
     sun: { x: 3.45, y: -1.48, w: 4.55, h: 4.55, rotate: 0, zIndex: 3 },
@@ -395,7 +395,7 @@ export const canvaLayouts = {
   // ==========================================================
   page11: {
     // Teks Narasi Cerita (teks-cerita.png dari Canva)
-    storyText: { x: 0.66, y: 1.1, w: 6.74, h: 2.21, rotate: 0, zIndex: 15 },
+    storyText: { x: 0.58, y: 1.02, w: 6.90, h: 2.37, rotate: 0, zIndex: 15 },
 
     // Hamparan Rumput Hijau (hamparan.png)
     hamparan: { x: -0.34, y: 4.83, w: 8.34, h: 3.17, rotate: 0, zIndex: 2 },
@@ -442,7 +442,7 @@ export const canvaLayouts = {
   // ==========================================================
   page12: {
     // Teks Narasi Cerita (teks-cerita.png dari Canva)
-    storyText: { x: 1.15, y: 1.9 , w: 5.59, h: 1.67, rotate: 0, zIndex: 15 },
+    storyText: { x: 0.82, y: 2.11, w: 6.37, h: 1.61, rotate: 0, zIndex: 15 },
 
     // Bendera Hias Atas (warna-warni.png)
     buntingTop: { x: 0.00, y: -0.12, w: 8.16, h: 2.2, rotate: 0, zIndex: 14 },

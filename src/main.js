@@ -971,7 +971,7 @@ function toggleAudioNarration(audioBtn) {
   } else if (currentPage.type === 'content-page-02') {
     textToRead = `${currentPage.title}. ${currentPage.bodyParagraphs.join(' ')}`;
   } else if (currentPage.type === 'content-page-03') {
-    textToRead = `Daftar Isi. Cover halaman 1, Kata Pengantar halaman 2, Daftar Isi halaman 3, Kenali Tombol halaman 4, Petunjuk Penggunaan halaman 5, Cerita 1 Tiga Warna di Festival Sekolah halaman 7.`;
+    textToRead = `Daftar Isi. Cover halaman 1, Kata Pengantar halaman 2, Daftar Isi halaman 3, Kenali Tombol halaman 4, Petunjuk Penggunaan halaman 5, Cerita 1 Semua Budaya Boleh Tampil halaman 7.`;
   } else if (currentPage.type === 'content-page-04') {
     textToRead = `Kenali Tombol. Audio untuk mendengarkan suara narasi. Kembali untuk halaman sebelumnya. Lanjut untuk halaman berikutnya. Kuis untuk membuka kuis interaktif. Home untuk kembali ke halaman utama. Games untuk bermain mini games.`;
   } else if (currentPage.type === 'content-page-05') {
@@ -979,27 +979,27 @@ function toggleAudioNarration(audioBtn) {
   } else if (currentPage.type === 'content-page-06') {
     textToRead = `Yuk, Kita Mulai! Petualang Ceritanya! Kenalkan para sahabat nusantara: Naya dari Jawa Barat, Rafi dari Sumatera Barat, Sinta dari Jawa Tengah, dan Danu dari Papua. Mari berpetualang bersama!`;
   } else if (currentPage.type === 'content-page-07') {
-    textToRead = `Cerita 1. Tiga Warna di Festival Sekolah. Nilai: Toleransi. Bersama para sahabat nusantara: Rafi dari Sumatera Barat, Naya dari Jawa Barat, dan Danu dari Papua di festival sekolah!`;
+    textToRead = `Cerita 1. Semua Budaya Boleh Tampil. Nilai: Toleransi. Bersama para sahabat nusantara: Rafi dari Sumatera Barat, Naya dari Jawa Barat, dan Danu dari Papua di pertunjukan budaya sekolah!`;
   } else if (currentPage.type === 'content-page-08') {
     textToRead = currentPage.bodyParagraphs && currentPage.bodyParagraphs.length > 0
       ? currentPage.bodyParagraphs.join(' ')
-      : `Hari ini sekolah Naya mengadakan Festival Budaya Indonesia. Setiap kelompok menampilkan budaya dari beberapa daerah. Naya memakai pakaian adat Sunda dan membawa gambar Rumah Julang Ngapak. Rafi memakai pakaian adat Minangkabau dan membawa gambar Rumah Gadang. Danu membawa gambar Rumah Honai dari Papua. Mereka bertiga satu kelompok. Awalnya mereka sangat bersemangat.`;
+      : `Hari ini sekolah Naya mengadakan Pertunjukan Budaya Indonesia. Setiap kelompok menampilkan budaya dari beberapa daerah. Naya memakai pakaian adat Sunda dan membawa gambar Rumah Julang Ngapak. Rafi memakai pakaian adat Minangkabau dan membawa gambar Rumah Gadang. Danu membawa gambar Rumah Honai dari Papua. Mereka bertiga satu kelompok. Awalnya mereka sangat bersemangat.`;
   } else if (currentPage.type === 'content-page-09') {
     textToRead = currentPage.bodyParagraphs && currentPage.bodyParagraphs.length > 0
       ? currentPage.bodyParagraphs.join(' ')
-      : `Naya berkata, "Kita tampilkan budaya Jawa Barat saja, ya." Rafi menggeleng. "Aku juga ingin mengenalkan Rumah Gadang." Danu menambahkan, "Aku ingin kalian mengenal Rumah Honai." Tidak ada yang mau mengalah.`;
+      : `Namun kemudian Naya berkata, "Kita tampilkan budaya Jawa Barat saja, ya." Rafi menggeleng. "Aku juga ingin mengenalkan Rumah Gadang." Danu menambahkan, "Aku ingin kalian mengenal Rumah Honai." Mereka tidak ada yang mau mengalah.`;
   } else if (currentPage.type === 'content-page-10') {
     textToRead = currentPage.bodyParagraphs && currentPage.bodyParagraphs.length > 0
       ? `${currentPage.title}. ${currentPage.bodyParagraphs.join(' ')}`
-      : `Mereka memilih tampil bersama. Guru tersenyum dan berkata, "Setiap budaya itu unik." Naya mengenalkan Rumah Julang Ngapak. Rafi mengenalkan Rumah Gadang. Danu mengenalkan Rumah Honai.`;
+      : `Guru tersenyum dan berkata, "Setiap budaya itu unik." Dan mereka memilih tampil bersama. Naya mengenalkan Rumah Julang Ngapak. Atapnya seperti burung julang yang mengepakkan sayap. Rafi mengenalkan Rumah Gadang yang atapnya bergonjong. Danu mengenalkan Rumah Honai yang bulat dan beratap jerami. Rumah itu hangat di pegunungan Papua yang dingin.`;
   } else if (currentPage.type === 'content-page-11') {
     textToRead = currentPage.bodyParagraphs && currentPage.bodyParagraphs.length > 0
       ? `${currentPage.title}. ${currentPage.bodyParagraphs.join(' ')}`
-      : `Naya membagikan klepon, kue bulat berisi gula merah. Rafi berseru, "Di kampungku namanya onde-onde!" Kue yang sama punya nama berbeda di tiap daerah. Itu salah satu keragaman budaya yang patut kita syukuri. Indonesia punya banyak suku, bahasa, pakaian, dan makanan. Semuanya membuat Indonesia kaya.`;
+      : `Naya membagikan klepon, "Mangga, cicipi klepon, kue bulat berisi gula merah!" Rafi berseru, "Di kampungku ada kue bulat juga namanya onde-onde minang, lamak bana, enak sekali!" Kue yang mirip punya nama berbeda di tiap daerah. Itu salah satu keragaman budaya yang patut kita syukuri. Indonesia punya banyak suku, bahasa, pakaian, dan makanan. Semuanya membuat Indonesia kaya.`;
   } else if (currentPage.type === 'content-page-12') {
     textToRead = currentPage.bodyParagraphs && currentPage.bodyParagraphs.length > 0
       ? `${currentPage.title}. ${currentPage.bodyParagraphs.join(' ')}`
-      : `Festival berlangsung meriah. Teman-teman tertarik pada rumah adat dari tiga daerah. Naya, Rafi, dan Danu merasa bangga. Mereka belajar menghargai budaya teman. Teman diberi kesempatan mengenalkan budayanya. Perbedaan membuat Indonesia indah dan unik.`;
+      : `Pertunjukan berlangsung meriah. Teman-teman tertarik pada rumah adat dari tiga daerah. Naya, Rafi, dan Danu merasa bangga. Mereka belajar menghargai budaya teman. Teman diberi kesempatan mengenalkan budayanya. Perbedaan membuat Indonesia indah dan unik.`;
   } else if (currentPage.type === 'content-page-13') {
     textToRead = `Kuis Cerita 1. Soal satu. Hari ini ada hari budaya di sekolah. Rafi memakai pakaian adat Minangkabau. Beberapa teman menertawakan pakaian itu. Sinta berdiri di dekat Rafi. Manakah contoh toleransi yang tepat? Pilihan A: Sinta ikut tertawa agar disukai teman. Pilihan B: Sinta mengajak teman menghargai pakaian adat Rafi. Pilihan C: Sinta meminta Rafi mengganti pakaiannya. Tekan salah satu pilihan jawabanmu.`;
   } else if (currentPage.type === 'content-page-14') {
