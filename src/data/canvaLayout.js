@@ -395,7 +395,7 @@ export const canvaLayouts = {
   // ==========================================================
   page11: {
     // Teks Narasi Cerita (teks-cerita.png dari Canva)
-    storyText: { x: 0.88, y: 1.45, w: 6.36, h: 1.65, rotate: 0, zIndex: 15 },
+    storyText: { x: 0.66, y: 1.1, w: 6.74, h: 2.21, rotate: 0, zIndex: 15 },
 
     // Hamparan Rumput Hijau (hamparan.png)
     hamparan: { x: -0.34, y: 4.83, w: 8.34, h: 3.17, rotate: 0, zIndex: 2 },
@@ -497,10 +497,10 @@ export const canvaLayouts = {
     // Tanda Ikon Kuis Kanan Atas (tanda-kuis.png)
     tandaKuis: { x: 6.90, y: 0.32, w: 0.60, h: 0.60, rotate: 0, zIndex: 18 },
 
-    // Pilihan Jawaban Gambar PNG (option-A.png, option-B.png, option-C.png)
-    optionA: { x: 1.80, y: 3.37, w: 4.30, h: 0.79, rotate: 0, zIndex: 10 },
-    optionB: { x: 1.80, y: 4.14, w: 4.30, h: 0.79, rotate: 0, zIndex: 10 },
-    optionC: { x: 1.80, y: 4.90, w: 4.30, h: 0.79, rotate: 0, zIndex: 10 },
+    // Pilihan Jawaban Gambar PNG (option-A.png, option-B.png, option-C.png — sudah di-crop pas tanpa padding kosong)
+    optionA: { x: 1.93, y: 3.84, w: 4.10, h: 0.56, rotate: 0, zIndex: 10 },
+    optionB: { x: 1.93, y: 4.56, w: 4.10, h: 0.56, rotate: 0, zIndex: 10 },
+    optionC: { x: 1.93, y: 5.28, w: 4.10, h: 0.56, rotate: 0, zIndex: 10 },
   },
 
   // ==========================================================
@@ -696,7 +696,7 @@ export const canvaLayouts = {
     awan: { x: -0.53, y: -0.48, w: 4.71, h: 3.21, rotate: 0, zIndex: 3 },
 
     // Teks Cerita Utama (Gambar dari Canva)
-    teksCerita: { x: 0.80, y: 1.32, w: 6.49, h: 2.50, rotate: 0, zIndex: 4 },
+    teksCerita: { x: 0.58, y: 1.42, w: 6.9, h: 2.11, rotate: 0, zIndex: 4 },
 
     // Gedung Sekolah Kanan
     sekolah: { x: 5.12, y: 3.40, w: 3.30, h: 2.12, rotate: 0, zIndex: 10 },

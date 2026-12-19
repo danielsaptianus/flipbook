@@ -470,13 +470,13 @@ export const pagesData = [
     type: 'content-page-13',
     title: 'Kuis Cerita 1',
     subtitle: 'Soal 1',
-    question: 'Naya, Rafi, dan Danu memiliki budaya berbeda. Sikap mereka adalah ...',
+    question: 'Hari ini ada hari budaya di sekolah. Rafi memakai pakaian adat Minangkabau. Beberapa teman menertawakan pakaian itu. Sinta berdiri di dekat Rafi. Manakah contoh toleransi yang tepat?',
     options: [
-      { key: 'A', text: 'Mengabaikan budaya teman', isCorrect: false },
-      { key: 'B', text: 'Memilih budaya yang dianggap paling baik', isCorrect: false },
-      { key: 'C', text: 'Saling menghargai dan mengenalkan budaya masing-masing.', isCorrect: true }
+      { key: 'A', text: 'Sinta ikut tertawa agar disukai teman.', isCorrect: false },
+      { key: 'B', text: 'Sinta mengajak teman menghargai pakaian adat Rafi.', isCorrect: true },
+      { key: 'C', text: 'Sinta meminta Rafi mengganti pakaiannya.', isCorrect: false }
     ],
-    correctAnswer: 'C',
+    correctAnswer: 'B',
     assets: {
       background: '/pages/page-13/background.png',
       rumput: '/pages/page-13/rumput-bawah.png',

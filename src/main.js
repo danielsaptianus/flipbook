@@ -523,18 +523,20 @@ function setupInteractions() {
 
     const feedbackLayer = stage.querySelector('#p13-feedback-layer');
 
+    const correctKeyP13 = currentPage.correctAnswer || 'B';
+
     p13QuizOptionBtns.forEach((btn) => {
       btn.addEventListener('click', (e) => {
         e.stopPropagation();
         const key = btn.dataset.key;
-        const isCorrect = (key === 'C');
+        const isCorrect = (key === correctKeyP13);
 
         // Reset visual status
         p13QuizOptionBtns.forEach((b) => b.classList.remove('is-correct', 'is-wrong'));
         btn.classList.add(isCorrect ? 'is-correct' : 'is-wrong');
 
         if (isCorrect) {
-          quizService.submitAnswer(13, key, 'C');
+          quizService.submitAnswer(13, key, correctKeyP13);
           showTemporaryNotice('🎉 Luar biasa! Jawabanmu benar!');
 
           setTimeout(() => {
@@ -543,7 +545,7 @@ function setupInteractions() {
               feedbackLayer.classList.add('is-active');
 
               // Narasi audio penjelasan benar
-              audioService.speak('Jawaban benar! Naya, Rafi, dan Danu bersikap toleran. Mereka mau mendengarkan dan menghargai budaya teman. Toleransi berarti menghargai perbedaan.');
+              audioService.speak('Jawaban benar! Sinta bersikap toleran dengan mengajak teman menghargai pakaian adat Rafi. Toleransi berarti menghargai perbedaan.');
 
               // Tombol Lanjut Cerita
               const continueBtn = feedbackLayer.querySelector('#btn-p13-feedback-continue');
@@ -558,7 +560,7 @@ function setupInteractions() {
             }
           }, 450);
         } else {
-          quizService.submitAnswer(13, key, 'C');
+          quizService.submitAnswer(13, key, correctKeyP13);
           showTemporaryNotice('Belum tepat, yuk coba lagi!');
 
           setTimeout(() => {
@@ -567,7 +569,7 @@ function setupInteractions() {
               feedbackLayer.classList.add('is-active');
 
               // Narasi audio penjelasan salah
-              audioService.speak('Jawaban belum tepat, coba lagi ya! Ingat cerita Naya, Rafi, dan Danu. Mereka tidak memilih budaya terbaik. Mereka saling menghargai dan memberi kesempatan mengenalkan budaya.');
+              audioService.speak('Jawaban belum tepat, coba lagi ya! Toleransi berarti saling menghargai budaya teman, bukan menertawakan atau meminta mengganti pakaian adatnya.');
 
               // Tombol Coba Lagi
               const retryBtn = feedbackLayer.querySelector('#btn-p13-feedback-retry');
@@ -999,7 +1001,7 @@ function toggleAudioNarration(audioBtn) {
       ? `${currentPage.title}. ${currentPage.bodyParagraphs.join(' ')}`
       : `Festival berlangsung meriah. Teman-teman tertarik pada rumah adat dari tiga daerah. Naya, Rafi, dan Danu merasa bangga. Mereka belajar menghargai budaya teman. Teman diberi kesempatan mengenalkan budayanya. Perbedaan membuat Indonesia indah dan unik.`;
   } else if (currentPage.type === 'content-page-13') {
-    textToRead = `Kuis Cerita 1. Soal satu. Naya, Rafi, dan Danu memiliki budaya berbeda. Sikap mereka adalah ... Pilihan A: Mengabaikan budaya teman. Pilihan B: Memilih budaya yang dianggap paling baik. Pilihan C: Saling menghargai dan mengenalkan budaya masing-masing. Tekan salah satu pilihan jawabanmu.`;
+    textToRead = `Kuis Cerita 1. Soal satu. Hari ini ada hari budaya di sekolah. Rafi memakai pakaian adat Minangkabau. Beberapa teman menertawakan pakaian itu. Sinta berdiri di dekat Rafi. Manakah contoh toleransi yang tepat? Pilihan A: Sinta ikut tertawa agar disukai teman. Pilihan B: Sinta mengajak teman menghargai pakaian adat Rafi. Pilihan C: Sinta meminta Rafi mengganti pakaiannya. Tekan salah satu pilihan jawabanmu.`;
   } else if (currentPage.type === 'content-page-14') {
     textToRead = `Kuis Cerita 1. Soal dua. Di Jawa Barat, kue bulat berisi gula merah disebut klepon. Di Sumatera Barat, namanya onde-onde. Hal ini menunjukkan bahwa ... Pilihan A: Satu hal bisa punya nama berbeda. Itu keragaman budaya yang patut disyukuri. Pilihan B: Salah satu daerah salah dalam menyebut nama kue. Pilihan C: Kue klepon pasti lebih enak daripada onde-onde. Tekan salah satu pilihan jawabanmu.`;
   } else if (currentPage.type === 'content-page-15') {
