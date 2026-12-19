@@ -1877,7 +1877,7 @@ function renderPage23(data) {
           class="p23-quiz-option-btn p23-quiz-option-btn--a"
           data-key="A"
           style="${getCanvaStyle('page23', 'optionA')}"
-          aria-label="Pilihan A: Agar tidak ada yang perlu bekerja"
+          aria-label="Pilihan A: Sinta membantu Rafi mengangkat tong sampah."
           title="Pilih Jawaban A"
         >
           <img src="${assets.optionA}" alt="Pilihan A" class="p23-quiz-option-img" draggable="false" />
@@ -1888,7 +1888,7 @@ function renderPage23(data) {
           class="p23-quiz-option-btn p23-quiz-option-btn--b"
           data-key="B"
           style="${getCanvaStyle('page23', 'optionB')}"
-          aria-label="Pilihan B: Agar sawah tidak ditanami"
+          aria-label="Pilihan B: Sinta hanya menonton dari kejauhan."
           title="Pilih Jawaban B"
         >
           <img src="${assets.optionB}" alt="Pilihan B" class="p23-quiz-option-img" draggable="false" />
@@ -1899,7 +1899,7 @@ function renderPage23(data) {
           class="p23-quiz-option-btn p23-quiz-option-btn--c"
           data-key="C"
           style="${getCanvaStyle('page23', 'optionC')}"
-          aria-label="Pilihan C: Agar proses panen lebih cepat selesai dan dirayakan dengan rasa syukur"
+          aria-label="Pilihan C: Sinta menyuruh Rafi bekerja sendiri."
           title="Pilih Jawaban C"
         >
           <img src="${assets.optionC}" alt="Pilihan C" class="p23-quiz-option-img" draggable="false" />
@@ -1949,7 +1949,7 @@ export function renderP23FeedbackRightHTML(assets) {
     viewClass: 'p23-feedback-modal-view--right',
     viewId: 'p23-feedback-right-view',
     popupImg: assets?.feedbackRight?.popupFull || '/pages/page-23/feedback/page-benar.png',
-    alt: 'Jawaban Benar! Bebie adalah kearifan lokal berupa gotong royong menanam padi.',
+    alt: 'Jawaban Benar! Kamu luar biasa! Sinta membantu Rafi mengangkat tong sampah. Itu contoh kerja sama dan gotong royong. Kerja sama berarti saling membantu.',
     btnClass: 'p23-feedback-btn--continue',
     btnId: 'btn-p23-feedback-continue',
     label: 'Lanjut Cerita',
@@ -1962,7 +1962,7 @@ export function renderP23FeedbackWrongHTML(assets) {
     viewClass: 'p23-feedback-modal-view--wrong',
     viewId: 'p23-feedback-wrong-view',
     popupImg: assets?.feedbackWrong?.popupFull || '/pages/page-23/feedback/page-salah.png',
-    alt: 'Jawaban Belum Tepat! Coba lagi, ya! Ingat tradisi Bebie.',
+    alt: 'Jawaban Belum Tepat! Coba lagi, ya! Menonton atau menyuruh teman bekerja sendiri bukan kerja sama. Ingat tradisi Bebie bekerja bersama, hasilnya lebih cepat. Pikirkan lagi cara membantu Rafi!',
     btnClass: 'p23-feedback-btn--retry',
     btnId: 'btn-p23-feedback-retry',
     label: 'Coba Lagi',

@@ -969,10 +969,10 @@ export const canvaLayouts = {
     // Tanda Ikon Kuis Kanan Atas (tanda-kuis.png)
     tandaKuis:      { x:  6.90, y: 0.32, w: 0.60, h: 0.60, rotate: 0, zIndex: 18 },
 
-    // Pilihan Jawaban Interaktif (PNG Canva)
-    optionA:        { x:  2.09, y: 3.50, w: 3.95, h: 0.79, rotate: 0, zIndex: 12 },
-    optionB:        { x:  2.09, y: 4.04, w: 3.95, h: 0.79, rotate: 0, zIndex: 12 },
-    optionC:        { x:  2.09, y: 4.72, w: 3.95, h: 0.85, rotate: 0, zIndex: 12 },
+    // Pilihan Jawaban Interaktif (PNG Canva — sudah di-crop pas tanpa padding kosong)
+    optionA:        { x:  2.17, y: 3.73, w: 3.73, h: 0.54, rotate: 0, zIndex: 12 },
+    optionB:        { x:  2.17, y: 4.41, w: 3.73, h: 0.54, rotate: 0, zIndex: 12 },
+    optionC:        { x:  2.17, y: 5.11, w: 3.73, h: 0.54, rotate: 0, zIndex: 12 },
 
     // Rumput Bunga Aster Kiri & Kanan Bawah
     rumputBawah:    { x: -0.21, y: 7.08, w: 8.93, h: 0.94, rotate: 0, zIndex: 14 },

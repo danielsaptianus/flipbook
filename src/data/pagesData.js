@@ -893,13 +893,13 @@ export const pagesData = [
     type: 'content-page-23',
     title: 'Kuis Cerita 2',
     subtitle: 'Soal 2',
-    question: 'Masyarakat Muara Enim, Sumatera Selatan, menanam padi bersama-sama dalam tradisi Bebie. Tujuan tradisi ini adalah ...',
+    question: 'Kelas Naya mengadakan kerja bakti di halaman sekolah. Danu menyapu daun-daun yang berserakan. Rafi kesulitan mengangkat tong sampah yang besar. Sinta melihat Rafi kesulitan. Manakah contoh kerja sama yang tepat?',
     options: [
-      { key: 'A', text: 'Agar tidak ada yang perlu bekerja.', isCorrect: false },
-      { key: 'B', text: 'Agar sawah tidak ditanami.', isCorrect: false },
-      { key: 'C', text: 'Agar proses panen lebih cepat selesai dan dirayakan dengan rasa syukur.', isCorrect: true }
+      { key: 'A', text: 'Sinta membantu Rafi mengangkat tong sampah.', isCorrect: true },
+      { key: 'B', text: 'Sinta hanya menonton dari kejauhan.', isCorrect: false },
+      { key: 'C', text: 'Sinta menyuruh Rafi bekerja sendiri.', isCorrect: false }
     ],
-    correctAnswer: 'C',
+    correctAnswer: 'A',
     assets: {
       background: '/pages/page-23/background.png',
       awan: '/pages/page-23/awan.png',

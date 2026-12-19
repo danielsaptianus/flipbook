@@ -760,7 +760,7 @@ function setupInteractions() {
     optionSelector: '.p23-quiz-option-btn',
     feedbackLayerId: '#p23-feedback-layer',
     pageId: 23,
-    defaultCorrectKey: 'C',
+    defaultCorrectKey: 'A',
     preloadUrls: [
       currentPage.assets?.feedbackRight?.popupFull || '/pages/page-23/feedback/page-benar.png',
       currentPage.assets?.feedbackWrong?.popupFull || '/pages/page-23/feedback/page-salah.png'
@@ -769,8 +769,8 @@ function setupInteractions() {
     renderWrong: renderP23FeedbackWrongHTML,
     continueBtnId: '#btn-p23-feedback-continue',
     retryBtnId: '#btn-p23-feedback-retry',
-    rightAudioText: 'Jawaban benar! Kamu luar biasa! Bebie adalah kearifan lokal berupa gotong royong menanam padi. Dengan bekerja bersama, panen lebih cepat selesai.',
-    wrongAudioText: 'Jawaban belum tepat. Coba lagi, ya! Ingat tradisi Bebie. Masyarakat menanam padi bersama-sama agar panen cepat selesai.',
+    rightAudioText: 'Jawaban benar! Kamu luar biasa! Sinta membantu Rafi mengangkat tong sampah. Itu contoh kerja sama dan gotong royong. Kerja sama berarti saling membantu.',
+    wrongAudioText: 'Jawaban belum tepat. Coba lagi, ya! Menonton atau menyuruh teman bekerja sendiri bukan kerja sama. Ingat tradisi Bebie bekerja bersama, hasilnya lebih cepat. Pikirkan lagi cara membantu Rafi!',
     endNoticeText: '🎉 Kuis Cerita 2 selesai! Halaman berikutnya segera hadir.'
   });
 
@@ -1019,7 +1019,7 @@ function toggleAudioNarration(audioBtn) {
   } else if (currentPage.type === 'content-page-22') {
     textToRead = `Kuis Cerita 2. Soal satu. Manakah contoh kerja sama yang dilakukan Sinta, Naya, dan Danu dalam cerita? Pilihan A: Mengerjakan semua tugas sendiri. Pilihan B: Membagi tugas dan saling membantu menyelesaikan panggung. Pilihan C: Meninggalkan teman yang sedang kesulitan. Tekan salah satu pilihan jawabanmu.`;
   } else if (currentPage.type === 'content-page-23') {
-    textToRead = `Kuis Cerita 2. Soal dua. Masyarakat Muara Enim, Sumatera Selatan, menanam padi bersama-sama dalam tradisi Bebie. Tujuan tradisi ini adalah ... Pilihan A: Agar tidak ada yang perlu bekerja. Pilihan B: Agar sawah tidak ditanami. Pilihan C: Agar proses panen lebih cepat selesai dan dirayakan dengan rasa syukur. Tekan salah satu pilihan jawabanmu.`;
+    textToRead = `Kuis Cerita 2. Soal dua. Kelas Naya mengadakan kerja bakti di halaman sekolah. Danu menyapu daun-daun yang berserakan. Rafi kesulitan mengangkat tong sampah yang besar. Sinta melihat Rafi kesulitan. Manakah contoh kerja sama yang tepat? Pilihan A: Sinta membantu Rafi mengangkat tong sampah. Pilihan B: Sinta hanya menonton dari kejauhan. Pilihan C: Sinta menyuruh Rafi bekerja sendiri. Tekan salah satu pilihan jawabanmu.`;
   } else if (currentPage.type === 'content-page-24') {
     textToRead = `Saatnya lanjut! Yuk, lanjut ke cerita berikutnya! Ketuk gambar buku terbuka atau tombol lanjut untuk meneruskan petualangan.`;
   } else if (currentPage.type === 'content-page-25') {
