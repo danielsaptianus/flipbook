@@ -860,10 +860,8 @@ function renderPage11(data) {
       <img src="${assets.bunting}" alt="" class="layer layer-p11-story-bunting layer-p11-story-bunting-right" style="${getCanvaStyle('page11', 'buntingRight1')}" draggable="false" />
       <img src="${assets.bunting}" alt="" class="layer layer-p11-story-bunting layer-p11-story-bunting-right" style="${getCanvaStyle('page11', 'buntingRight2')}" draggable="false" />
 
-      <!-- Layer 11: 3 Karakter Anak (Naya, Rafi, Danu) -->
-      <img src="${assets.charNaya}" alt="Naya" class="layer layer-p11-story-char layer-p11-char-naya" style="${getCanvaStyle('page11', 'charNaya')}" draggable="false" />
-      <img src="${assets.charRafi}" alt="Rafi" class="layer layer-p11-story-char layer-p11-char-rafi" style="${getCanvaStyle('page11', 'charRafi')}" draggable="false" />
-      <img src="${assets.charDanu}" alt="Danu" class="layer layer-p11-story-char layer-p11-char-danu" style="${getCanvaStyle('page11', 'charDanu')}" draggable="false" />
+      <!-- Layer 11: 3 Karakter Anak (Naya, Rafi, Danu berbagi surabi & papeda) -->
+      <img src="${assets.tigaAnak}" alt="Naya, Rafi, dan Danu berbagi makanan tradisional" class="layer layer-p11-story-char layer-p11-tiga-anak" style="${getCanvaStyle('page11', 'tigaAnak')}" draggable="false" />
 
       <!-- Layer 12: Semak & Bunga Bawah Kiri & Kanan -->
       <img src="${assets.rumputBawah}" alt="" class="layer layer-p11-story-rumput-left" style="${getCanvaStyle('page11', 'rumputLeft')}" draggable="false" />

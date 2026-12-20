@@ -994,8 +994,8 @@ function toggleAudioNarration(audioBtn) {
       : `Guru tersenyum dan berkata, "Setiap budaya itu unik." Dan mereka memilih tampil bersama. Naya mengenalkan Rumah Julang Ngapak. Atapnya seperti burung julang yang mengepakkan sayap. Rafi mengenalkan Rumah Gadang yang atapnya bergonjong. Danu mengenalkan Rumah Honai yang bulat dan beratap jerami. Rumah itu hangat di pegunungan Papua yang dingin.`;
   } else if (currentPage.type === 'content-page-11') {
     textToRead = currentPage.bodyParagraphs && currentPage.bodyParagraphs.length > 0
-      ? `${currentPage.title}. ${currentPage.bodyParagraphs.join(' ')}`
-      : `Naya membagikan klepon, "Mangga, cicipi klepon, kue bulat berisi gula merah!" Rafi berseru, "Di kampungku ada kue bulat juga namanya onde-onde minang, lamak bana, enak sekali!" Kue yang mirip punya nama berbeda di tiap daerah. Itu salah satu keragaman budaya yang patut kita syukuri. Indonesia punya banyak suku, bahasa, pakaian, dan makanan. Semuanya membuat Indonesia kaya.`;
+      ? currentPage.bodyParagraphs.join(' ')
+      : `Naya membagikan surabi hangat, "Mangga, cicipi surabi khas Sunda, lezat sekali!" Danu juga membawa papeda, makanan khas Papua yang unik dan gurih. Rafi ikut tersenyum gembira menyambut kebersamaan mereka. Setiap daerah memiliki kuliner khas yang kaya rasa dan cerita. Itulah salah satu keberagaman budaya yang patut kita syukuri. Indonesia kaya akan suku, bahasa, pakaian, dan makanan yang istimewa!`;
   } else if (currentPage.type === 'content-page-12') {
     textToRead = currentPage.bodyParagraphs && currentPage.bodyParagraphs.length > 0
       ? `${currentPage.title}. ${currentPage.bodyParagraphs.join(' ')}`

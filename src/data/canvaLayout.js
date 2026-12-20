@@ -395,7 +395,7 @@ export const canvaLayouts = {
   // ==========================================================
   page11: {
     // Teks Narasi Cerita (teks-cerita.png dari Canva)
-    storyText: { x: 0.58, y: 1.02, w: 6.90, h: 2.37, rotate: 0, zIndex: 15 },
+    storyText: { x: 0.94, y: 1.16, w: 5.90, h: 2.20, rotate: 0, zIndex: 15 },
 
     // Hamparan Rumput Hijau (hamparan.png)
     hamparan: { x: -0.34, y: 4.83, w: 8.34, h: 3.17, rotate: 0, zIndex: 2 },
@@ -427,12 +427,10 @@ export const canvaLayouts = {
     buntingRight1: { x: 6.19, y: 3.16, w: 2.6, h: 0.56, rotate: 0, zIndex: 7 },
     buntingRight2: { x: 5.09, y: 3.53, w: 2.62, h: 0.56, rotate: 0, zIndex: 7 },
 
-    // 3 Karakter Anak (Naya, Rafi, Danu)
-    charNaya: { x: 3.65, y: 5.32, w: 1.44, h: 2.87, rotate: 0, zIndex: 10 },
-    charRafi: { x: 4.78, y: 5.32, w: 1.21, h: 2.83, rotate: 0, zIndex: 10 },
-    charDanu: { x: 5.78, y: 5.04, w: 1.15, h: 3.15, rotate: 0, zIndex: 10 },
+    // 3 Karakter Anak Gabungan (3-anak.png: Naya membawa surabi, Rafi, Danu membawa papeda)
+    tigaAnak: { x: 3.62, y: 5.00, w: 3.37, h: 3.00, rotate: 0, zIndex: 10 },
 
-    // Semak & Bunga Bawah Kiri & Kananll
+    // Semak & Bunga Bawah Kiri & Kanan
     rumputLeft:  { x: -0, y: 6.12, w: 3.83, h: 2.12, rotate: 0, zIndex: 12 },
     rumputRight: { x: 3.65, y: 5.75, w: 4.74, h: 2.63, rotate: 0, flipH: true, zIndex: 9 },
   },

@@ -391,9 +391,8 @@ export const pagesData = [
     type: 'content-page-11',
     title: 'Cerita 1: Berbagi Makanan Tradisional',
     bodyParagraphs: [
-      'Naya membagikan klepon, "Mangga, cicipi klepon, kue bulat berisi gula merah!" Rafi berseru, "Di kampungku ada kue bulat juga namanya onde-onde minang, lamak bana, enak sekali!"',
-      'Kue yang mirip punya nama berbeda di tiap daerah. Itu salah satu keragaman budaya yang patut kita syukuri.',
-      'Indonesia punya banyak suku, bahasa, pakaian, dan makanan. Semuanya membuat Indonesia kaya.'
+      'Naya membagikan surabi hangat, "Mangga, cicipi surabi khas Sunda, lezat sekali!" Danu juga membawa papeda, makanan khas Papua yang unik dan gurih. Rafi ikut tersenyum gembira menyambut kebersamaan mereka.',
+      'Setiap daerah memiliki kuliner khas yang kaya rasa dan cerita. Itulah salah satu keberagaman budaya yang patut kita syukuri. Indonesia kaya akan suku, bahasa, pakaian, dan makanan yang istimewa!'
     ],
     characters: [
       { name: 'Naya', role: 'Siswi' },
@@ -412,9 +411,7 @@ export const pagesData = [
       ranting: '/pages/page-11/ranting.png',
       rumputBawah: '/pages/page-11/rumput-bawah.png',
       storyText: '/pages/page-11/teks-cerita.png',
-      charNaya: '/pages/page-11/naya.png',
-      charRafi: '/pages/page-11/rafi.png',
-      charDanu: '/pages/page-11/danu.png'
+      tigaAnak: '/pages/page-11/3-anak.png'
     },
     controls: [
       { id: 'btn-audio', action: 'audio', icon: '/icons/audio.svg', label: 'Audio' },
