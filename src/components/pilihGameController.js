@@ -64,6 +64,10 @@ export function renderPilihGameHTML(gameData) {
       <!-- 3 Kartu Pilihan Cerita & Game (Game 1, Game 2, Game 3) -->
       ${cardsHTML}
 
+      <!-- Hiasan Dedaunan & Bunga Sudut Kiri & Kanan Bawah -->
+      ${assets.kiriBawah ? `<img src="${assets.kiriBawah}" alt="" class="layer layer-pg-foliage" style="${getCanvaStyle('pilihGame', 'kiriBawah')}" draggable="false" />` : ''}
+      ${assets.kananBawah ? `<img src="${assets.kananBawah}" alt="" class="layer layer-pg-foliage" style="${getCanvaStyle('pilihGame', 'kananBawah')}" draggable="false" />` : ''}
+
       <!-- Navigasi Bawah (Audio, Home, Back ke Halaman 6) -->
       <nav class="floating-nav-dock floating-nav-dock--pilih-game" id="floating-nav-dock" aria-label="Navigasi Pilih Games">
         ${controlsHTML}

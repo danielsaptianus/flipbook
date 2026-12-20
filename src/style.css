@@ -6098,6 +6098,10 @@ body.modal-open #page-stage * {
   filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.22));
 }
 
+.layer-pg-foliage {
+  pointer-events: none;
+}
+
 .pg-card-btn {
   position: absolute;
   padding: 0;

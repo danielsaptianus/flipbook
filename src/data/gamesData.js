@@ -7,7 +7,9 @@ export const gamesData = {
       background: '/games/pilih-game/background.png',
       anakAnak: '/games/pilih-game/anak-anak.png',
       pilihGameBanner: '/games/pilih-game/pilih-game.png',
-      tombolMulai: '/games/pilih-game/tombol-mulai.png'
+      tombolMulai: '/games/pilih-game/tombol-mulai.png',
+      kiriBawah: '/games/pilih-game/kiri-bawah.png',
+      kananBawah: '/games/pilih-game/kanan-bawah.png'
     },
     options: [
       {

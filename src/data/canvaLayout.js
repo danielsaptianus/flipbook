@@ -1614,6 +1614,8 @@ export const canvaLayouts = {
     cardGame1:       { x: 0.72, y: 3.30, w: 6.56, h: 1.44, rotate: 0, zIndex: 14 },
     cardGame2:       { x: 0.72, y: 4.62, w: 6.56, h: 1.32, rotate: 0, zIndex: 14 },
     cardGame3:       { x: 0.72, y: 5.84, w: 6.56, h: 1.42, rotate: 0, zIndex: 14 },
+    kiriBawah:       { x: 0.00, y: 6.61, w: 1.64, h: 1.39, rotate: 0, zIndex: 16 },
+    kananBawah:      { x: 4.49, y: 6.24, w: 3.51, h: 1.76, rotate: 0, zIndex: 16 },
   },
 
   // ==========================================================
