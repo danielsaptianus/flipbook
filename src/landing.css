@@ -577,15 +577,15 @@ a {
    ========================================= */
 .pillars-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 24px;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
 }
 
 .pillar-card {
   background: #ffffff;
   border: 1.5px solid rgba(58, 86, 146, 0.1);
   border-radius: var(--radius-lg);
-  padding: 28px 26px;
+  padding: 26px 22px;
   box-shadow: var(--shadow-card);
   transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
@@ -615,6 +615,10 @@ a {
 
 .pillar-icon--blue {
   background: #dbeafe;
+}
+
+.pillar-icon--purple {
+  background: #ede9fe;
 }
 
 .pillar-card h3 {
@@ -987,7 +991,10 @@ a {
     width: 100%;
   }
 
-  .pillars-grid,
+  .pillars-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
   .stories-grid {
     grid-template-columns: 1fr;
   }
@@ -1016,6 +1023,7 @@ a {
     display: inline-flex;
   }
 
+  .pillars-grid,
   .stories-grid,
   .features-grid,
   .friends-grid {
