@@ -36,28 +36,47 @@ document.addEventListener('DOMContentLoaded', () => {
   const voiceButtons = Array.from(document.querySelectorAll('.friend-voice-btn'));
   let activeVoiceBtn = null;
 
+  const resetVoiceBtnLabel = (btn) => {
+    if (!btn) return;
+    const labelSpan = btn.querySelector('span:last-child');
+    if (labelSpan && btn.dataset.originalLabel) {
+      labelSpan.textContent = btn.dataset.originalLabel;
+    }
+    btn.classList.remove('is-speaking');
+  };
+
   voiceButtons.forEach((btn) => {
+    const labelSpan = btn.querySelector('span:last-child');
+    if (labelSpan) {
+      btn.dataset.originalLabel = labelSpan.textContent;
+    }
+
     btn.addEventListener('click', () => {
       const charKey = btn.dataset.voiceChar;
       const text = btn.dataset.voiceText;
       if (!charKey || !text) return;
 
+      audioService.playClickSound();
+
       if (activeVoiceBtn === btn) {
         audioService.stop();
-        btn.classList.remove('is-speaking');
+        resetVoiceBtnLabel(btn);
         activeVoiceBtn = null;
         return;
       }
 
       if (activeVoiceBtn) {
-        activeVoiceBtn.classList.remove('is-speaking');
+        resetVoiceBtnLabel(activeVoiceBtn);
       }
 
       activeVoiceBtn = btn;
       btn.classList.add('is-speaking');
+      if (labelSpan) {
+        labelSpan.textContent = 'Sedang berbicara...';
+      }
 
       audioService.speakCharacter(charKey, text, () => {
-        btn.classList.remove('is-speaking');
+        resetVoiceBtnLabel(btn);
         if (activeVoiceBtn === btn) {
           activeVoiceBtn = null;
         }
