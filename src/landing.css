@@ -382,6 +382,8 @@ a {
   margin-bottom: 0;
   max-width: 58ch;
   line-height: 1.75;
+  text-align: justify;
+  text-justify: inter-word;
 }
 
 .hero-cta-group {
@@ -714,7 +716,7 @@ a {
   font-size: 0.85rem;
   font-weight: 700;
   color: var(--ink-500);
-  margin-bottom: 20px;
+  margin-bottom: 0;
 }
 
 .story-actions {
