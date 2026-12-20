@@ -4453,6 +4453,15 @@ body {
   pointer-events: none;
 }
 
+.g1-stand-tray.has-three {
+  inset: -14% -6%;
+  gap: 2.5%;
+}
+
+.g1-stand-tray.has-three .g1-placed-chip {
+  width: 32%;
+}
+
 .g1-placed-chip {
   position: relative;
   width: 48%;

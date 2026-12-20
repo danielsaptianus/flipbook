@@ -961,7 +961,7 @@ function toggleAudioNarration(audioBtn) {
   let textToRead = '';
 
   if (activeGameId === 'game-1') {
-    textToRead = `Games 1. Pertunjukan Tiga Stan. Tarik kartu ke stan yang tepat! Pasangkan Rumah Julang Ngapak, Rumah Gadang, Rumah Honai, Klepon, Onde-onde, dan Pakaian khas Papua ke stan Naya dari Jawa Barat, Rafi dari Sumatera Barat, dan Danu dari Papua. Seret kartu atau ketuk kartu lalu ketuk stannya. Setelah semua terpasang, tekan Periksa Jawaban.`;
+    textToRead = `Games 1. Pertunjukan Tiga Stan. Tarik kartu ke stan yang tepat! Pasangkan Rumah Julang Ngapak, Rumah Gadang, Rumah Honai, Surabi, Papeda, dan Pakaian khas Papua ke stan Naya dari Jawa Barat, Rafi dari Sumatera Barat, dan Danu dari Papua. Seret kartu atau ketuk kartu lalu ketuk stannya. Setelah semua terpasang, tekan Periksa Jawaban.`;
   } else if (activeGameId === 'game-2') {
     textToRead = `Games 2. Panggung Gotong Royong. Seperti Bebie: kerja bersama, cepat selesai! Pasangkan kartu bantuan yang tepat untuk Sinta yang kesulitan menggambar atap Joglo, Naya yang papannya belum selesai dihias, dan Danu yang bingung menyusun informasi. Seret kartu atau ketuk kartu lalu ketuk kotak teman yang membutuhkan, lalu tekan Periksa Jawaban.`;
   } else if (activeGameId === 'game-3') {

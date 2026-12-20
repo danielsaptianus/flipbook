@@ -1616,7 +1616,7 @@ export const canvaLayouts = {
 
     // Header Bar Atas (GAMES 1, Pertunjukan Tiga Stan, 3 Bintang & Ikon Game)
     templateAtas:          { x:  0.00, y:  0.10, w: 8.00, h: 0.63, rotate: 0, zIndex: 6 },
-    game1Badge:            { x:  0.10, y:  0.13, w: 1.90, h: 0.60, rotate: 0, zIndex: 8 },
+    game1Badge:            { x:  0.10, y:  0.18, w: 1.90, h: 0.46, rotate: 0, zIndex: 8 },
     pertunjukanTiga:       { x:  2.16, y:  0.13, w: 3.00, h: 0.54, rotate: 0, zIndex: 8 },
     bintang1:              { x:  5.74, y:  0.17, w: 0.46, h: 0.35, rotate: 0, zIndex: 8 },
     bintang2:              { x:  6.26, y:  0.17, w: 0.46, h: 0.35, rotate: 0, zIndex: 8 },
@@ -1630,8 +1630,8 @@ export const canvaLayouts = {
     cardJulang:            { x:  0.08, y:  1.16, w: 2.52, h: 1.64, rotate: 0, zIndex: 16 },
     cardGadang:            { x:  2.74, y:  1.16, w: 2.52, h: 1.64, rotate: 0, zIndex: 16 },
     cardHonai:             { x:  5.36, y:  1.16, w: 2.52, h: 1.64, rotate: 0, zIndex: 16 },
-    cardKlepon:            { x:  0.08, y:  2.72, w: 2.52, h: 1.64, rotate: 0, zIndex: 16 },
-    cardOnde:              { x:  2.74, y:  2.72, w: 2.52, h: 1.64, rotate: 0, zIndex: 16 },
+    cardSurabi:            { x:  0.08, y:  2.72, w: 2.52, h: 1.64, rotate: 0, zIndex: 16 },
+    cardPapeda:            { x:  2.74, y:  2.72, w: 2.52, h: 1.64, rotate: 0, zIndex: 16 },
     cardPapua:             { x:  5.36, y:  2.72, w: 2.52, h: 1.64, rotate: 0, zIndex: 16 },
 
     // 3 Zona Stan Drop Target (NAYA, RAFI, DANU) — mencakup pill "Tarik kartu ke sini" + stan

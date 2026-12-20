@@ -3,14 +3,20 @@ import { getCanvaStyle } from '../data/canvaLayout.js';
 import { audioService } from '../services/audioService.js';
 import { quizService } from '../services/quizService.js';
 
-const MAX_PER_STAND = 2;
+const MAX_PER_STAND = 3;
+
+const STAND_TARGET_COUNT = {
+  naya: 2,
+  rafi: 1,
+  danu: 3
+};
 
 const CARD_META = {
   'julang-ngapak': { label: 'Rumah Julang Ngapak', targetStand: 'naya' },
-  klepon: { label: 'Klepon', targetStand: 'naya' },
+  surabi: { label: 'Surabi', targetStand: 'naya' },
   gadang: { label: 'Rumah Gadang', targetStand: 'rafi' },
-  'onde-onde': { label: 'Onde-onde', targetStand: 'rafi' },
   honai: { label: 'Rumah Honai', targetStand: 'danu' },
+  papeda: { label: 'Papeda', targetStand: 'danu' },
   'pakaian-khas-papua': { label: 'Pakaian khas Papua', targetStand: 'danu' }
 };
 
@@ -20,8 +26,8 @@ const CARD_SLOT_KEYS = [
   'cardJulang',
   'cardGadang',
   'cardHonai',
-  'cardKlepon',
-  'cardOnde',
+  'cardSurabi',
+  'cardPapeda',
   'cardPapua'
 ];
 
@@ -79,8 +85,8 @@ export function renderGame1HTML(gameData) {
     { id: 'julang-ngapak', src: assets.cardJulang, label: 'Rumah Julang Ngapak' },
     { id: 'gadang', src: assets.cardGadang, label: 'Rumah Gadang' },
     { id: 'honai', src: assets.cardHonai, label: 'Rumah Honai' },
-    { id: 'klepon', src: assets.cardKlepon, label: 'Klepon' },
-    { id: 'onde-onde', src: assets.cardOnde, label: 'Onde-onde' },
+    { id: 'surabi', src: assets.cardSurabi, label: 'Surabi' },
+    { id: 'papeda', src: assets.cardPapeda, label: 'Papeda' },
     { id: 'pakaian-khas-papua', src: assets.cardPapua, label: 'Pakaian khas Papua' }
   ]);
 
@@ -316,8 +322,8 @@ export function initGame1Interaction({
       'julang-ngapak': assets.cardJulang,
       gadang: assets.cardGadang,
       honai: assets.cardHonai,
-      klepon: assets.cardKlepon,
-      'onde-onde': assets.cardOnde,
+      surabi: assets.cardSurabi,
+      papeda: assets.cardPapeda,
       'pakaian-khas-papua': assets.cardPapua
     };
     return map[cardId] || '';
@@ -457,7 +463,8 @@ export function initGame1Interaction({
   const checkStandStarReward = (standId) => {
     if (awardedStands.has(standId)) return;
     const cardsInStand = placements[standId] || [];
-    if (cardsInStand.length !== MAX_PER_STAND) return;
+    const expectedCount = STAND_TARGET_COUNT[standId] || 2;
+    if (cardsInStand.length !== expectedCount) return;
     const isStandCompleteAndCorrect = cardsInStand.every(
       (cid) => CARD_META[cid]?.targetStand === standId
     );
@@ -474,7 +481,7 @@ export function initGame1Interaction({
     if (prevStand === standId) return true;
 
     if (placements[standId].length >= MAX_PER_STAND) {
-      showNotice(`Stan ${standId.toUpperCase()} sudah penuh (maksimal 2 kartu).`);
+      showNotice(`Stan ${standId.toUpperCase()} sudah penuh (maksimal ${MAX_PER_STAND} kartu).`);
       return false;
     }
 
@@ -530,6 +537,7 @@ export function initGame1Interaction({
       }
 
       if (!tray) return;
+      tray.classList.toggle('has-three', cardsInStand.length >= 3);
       tray.innerHTML = cardsInStand
         .map((cardId) => {
           const meta = CARD_META[cardId];
@@ -764,7 +772,8 @@ export function initGame1Interaction({
     let correctStands = 0;
 
     STAND_ORDER.forEach((standId) => {
-      let standOk = placements[standId].length === MAX_PER_STAND;
+      const expectedCount = STAND_TARGET_COUNT[standId] || 2;
+      let standOk = placements[standId].length === expectedCount;
       placements[standId].forEach((cardId) => {
         const ok = CARD_META[cardId]?.targetStand === standId;
         validationMap[cardId] = ok;
