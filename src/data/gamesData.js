@@ -1,4 +1,49 @@
 export const gamesData = {
+  'pilih-game': {
+    id: 'pilih-game',
+    title: 'PILIH GAMES & CERITA',
+    subtitle: 'Selesaikan ketiga game untuk menjadi Penjaga Budaya Indonesia!',
+    assets: {
+      background: '/games/pilih-game/background.png',
+      anakAnak: '/games/pilih-game/anak-anak.png',
+      pilihGameBanner: '/games/pilih-game/pilih-game.png',
+      tombolMulai: '/games/pilih-game/tombol-mulai.png'
+    },
+    options: [
+      {
+        groupId: '1',
+        gameId: 'game-1',
+        storyPage: 7,
+        layoutKey: 'cardGame1',
+        cardSrc: '/games/pilih-game/game-1.png',
+        label: 'Game 1: Festival Tiga Stan (Cerita 1: Toleransi)',
+        ariaLabel: 'Mulai Cerita 1 dan Game 1: Festival Tiga Stan (Toleransi)'
+      },
+      {
+        groupId: '2',
+        gameId: 'game-2',
+        storyPage: 16,
+        layoutKey: 'cardGame2',
+        cardSrc: '/games/pilih-game/game-2.png',
+        label: 'Game 2: Panggung Gotong Royong (Cerita 2: Kerja Sama)',
+        ariaLabel: 'Mulai Cerita 2 dan Game 2: Panggung Gotong Royong (Kerja Sama)'
+      },
+      {
+        groupId: '3',
+        gameId: 'game-3',
+        storyPage: 25,
+        layoutKey: 'cardGame3',
+        cardSrc: '/games/pilih-game/game-3.png',
+        label: 'Game 3: Selamatkan Pojok Budaya (Cerita 3: Kepedulian)',
+        ariaLabel: 'Mulai Cerita 3 dan Game 3: Selamatkan Pojok Budaya (Kepedulian)'
+      }
+    ],
+    controls: [
+      { id: 'btn-audio', action: 'audio', icon: '/icons/audio.svg', label: 'Audio Petunjuk Pilih Games' },
+      { id: 'btn-home', action: 'home', icon: '/icons/home.svg', label: 'Beranda' },
+      { id: 'btn-back', action: 'back', icon: '/icons/back.svg', label: 'Kembali ke Halaman 6' }
+    ]
+  },
   'game-1': {
     id: 'game-1',
     title: 'GAMES 1: Pertunjukan Tiga Stan',

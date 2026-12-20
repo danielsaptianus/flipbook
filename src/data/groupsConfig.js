@@ -5,6 +5,7 @@
  */
 
 const INTRO_PAGES = [1, 2, 3, 4, 5, 6];
+const PILIH_GAME_STEP = { type: 'game', id: 'pilih-game' };
 const CLOSING_PAGES = [34, 35, 36, 37, 38, 39];
 
 function pageSteps(nums) {
@@ -27,6 +28,7 @@ export const GROUPS_CONFIG = {
     storyStartPage: 7,
     steps: [
       ...pageSteps(INTRO_PAGES),
+      PILIH_GAME_STEP,
       ...pageSteps([7, 8, 9, 10, 11, 12, 13, 14]),
       { type: 'game', id: 'game-1' },
       ...pageSteps(CLOSING_PAGES)
@@ -45,6 +47,7 @@ export const GROUPS_CONFIG = {
     storyStartPage: 16,
     steps: [
       ...pageSteps(INTRO_PAGES),
+      PILIH_GAME_STEP,
       ...pageSteps([16, 17, 18, 19, 20, 21, 22, 23]),
       { type: 'game', id: 'game-2' },
       ...pageSteps(CLOSING_PAGES)
@@ -63,6 +66,7 @@ export const GROUPS_CONFIG = {
     storyStartPage: 25,
     steps: [
       ...pageSteps(INTRO_PAGES),
+      PILIH_GAME_STEP,
       ...pageSteps([25, 26, 27, 28, 29, 30, 31, 32, 33]),
       { type: 'game', id: 'game-3' },
       ...pageSteps(CLOSING_PAGES)
@@ -80,7 +84,9 @@ export const GROUPS_CONFIG = {
     gameId: 'game-1',
     storyStartPage: 7,
     steps: [
-      ...pageSteps(Array.from({ length: 33 }, (_, i) => i + 1)),
+      ...pageSteps(INTRO_PAGES),
+      PILIH_GAME_STEP,
+      ...pageSteps(Array.from({ length: 27 }, (_, i) => i + 7)),
       { type: 'game', id: 'game-1' },
       { type: 'game', id: 'game-2' },
       { type: 'game', id: 'game-3' },

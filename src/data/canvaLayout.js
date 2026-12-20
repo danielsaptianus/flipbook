@@ -1606,6 +1606,17 @@ export const canvaLayouts = {
   },
 
   // ==========================================================
+  // PILIH GAMES / PILIH CERITA (SETELAH HALAMAN 6)
+  // ==========================================================
+  pilihGame: {
+    anakAnak:        { x: 0.56, y: 0.00, w: 6.88, h: 2.26, rotate: 0, zIndex: 8 },
+    pilihGameBanner: { x: 0.27, y: 1.82, w: 7.46, h: 1.90, rotate: 0, zIndex: 10 },
+    cardGame1:       { x: 0.72, y: 3.30, w: 6.56, h: 1.44, rotate: 0, zIndex: 14 },
+    cardGame2:       { x: 0.72, y: 4.62, w: 6.56, h: 1.32, rotate: 0, zIndex: 14 },
+    cardGame3:       { x: 0.72, y: 5.84, w: 6.56, h: 1.42, rotate: 0, zIndex: 14 },
+  },
+
+  // ==========================================================
   // GAMES 1 (MURNI GAME INTERAKTIF: PERTUNJUKAN TIGA STAN)
   // ==========================================================
   game1: {

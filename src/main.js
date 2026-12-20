@@ -8,6 +8,7 @@ import { getGameById } from './data/gamesData.js';
 import { renderGame1HTML, initGame1Interaction } from './components/game1Controller.js';
 import { renderGame2HTML, initGame2Interaction } from './components/game2Controller.js';
 import { renderGame3HTML, initGame3Interaction } from './components/game3Controller.js';
+import { renderPilihGameHTML, initPilihGameInteraction } from './components/pilihGameController.js';
 import {
   GROUPS_CONFIG,
   GROUP_STORAGE_KEY,
@@ -42,6 +43,11 @@ function navigateToStep(step, direction = 'forward') {
 }
 
 function goNextInGroup() {
+  if (activeGameId === 'pilih-game' && activeGroupId !== 'all') {
+    showTemporaryNotice('🎮 Yuk pilih salah satu cerita dulu dengan menekan tombol ▶!');
+    return;
+  }
+
   if (!activeGameId) {
     const currentPage = pagesData[currentPageIndex];
     if (currentPage?.hasMission && currentPage?.missionId) {
@@ -160,6 +166,13 @@ function openGroupSelectorModal({ canDismiss = true } = {}) {
         <div class="group-modal-footer">
           <button
             type="button"
+            class="group-all-btn"
+            id="btn-open-pilih-game-from-modal"
+          >
+            🗺️ Buka Halaman Pilih Games &amp; Cerita
+          </button>
+          <button
+            type="button"
             class="group-all-btn ${activeGroupId === 'all' ? 'is-active' : ''}"
             data-select-group="all"
           >
@@ -190,6 +203,12 @@ function openGroupSelectorModal({ canDismiss = true } = {}) {
     });
   }
 
+  document.getElementById('btn-open-pilih-game-from-modal')?.addEventListener('click', () => {
+    audioService.playClickSound();
+    closeModal();
+    openGame('pilih-game', 'forward');
+  });
+
   modalRoot.querySelectorAll('[data-select-group]').forEach((btn) => {
     btn.addEventListener('click', () => {
       const chosen = btn.dataset.selectGroup;
@@ -212,7 +231,6 @@ document.addEventListener('DOMContentLoaded', () => {
     storedGroup = null;
   }
 
-  const needsInitialSelection = !urlGroup && !storedGroup;
   activeGroupId = urlGroup || storedGroup || '1';
   if (urlGroup) {
     try {
@@ -229,8 +247,8 @@ document.addEventListener('DOMContentLoaded', () => {
     openGroupSelectorModal({ canDismiss: true });
   });
 
-  // 2. Cek hash awal (#game-X atau #page-X), tetap patuh pada rute kelompok aktif
-  const gameHashMatch = window.location.hash.match(/^#?(game-\d+)$/i);
+  // 2. Cek hash awal (#pilih-game, #game-X, atau #page-X), tetap patuh pada rute kelompok aktif
+  const gameHashMatch = window.location.hash.match(/^#?(pilih-game|game-\d+)$/i);
   if (gameHashMatch && getGameById(gameHashMatch[1].toLowerCase())) {
     const gId = gameHashMatch[1].toLowerCase();
     if (isStepAllowedInGroup(activeGroupId, 'game', gId)) {
@@ -248,11 +266,6 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     }
     renderCurrentPage();
-  }
-
-  // 3. Jika belum ada kelompok dipilih di URL maupun localStorage, tampilkan pop-up pilih kelompok
-  if (needsInitialSelection) {
-    openGroupSelectorModal({ canDismiss: false });
   }
 
   // Keyboard navigation mengikuti rute kelompok aktif
@@ -274,7 +287,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Listen to hash changes (e.g. browser back/forward)
   window.addEventListener('hashchange', () => {
-    const gameMatch = window.location.hash.match(/^#?(game-\d+)$/i);
+    const gameMatch = window.location.hash.match(/^#?(pilih-game|game-\d+)$/i);
     if (gameMatch) {
       const gId = gameMatch[1].toLowerCase();
       if (getGameById(gId) && activeGameId !== gId) {
@@ -346,7 +359,9 @@ function openGame(gameId, direction = '') {
     cleanupAnimation = null;
   }
 
-  if (gameId === 'game-1') {
+  if (gameId === 'pilih-game') {
+    stage.innerHTML = renderPilihGameHTML(gameData);
+  } else if (gameId === 'game-1') {
     stage.innerHTML = renderGame1HTML(gameData);
   } else if (gameId === 'game-2') {
     stage.innerHTML = renderGame2HTML(gameData);
@@ -380,17 +395,16 @@ function openGame(gameId, direction = '') {
 
   const cleanupFloat = initFloatingCursorButtons();
   const cleanupGame =
-    gameId === 'game-1'
-      ? initGame1Interaction({
+    gameId === 'pilih-game'
+      ? initPilihGameInteraction({
           stage,
-          gameData,
-          showNotice: showTemporaryNotice,
-          onNextGame: () => {
-            goNextInGroup();
+          onSelectStory: ({ groupId, storyPage }) => {
+            setActiveGroup(groupId, { resetToStart: false, announce: true });
+            goToPage(storyPage, 'forward');
           }
         })
-      : gameId === 'game-2'
-        ? initGame2Interaction({
+      : gameId === 'game-1'
+        ? initGame1Interaction({
             stage,
             gameData,
             showNotice: showTemporaryNotice,
@@ -398,8 +412,8 @@ function openGame(gameId, direction = '') {
               goNextInGroup();
             }
           })
-        : gameId === 'game-3'
-          ? initGame3Interaction({
+        : gameId === 'game-2'
+          ? initGame2Interaction({
               stage,
               gameData,
               showNotice: showTemporaryNotice,
@@ -407,7 +421,16 @@ function openGame(gameId, direction = '') {
                 goNextInGroup();
               }
             })
-          : null;
+          : gameId === 'game-3'
+            ? initGame3Interaction({
+                stage,
+                gameData,
+                showNotice: showTemporaryNotice,
+                onNextGame: () => {
+                  goNextInGroup();
+                }
+              })
+            : null;
 
   cleanupAnimation = () => {
     if (cleanupFloat) cleanupFloat();
@@ -960,7 +983,9 @@ function toggleAudioNarration(audioBtn) {
   const currentPage = pagesData[currentPageIndex];
   let textToRead = '';
 
-  if (activeGameId === 'game-1') {
+  if (activeGameId === 'pilih-game') {
+    textToRead = `Pilih Games! Selesaikan ketiga game untuk menjadi Penjaga Budaya Indonesia! Pilih Game 1 Festival Tiga Stan untuk Cerita 1 tentang Toleransi, Game 2 Panggung Gotong Royong untuk Cerita 2 tentang Kerja Sama, atau Game 3 Selamatkan Pojok Budaya untuk Cerita 3 tentang Kepedulian. Tekan tombol mulai pada cerita yang ingin kamu baca!`;
+  } else if (activeGameId === 'game-1') {
     textToRead = `Games 1. Pertunjukan Tiga Stan. Tarik kartu ke stan yang tepat! Pasangkan Rumah Julang Ngapak, Rumah Gadang, Rumah Honai, Surabi, Papeda, dan Pakaian khas Papua ke stan Naya dari Jawa Barat, Rafi dari Sumatera Barat, dan Danu dari Papua. Seret kartu atau ketuk kartu lalu ketuk stannya. Setelah semua terpasang, tekan Periksa Jawaban.`;
   } else if (activeGameId === 'game-2') {
     textToRead = `Games 2. Panggung Gotong Royong. Seperti Bebie: kerja bersama, cepat selesai! Pasangkan kartu bantuan yang tepat untuk Sinta yang kesulitan menggambar atap Joglo, Naya yang papannya belum selesai dihias, dan Danu yang bingung menyusun informasi. Seret kartu atau ketuk kartu lalu ketuk kotak teman yang membutuhkan, lalu tekan Periksa Jawaban.`;
