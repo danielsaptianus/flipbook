@@ -1,8 +1,10 @@
+import { audioService } from './services/audioService.js';
+
 // Jika pengguna mengakses langsung dengan hash halaman buku (mis. #page-13),
 // arahkan otomatis ke flipbook.html agar tautan lama tetap bekerja.
 function redirectIfBookHash() {
   const hash = window.location.hash || '';
-  if (/^#page-\d+$/i.test(hash)) {
+  if (/^#page-\d+$/i.test(hash) || /^#(pilih-game|game-\d+)$/i.test(hash)) {
     window.location.replace(`./flipbook.html${hash}`);
   }
 }
@@ -29,6 +31,39 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     });
   }
+
+  // Tombol dengar suara unik masing-masing Sahabat Nusantara (Naya, Rafi, Sinta, Danu)
+  const voiceButtons = Array.from(document.querySelectorAll('.friend-voice-btn'));
+  let activeVoiceBtn = null;
+
+  voiceButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const charKey = btn.dataset.voiceChar;
+      const text = btn.dataset.voiceText;
+      if (!charKey || !text) return;
+
+      if (activeVoiceBtn === btn) {
+        audioService.stop();
+        btn.classList.remove('is-speaking');
+        activeVoiceBtn = null;
+        return;
+      }
+
+      if (activeVoiceBtn) {
+        activeVoiceBtn.classList.remove('is-speaking');
+      }
+
+      activeVoiceBtn = btn;
+      btn.classList.add('is-speaking');
+
+      audioService.speakCharacter(charKey, text, () => {
+        btn.classList.remove('is-speaking');
+        if (activeVoiceBtn === btn) {
+          activeVoiceBtn = null;
+        }
+      });
+    });
+  });
 
   // Smooth scroll reveal animation
   const revealEls = document.querySelectorAll('.reveal');

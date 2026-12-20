@@ -1,8 +1,140 @@
-// Audio Service: Narasi Suara (TTS Bahasa Indonesia) & Sound Effects Web Audio API
+// Audio Service: Narasi Suara Multi-Karakter (TTS Bahasa Indonesia) & Sound Effects Web Audio API
+
+const CHARACTER_VOICE_PROFILES = {
+  narrator: {
+    label: 'Narator',
+    gender: 'female',
+    rate: 0.93,
+    pitch: 1.02,
+    pitchFallback: 1.02
+  },
+  guru: {
+    label: 'Bu Guru',
+    gender: 'female',
+    rate: 0.89,
+    pitch: 0.92,
+    pitchFallback: 0.92
+  },
+  naya: {
+    label: 'Naya',
+    gender: 'female',
+    rate: 1.04,
+    pitch: 1.38,
+    pitchFallback: 1.38
+  },
+  sinta: {
+    label: 'Sinta',
+    gender: 'female',
+    rate: 0.91,
+    pitch: 1.18,
+    pitchFallback: 1.18
+  },
+  rafi: {
+    label: 'Rafi',
+    gender: 'male',
+    rate: 1.04,
+    pitch: 1.12,
+    pitchFallback: 0.83
+  },
+  danu: {
+    label: 'Danu',
+    gender: 'male',
+    rate: 0.89,
+    pitch: 0.92,
+    pitchFallback: 0.70
+  }
+};
+
+function normalizeCharacterKey(raw) {
+  if (!raw) return 'narrator';
+  const k = String(raw).trim().toLowerCase();
+  if (k.includes('naya')) return 'naya';
+  if (k.includes('rafi')) return 'rafi';
+  if (k.includes('sinta')) return 'sinta';
+  if (k.includes('danu')) return 'danu';
+  if (k.includes('guru')) return 'guru';
+  return CHARACTER_VOICE_PROFILES[k] ? k : 'narrator';
+}
+
+function detectSpeakerFromContext(contextText, lastSpeaker) {
+  const snippet = (contextText || '').slice(-140);
+  const regex = /\b(Bu\s+Guru|Ibu\s+Guru|Guru|Naya|Rafi|Sinta|Danu)\b/gi;
+  let match;
+  let lastFound = null;
+  while ((match = regex.exec(snippet)) !== null) {
+    lastFound = normalizeCharacterKey(match[1]);
+  }
+  if (lastFound) return lastFound;
+
+  // Jika memakai kata ganti "Ia" / "Dia" setelah kalimat sebelumnya menyebut nama tokoh
+  if (/\b(Ia|Dia)\b/i.test(snippet) && lastSpeaker && lastSpeaker !== 'narrator') {
+    return lastSpeaker;
+  }
+
+  return lastSpeaker || 'narrator';
+}
+
+/**
+ * Memecah teks cerita menjadi segmen Narator dan Dialog tokoh (Naya, Rafi, Sinta, Danu, Bu Guru)
+ * sehingga setiap ucapan dalam tanda kutip dibacakan dengan suara karakter masing-masing.
+ */
+function parseDialogueSegments(text) {
+  const normalized = String(text || '').replace(/[“”]/g, '"').trim();
+  if (!normalized) return [];
+
+  // Jika tidak ada tanda kutip dialog, langsung bacakan dengan Narator
+  if (!normalized.includes('"')) {
+    return [{ character: 'narrator', text: normalized }];
+  }
+
+  const segments = [];
+  const quoteRegex = /"([^"]+)"/g;
+  let lastIndex = 0;
+  let lastSpeaker = 'narrator';
+  let match;
+
+  while ((match = quoteRegex.exec(normalized)) !== null) {
+    const beforeQuote = normalized.slice(lastIndex, match.index);
+    const beforeTrimmed = beforeQuote.trim();
+    if (beforeTrimmed) {
+      segments.push({ character: 'narrator', text: beforeTrimmed });
+    }
+
+    // Deteksi pembicara dari konteks sebelum tanda kutip
+    let speaker = detectSpeakerFromContext(beforeQuote, lastSpeaker);
+
+    // Cek juga konteks singkat tepat sesudah kutip (misal: "...", kata Naya.)
+    const afterStart = match.index + match[0].length;
+    const afterPeek = normalized.slice(afterStart, afterStart + 45);
+    if (speaker === 'narrator' || !beforeTrimmed) {
+      const afterMatch = afterPeek.match(/^[\s,]*(?:kata|ujar|seru|tanya|jawab|ucap)\s+(Bu\s+Guru|Guru|Naya|Rafi|Sinta|Danu)\b/i);
+      if (afterMatch) {
+        speaker = normalizeCharacterKey(afterMatch[1]);
+      }
+    }
+
+    const spokenText = match[1].trim();
+    if (spokenText) {
+      segments.push({ character: speaker, text: spokenText });
+      if (speaker !== 'narrator') {
+        lastSpeaker = speaker;
+      }
+    }
+
+    lastIndex = afterStart;
+  }
+
+  const trailing = normalized.slice(lastIndex).trim();
+  if (trailing) {
+    segments.push({ character: 'narrator', text: trailing });
+  }
+
+  return segments.length > 0 ? segments : [{ character: 'narrator', text: normalized }];
+}
 
 class AudioService {
   constructor() {
-    this.synth = window.speechSynthesis;
+    this.synth = typeof window !== 'undefined' ? window.speechSynthesis : null;
     this.currentUtterance = null;
     this.isPlaying = false;
     this.isMuted = false;
@@ -10,6 +142,9 @@ class AudioService {
     this.audioCtx = null;
     this.onStateChangeCallbacks = [];
     this.selectedVoice = null;
+    this.femaleVoice = null;
+    this.maleVoice = null;
+    this.speechSessionId = 0;
 
     this.initVoices();
   }
@@ -17,15 +152,50 @@ class AudioService {
   initVoices() {
     if (!this.synth) return;
     const loadVoices = () => {
-      const voices = this.synth.getVoices();
-      // Cari suara bahasa Indonesia
-      this.selectedVoice = voices.find(v => v.lang.startsWith('id') || v.lang.includes('ID')) || voices[0];
+      const voices = this.synth.getVoices() || [];
+      const idVoices = voices.filter(
+        (v) => (v.lang && v.lang.toLowerCase().startsWith('id')) || /indonesia/i.test(v.name || '')
+      );
+
+      const pool = idVoices.length > 0 ? idVoices : voices;
+      if (pool.length === 0) return;
+
+      const malePattern = /\b(ardi|andika|budi|dika|male|pria|laki)\b/i;
+      const femalePattern = /\b(gadis|damayanti|siti|ayu|female|wanita|perempuan)\b/i;
+
+      this.femaleVoice =
+        pool.find((v) => femalePattern.test(v.name || '')) ||
+        pool.find((v) => /google/i.test(v.name || '') && !malePattern.test(v.name || '')) ||
+        pool.find((v) => !malePattern.test(v.name || '')) ||
+        pool[0];
+
+      this.maleVoice = pool.find((v) => malePattern.test(v.name || '')) || null;
+      this.selectedVoice = this.femaleVoice || pool[0];
     };
 
     loadVoices();
     if (this.synth.onvoiceschanged !== undefined) {
       this.synth.onvoiceschanged = loadVoices;
     }
+  }
+
+  resolveVoiceConfig(characterKey) {
+    const key = normalizeCharacterKey(characterKey);
+    const profile = CHARACTER_VOICE_PROFILES[key] || CHARACTER_VOICE_PROFILES.narrator;
+
+    if (profile.gender === 'male' && this.maleVoice) {
+      return {
+        voice: this.maleVoice,
+        rate: profile.rate,
+        pitch: profile.pitch
+      };
+    }
+
+    return {
+      voice: this.femaleVoice || this.selectedVoice,
+      rate: profile.rate,
+      pitch: profile.pitchFallback ?? profile.pitch
+    };
   }
 
   getAudioContext() {
@@ -41,42 +211,91 @@ class AudioService {
     return this.audioCtx;
   }
 
-  // --- TTS NARRATION ---
-  speak(text, onEnd) {
-    if (this.isMuted || !this.synth) return;
+  // --- TTS NARRATION (MULTI-KARAKTER) ---
+  speakCharacter(character, text, onEnd) {
+    this.speak(text, onEnd, { character, parseDialogues: false });
+  }
+
+  speak(text, onEnd, options = {}) {
+    if (this.isMuted || !this.synth) {
+      if (onEnd) onEnd();
+      return;
+    }
 
     this.stop();
 
-    if (!text || text.trim() === '') return;
-
-    this.currentUtterance = new SpeechSynthesisUtterance(text);
-    this.currentUtterance.lang = 'id-ID';
-    this.currentUtterance.rate = 0.92; // Sedikit lebih santai untuk siswa SD
-    this.currentUtterance.pitch = 1.05;
-
-    if (this.selectedVoice) {
-      this.currentUtterance.voice = this.selectedVoice;
+    if (!text || String(text).trim() === '') {
+      if (onEnd) onEnd();
+      return;
     }
 
-    this.currentUtterance.onstart = () => {
-      this.isPlaying = true;
-      this.notifyState();
-    };
+    // Pastikan daftar suara sudah dimuat jika browser memuatnya terlambat
+    if (!this.selectedVoice) {
+      this.initVoices();
+    }
 
-    this.currentUtterance.onend = () => {
-      this.isPlaying = false;
-      this.currentUtterance = null;
-      this.notifyState();
+    const forcedCharacter = options?.character ? normalizeCharacterKey(options.character) : null;
+    const shouldParse = options?.parseDialogues !== false && !forcedCharacter;
+
+    const segments = shouldParse
+      ? parseDialogueSegments(text)
+      : [{ character: forcedCharacter || 'narrator', text: String(text).trim() }];
+
+    if (segments.length === 0) {
       if (onEnd) onEnd();
+      return;
+    }
+
+    const sessionId = ++this.speechSessionId;
+    this.isPlaying = true;
+    this.notifyState();
+
+    const speakNext = (index) => {
+      if (sessionId !== this.speechSessionId) return;
+
+      if (index >= segments.length) {
+        this.isPlaying = false;
+        this.currentUtterance = null;
+        this.notifyState();
+        if (onEnd) onEnd();
+        return;
+      }
+
+      const seg = segments[index];
+      const utterance = new SpeechSynthesisUtterance(seg.text);
+      const voiceCfg = this.resolveVoiceConfig(seg.character);
+
+      utterance.lang = 'id-ID';
+      utterance.rate = voiceCfg.rate;
+      utterance.pitch = voiceCfg.pitch;
+      if (voiceCfg.voice) {
+        utterance.voice = voiceCfg.voice;
+      }
+
+      utterance.onstart = () => {
+        if (sessionId !== this.speechSessionId) return;
+        this.isPlaying = true;
+        this.notifyState();
+      };
+
+      utterance.onend = () => {
+        if (sessionId !== this.speechSessionId) return;
+        speakNext(index + 1);
+      };
+
+      utterance.onerror = () => {
+        if (sessionId !== this.speechSessionId) return;
+        this.isPlaying = false;
+        this.currentUtterance = null;
+        this.notifyState();
+        if (onEnd) onEnd();
+      };
+
+      this.currentUtterance = utterance;
+      this.synth.speak(utterance);
     };
 
-    this.currentUtterance.onerror = () => {
-      this.isPlaying = false;
-      this.currentUtterance = null;
-      this.notifyState();
-    };
-
-    this.synth.speak(this.currentUtterance);
+    speakNext(0);
   }
 
   pause() {
@@ -96,6 +315,7 @@ class AudioService {
   }
 
   stop() {
+    this.speechSessionId += 1;
     if (this.synth) {
       this.synth.cancel();
       this.isPlaying = false;
@@ -123,11 +343,13 @@ class AudioService {
   }
 
   notifyState() {
-    this.onStateChangeCallbacks.forEach(cb => cb({
-      isPlaying: this.isPlaying,
-      isMuted: this.isMuted,
-      sfxMuted: this.sfxMuted
-    }));
+    this.onStateChangeCallbacks.forEach((cb) =>
+      cb({
+        isPlaying: this.isPlaying,
+        isMuted: this.isMuted,
+        sfxMuted: this.sfxMuted
+      })
+    );
   }
 
   // --- SYNTHESIZED SOUND EFFECTS ---
@@ -137,7 +359,6 @@ class AudioService {
       const ctx = this.getAudioContext();
       if (!ctx) return;
 
-      // Realistic paper flutter / whoosh using white noise buffer + filter sweep
       const bufferSize = ctx.sampleRate * 0.18;
       const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
       const output = buffer.getChannelData(0);
@@ -175,7 +396,7 @@ class AudioService {
       const ctx = this.getAudioContext();
       if (!ctx) return;
 
-      const notes = [523.25, 659.25, 783.99, 1046.50]; // C5, E5, G5, C6 (cheerful chime)
+      const notes = [523.25, 659.25, 783.99, 1046.5];
       notes.forEach((freq, index) => {
         const osc = ctx.createOscillator();
         const gain = ctx.createGain();
@@ -203,7 +424,6 @@ class AudioService {
       const ctx = this.getAudioContext();
       if (!ctx) return;
 
-      // Efek suara salah dua nada turun yang jelas dan ramah anak (setara kejelasan "twing" benar)
       const now = ctx.currentTime;
       const steps = [
         { startFreq: 392.0, endFreq: 349.23, offset: 0.0, duration: 0.22, gain: 0.24 },

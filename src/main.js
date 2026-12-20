@@ -927,22 +927,24 @@ function setupInteractions() {
     });
   }
 
-  // Interactive Characters on Page 25 (Warisan yang Harus Dijaga)
-  const p25Chars = stage.querySelectorAll('.layer-p25-char');
-  if (p25Chars.length > 0) {
+  // Interactive Characters (Halaman 6, 7, 16, 25) — masing-masing karakter punya suara sendiri!
+  const interactiveChars = stage.querySelectorAll('[data-char]');
+  if (interactiveChars.length > 0) {
     const greetings = {
-      Naya: 'Halo, aku Naya dari Jawa Barat!',
-      Rafi: 'Halo, aku Rafi dari Sumatera Barat!',
-      Sinta: 'Halo, aku Sinta dari Jawa Tengah!',
-      Danu: 'Halo, aku Danu dari Papua!'
+      Naya: 'Mangga! Halo, aku Naya dari Jawa Barat! Hayu kita mengenal budaya Indonesia!',
+      Rafi: 'Rancak bana! Halo, aku Rafi dari Sumatera Barat!',
+      Sinta: 'Sugeng rawuh! Halo, aku Sinta dari Jawa Tengah! Monggo kita belajar bersama!',
+      Danu: 'Wa, wa, wa! Halo, aku Danu dari Papua!'
     };
-    p25Chars.forEach((charEl) => {
+    interactiveChars.forEach((charEl) => {
+      charEl.style.pointerEvents = 'auto';
+      charEl.style.cursor = 'pointer';
       charEl.addEventListener('click', (e) => {
         e.stopPropagation();
         const name = charEl.dataset.char;
         const msg = greetings[name] || `Halo, aku ${name}!`;
         showTemporaryNotice(`👋 ${msg}`);
-        audioService.speak(msg);
+        audioService.speakCharacter(name, msg);
       });
     });
   }

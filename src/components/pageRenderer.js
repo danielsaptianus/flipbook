@@ -567,10 +567,10 @@ function renderPage06(data) {
       <h1 class="sr-only">${title}</h1>
 
       <!-- Layer 11: 4 Karakter Sahabat Nusantara -->
-      <img src="${assets.charNaya}" alt="Naya (Jawa Barat)" class="layer layer-p6-char layer-p6-char-naya" style="${getCanvaStyle('page06', 'charNaya')}" draggable="false" />
-      <img src="${assets.charRafi}" alt="Rafi (Sumatera Barat)" class="layer layer-p6-char layer-p6-char-rafi" style="${getCanvaStyle('page06', 'charRafi')}" draggable="false" />
-      <img src="${assets.charSinta}" alt="Sinta (Jawa tengah)" class="layer layer-p6-char layer-p6-char-sinta" style="${getCanvaStyle('page06', 'charSinta')}" draggable="false" />
-      <img src="${assets.charDanu}" alt="Danu (Papua)" class="layer layer-p6-char layer-p6-char-danu" style="${getCanvaStyle('page06', 'charDanu')}" draggable="false" />
+      <img src="${assets.charNaya}" alt="Naya (Jawa Barat)" class="layer layer-p6-char layer-p6-char-naya" data-char="Naya" style="${getCanvaStyle('page06', 'charNaya')}" draggable="false" />
+      <img src="${assets.charRafi}" alt="Rafi (Sumatera Barat)" class="layer layer-p6-char layer-p6-char-rafi" data-char="Rafi" style="${getCanvaStyle('page06', 'charRafi')}" draggable="false" />
+      <img src="${assets.charSinta}" alt="Sinta (Jawa tengah)" class="layer layer-p6-char layer-p6-char-sinta" data-char="Sinta" style="${getCanvaStyle('page06', 'charSinta')}" draggable="false" />
+      <img src="${assets.charDanu}" alt="Danu (Papua)" class="layer layer-p6-char layer-p6-char-danu" data-char="Danu" style="${getCanvaStyle('page06', 'charDanu')}" draggable="false" />
 
       <!-- Layer 12: Rumput Daun Depan Bawah -->
       <img src="${assets.grass}" alt="" class="layer layer-p6-grass" style="${getCanvaStyle('page06', 'grass')}" draggable="false" />
@@ -645,9 +645,9 @@ function renderPage07(data) {
       <h1 class="sr-only">${title} (${subtitle})</h1>
 
       <!-- Layer 14: 3 Karakter Anak Nusantara -->
-      <img src="${assets.charRafi}" alt="Rafi (Sumatera Barat)" class="layer layer-p7-char layer-p7-char-rafi" style="${getCanvaStyle('page07', 'charRafi')}" draggable="false" />
-      <img src="${assets.charNaya}" alt="Naya (Jawa Barat)" class="layer layer-p7-char layer-p7-char-naya" style="${getCanvaStyle('page07', 'charNaya')}" draggable="false" />
-      <img src="${assets.charDanu}" alt="Danu (Papua)" class="layer layer-p7-char layer-p7-char-danu" style="${getCanvaStyle('page07', 'charDanu')}" draggable="false" />
+      <img src="${assets.charRafi}" alt="Rafi (Sumatera Barat)" class="layer layer-p7-char layer-p7-char-rafi" data-char="Rafi" style="${getCanvaStyle('page07', 'charRafi')}" draggable="false" />
+      <img src="${assets.charNaya}" alt="Naya (Jawa Barat)" class="layer layer-p7-char layer-p7-char-naya" data-char="Naya" style="${getCanvaStyle('page07', 'charNaya')}" draggable="false" />
+      <img src="${assets.charDanu}" alt="Danu (Papua)" class="layer layer-p7-char layer-p7-char-danu" data-char="Danu" style="${getCanvaStyle('page07', 'charDanu')}" draggable="false" />
 
       <!-- Layer 15: 3 Lencana Nama Karakter (Gambar Lengkap Termasuk Teks Nama) -->
       <img src="${assets.nameBadgeRafi}" alt="${characters[0].name} ${characters[0].origin}" class="layer layer-p7-name-badge layer-p7-name-rafi" style="${getCanvaStyle('page07', 'nameRafi')}" draggable="false" />
@@ -1338,9 +1338,9 @@ function renderPage16(data) {
       <img src="${assets.seruling}" alt="Seruling Tradisional" class="layer layer-p16-seruling" style="${getCanvaStyle('page16', 'seruling')}" draggable="false" />
 
       <!-- Layer 11: 3 Karakter Sahabat Nusantara (Sinta, Naya, Danu) -->
-      <img src="${assets.charSinta}" alt="${characters[0].name} (${characters[0].origin})" class="layer layer-p16-char layer-p16-char-sinta" style="${getCanvaStyle('page16', 'charSinta')}" draggable="false" />
-      <img src="${assets.charNaya}" alt="${characters[1].name} (${characters[1].origin})" class="layer layer-p16-char layer-p16-char-naya" style="${getCanvaStyle('page16', 'charNaya')}" draggable="false" />
-      <img src="${assets.charDanu}" alt="${characters[2].name} (${characters[2].origin})" class="layer layer-p16-char layer-p16-char-danu" style="${getCanvaStyle('page16', 'charDanu')}" draggable="false" />
+      <img src="${assets.charSinta}" alt="${characters[0].name} (${characters[0].origin})" class="layer layer-p16-char layer-p16-char-sinta" data-char="Sinta" style="${getCanvaStyle('page16', 'charSinta')}" draggable="false" />
+      <img src="${assets.charNaya}" alt="${characters[1].name} (${characters[1].origin})" class="layer layer-p16-char layer-p16-char-naya" data-char="Naya" style="${getCanvaStyle('page16', 'charNaya')}" draggable="false" />
+      <img src="${assets.charDanu}" alt="${characters[2].name} (${characters[2].origin})" class="layer layer-p16-char layer-p16-char-danu" data-char="Danu" style="${getCanvaStyle('page16', 'charDanu')}" draggable="false" />
 
       <!-- Layer 11B: Label Nama Karakter Terpisah (Sinta, Naya, Danu) -->
       <img src="${assets.namaSinta}" alt="" class="layer layer-p16-name layer-p16-name-sinta" style="${getCanvaStyle('page16', 'namaSinta')}" draggable="false" />
