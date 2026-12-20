@@ -965,8 +965,8 @@ a {
    PROFIL PENULIS SECTION
    ========================================= */
 .section-author {
-  padding-top: 16px;
-  padding-bottom: clamp(56px, 7vw, 84px);
+  padding-top: clamp(56px, 7vw, 84px);
+  padding-bottom: clamp(40px, 5vw, 60px);
 }
 
 .author-card {
