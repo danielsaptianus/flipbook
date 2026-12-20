@@ -120,21 +120,44 @@ export const gamesData = {
     title: 'GAMES 3: Selamatkan Pojok Budaya',
     subtitle: 'Geser kartu ke Pojok Budaya atau ke Budaya Terlupakan!',
     prevGame: 'game-2',
-    // Daftar kartu Game 3 (kartu 3-7 dapat langsung ditambahkan ke array ini begitu aset PNG tersedia)
+    // Daftar lengkap 6 kartu Game 3: Selamatkan Pojok Budaya (4 Pojok Budaya + 2 Budaya Terlupakan)
     cards: [
       {
         id: 'kartu-1',
-        label: 'Mengabaikan alat musik tradisional',
+        label: 'Mengenalkan pakaian adat kepada teman',
         src: '/games/game-3/kartu-layer-1.png',
-        targetZone: 'terlupakan'
+        targetZone: 'pojok-budaya'
       },
       {
         id: 'kartu-2',
-        label: 'Bercerita tentang rendang dan rempahnya',
+        label: 'Membiarkan budaya tidak dikenal',
         src: '/games/game-3/kartu-layer-2.png',
+        targetZone: 'terlupakan'
+      },
+      {
+        id: 'kartu-3',
+        label: 'Mementaskan tarian daerah bersama teman',
+        src: '/games/game-3/kartu-layer-3.png',
+        targetZone: 'pojok-budaya'
+      },
+      {
+        id: 'kartu-4',
+        label: 'Mempelajari lagu dan musik daerah',
+        src: '/games/game-3/kartu-layer-4.png',
+        targetZone: 'pojok-budaya'
+      },
+      {
+        id: 'kartu-5',
+        label: 'Mengabaikan alat musik tradisional',
+        src: '/games/game-3/kartu-layer-5.png',
+        targetZone: 'terlupakan'
+      },
+      {
+        id: 'kartu-6',
+        label: 'Bercerita tentang rendang dan rempahnya',
+        src: '/games/game-3/kartu-layer-6.png',
         targetZone: 'pojok-budaya'
       }
-      // Kartu 3-7 menyusul: cukup tambahkan { id: 'kartu-3', label: '...', src: '/games/game-3/kartu-layer-3.png', targetZone: 'pojok-budaya' | 'terlupakan' }
     ],
     assets: {
       background: '/games/game-3/background.png',

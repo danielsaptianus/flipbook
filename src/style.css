@@ -5080,6 +5080,12 @@ body {
   width: 46%;
 }
 
+.g3-zone-cards--terlupakan[data-count="3"] .g3-placed-card,
+.g3-zone-cards--terlupakan[data-count="4"] .g3-placed-card {
+  width: 30%;
+  max-height: 46%;
+}
+
 .g3-placed-card img {
   width: 100%;
   height: auto;
