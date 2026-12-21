@@ -4697,6 +4697,11 @@ body {
   pointer-events: none;
 }
 
+.layer-g2-stage-art,
+.layer-g2-stage-tumpeng {
+  object-fit: contain;
+}
+
 .layer-g2-stage-art {
   pointer-events: none;
   opacity: 0.72;

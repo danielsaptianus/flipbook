@@ -1440,16 +1440,16 @@ export const canvaLayouts = {
     awanRight:       { x:  5.81, y:  0.02, w: 2.60, h: 1.02, rotate: 0, zIndex: 2 },
 
     // Hamparan Padang Rumput Hijau
-    hamparanRumput:  { x: -0.29, y:  5.20, w: 8.57, h: 2.96, rotate: 0, zIndex: 4 },
+    hamparanRumput:  { x: -0.04, y:  5.28, w: 8.09, h: 3.84, rotate: 0, zIndex: 4 },
 
     // Sekolah, Pohon, Rumah Adat, Jalan Batu & Papan Kayu Latar
-    sekolah:         { x: -0.92, y:  3.30, w: 3.60, h: 2.31, rotate: 0, zIndex: 5 },
-    pohonRight:      { x:  6.75, y:  2.11, w: 2.50, h: 2.96, rotate: 0, zIndex: 5 },
+    sekolah:         { x: -0.92, y:  3.24, w: 3.68, h: 2.35, rotate: 0, zIndex: 5 },
+    pohonRight:      { x:  6.77, y:  2.12, w: 2.47, h: 2.92, rotate: 0, zIndex: 5 },
     honai:           { x:  6.50, y:  4.25, w: 1.50, h: 1.19, rotate: 0, zIndex: 6 },
     pohonLeft:       { x: -1.18, y:  2.78, w: 2.40, h: 2.85, rotate: 0, zIndex: 7 },
     julangNgapak:    { x:  7.02, y:  4.32, w: 1.80, h: 1.57, rotate: 0, zIndex: 7 },
     rumputRight:     { x:  7.39, y:  5.30, w: 1.08, h: 0.57, rotate: 0, zIndex: 8 },
-    jalanBatu:       { x:  5.55, y:  5.58, w: 2.45, h: 2.83, rotate: 0, zIndex: 9 },
+    jalanBatu:       { x:  4.98, y:  5.86, w: 2.45, h: 2.83, rotate: 0, zIndex: 9 },
     sing:            { x:  5.72, y:  5.18, w: 1.25, h: 1.82, rotate: 0, zIndex: 10 },
 
     // Pagar Kayu & Batu Kiri & Kanan Bawah
@@ -1479,7 +1479,7 @@ export const canvaLayouts = {
     pohonLeft:       { x: -1.18, y:  2.78, w: 2.40, h: 2.85, rotate: 0, zIndex: 7 },
     julangNgapak:    { x:  7.02, y:  4.32, w: 1.80, h: 1.57, rotate: 0, zIndex: 7 },
     rumputRight:     { x:  7.39, y:  5.30, w: 1.08, h: 0.57, rotate: 0, zIndex: 8 },
-    jalanBatu:       { x:  5.35, y:  5.65, w: 2.45, h: 2.83, rotate: 0, zIndex: 9 },
+    jalanBatu:       { x:  4.98, y:  5.86, w: 2.45, h: 2.83, rotate: 0, zIndex: 9 },
     sing:            { x:  5.02, y:  5.15, w: 1.32, h: 1.92, rotate: 0, zIndex: 10 },
     pagarLeft:       { x: -0.21, y:  6.48, w: 2.98, h: 1.75, rotate: 0, zIndex: 15 },
     pagarRight:      { x:  5.15, y:  6.42, w: 2.92, h: 1.71, rotate: 0, zIndex: 15 },
@@ -1582,21 +1582,21 @@ export const canvaLayouts = {
     awan8:            { x:  6.52, y:  1.86, w: 2.20, h: 0.86, rotate: 0, zIndex: 2 },
 
     // Bukit Kuning, Jalan Setapak & Kolam Air
-    jalanSetapak:     { x:  0.00, y:  5.50, w: 8.00, h: 2.54, rotate: 0, zIndex: 5 },
-    air:              { x:  1.48, y:  6.78, w: 2.33, h: 0.82, rotate: 0, zIndex: 7 },
+    jalanSetapak:     { x:  -0.11, y:  5.89, w: 8.00, h: 2.63, rotate: 0, zIndex: 5 },
+    air:              { x:  1.57, y:  6.8, w: 2.33, h: 0.82, rotate: 0, zIndex: 7 },
 
     // Pohon Kiri, Rumah Julang Ngapak Kanan & Pohon Kanan
-    pohonKiri:        { x: -0.02, y:  2.58, w: 2.24, h: 3.99, rotate: 0, zIndex: 8 },
-    julangNgapak:     { x:  6.26, y:  4.54, w: 1.78, h: 2.18, rotate: 0, zIndex: 7 },
-    pohonKanan:       { x:  5.32, y:  2.64, w: 3.57, h: 3.74, rotate: 0, zIndex: 8 },
+    pohonKiri:        { x: -0.02, y:  2.52, w: 2.24, h: 3.99, rotate: 0, zIndex: 8 },
+    julangNgapak:     { x:  6.3, y:  4.5, w: 1.63, h: 2, rotate: 0, zIndex: 7 },
+    pohonKanan:       { x:  5.96, y:  2.64, w: 3.57, h: 3.74, rotate: 0, zIndex: 8 },
 
     // Semak Bunga Bawah Kiri & Kanan
-    bungaBawahLeft:   { x: -0.18, y:  5.74, w: 2.70, h: 2.34, rotate: 0, flipH: true, zIndex: 10 },
-    bungaBawahRight:  { x:  5.30, y:  5.56, w: 2.86, h: 2.48, rotate: 0, zIndex: 10 },
+    bungaBawahLeft:   { x: -0.03, y:  5.72, w: 2.25, h: 2.5, rotate: 0, flipH: true, zIndex: 10 },
+    bungaBawahRight:  { x:  5.54, y:  5.5, w: 2.88, h: 2.5, rotate: 0, zIndex: 10 },
 
     // Alat Musik Tradisional (Kiri) & Bunga Rafflesia (Kanan)
-    alatMusikLainnya: { x:  1.88, y:  6.14, w: 1.19, h: 0.59, rotate: 0, zIndex: 11 },
-    gendang:          { x:  0.78, y:  5.69, w: 1.52, h: 1.34, rotate: 0, zIndex: 12 },
+    alatMusikLainnya: { x:  1.9, y:  6.16, w: 1.19, h: 0.59, rotate: 0, zIndex: 11 },
+    gendang:          { x:  0.71, y:  5.69, w: 1.52, h: 1.34, rotate: 0, zIndex: 12 },
     bungaAngrek:      { x:  5.96, y:  5.97, w: 1.66, h: 1.06, rotate: 0, zIndex: 12 },
 
     // Burung Cenderawasih & Teks Penutup 3D Kayu
@@ -1704,10 +1704,10 @@ export const canvaLayouts = {
 
     // Panggung & 4 Hiasan Budaya di Atas Panggung
     panggung:         { x:  0.50, y:  1.39, w: 4.46, h: 2.60, rotate: 0, zIndex: 5 },
-    stageJoglo:       { x:  1.36, y:  1.88, w: 1.25, h: 0.88, rotate: 0, zIndex: 6 },
-    stageJulang:      { x:  3.16, y:  1.86, w: 1.25, h: 0.88, rotate: 0, zIndex: 6 },
-    stageHonai:       { x:  0.98, y:  2.62, w: 0.86, h: 0.74, rotate: 0, zIndex: 7 },
-    stageTumpeng:     { x:  2.37, y:  2.50, w: 1.00, h: 0.88, rotate: 0, zIndex: 7 },
+    stageJoglo:       { x:  1.47, y:  1.92, w: 1.08, h: 0.74, rotate: 0, zIndex: 6 },
+    stageJulang:      { x:  2.97, y:  1.78, w: 1.10, h: 0.85, rotate: 0, zIndex: 6 },
+    stageHonai:       { x:  1.67, y:  2.66, w: 0.66, h: 0.67, rotate: 0, zIndex: 7 },
+    stageTumpeng:     { x:  3.14, y:  2.66, w: 0.69, h: 0.64, rotate: 0, zIndex: 7 },
 
     // 3 Balon Ucapan Masalah
     bubbleSinta:      { x:  0.42, y:  3.98, w: 1.65, h: 0.71, rotate: 0, zIndex: 10 },
