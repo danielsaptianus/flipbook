@@ -23,7 +23,7 @@ function renderControlsHTML(controls = []) {
 }
 
 /**
- * Render layar Pilih Games / Pilih Cerita (muncul setelah Halaman 6)
+ * Render layar Pilih Cerita (muncul setelah Halaman 6)
  */
 export function renderPilihGameHTML(gameData) {
   const { assets, controls, title, options = [] } = gameData;
@@ -38,7 +38,7 @@ export function renderPilihGameHTML(gameData) {
           class="pg-card-btn pg-card-btn--${opt.groupId} ${done ? 'is-completed' : ''}"
           data-group-id="${opt.groupId}"
           data-story-page="${opt.storyPage}"
-          style="${getCanvaStyle('pilihGame', opt.layoutKey)}"
+          style="${getCanvaStyle('pilihCerita', opt.layoutKey)}"
           aria-label="${opt.ariaLabel}"
           title="${opt.ariaLabel}"
         >
@@ -51,25 +51,25 @@ export function renderPilihGameHTML(gameData) {
     .join('');
 
   return `
-    <section class="pilih-game-canvas page-canvas" data-game="pilih-game" aria-label="${title}">
+    <section class="pilih-game-canvas page-canvas" data-game="pilih-cerita" aria-label="${title}">
       <!-- Latar Desa Nusantara -->
       <img src="${assets.background}" alt="" class="layer layer-pg-bg" draggable="false" />
 
       <!-- 4 Sahabat Nusantara di Atas Papan Kayu -->
-      <img src="${assets.anakAnak}" alt="Naya, Rafi, Sinta, dan Danu" class="layer layer-pg-kids" style="${getCanvaStyle('pilihGame', 'anakAnak')}" draggable="false" />
+      <img src="${assets.anakAnak}" alt="Naya, Rafi, Sinta, dan Danu" class="layer layer-pg-kids" style="${getCanvaStyle('pilihCerita', 'anakAnak')}" draggable="false" />
 
-      <!-- Papan Kayu Judul PILIH GAMES -->
-      <img src="${assets.pilihGameBanner}" alt="Pilih Games: Selesaikan ketiga game untuk menjadi Penjaga Budaya Indonesia!" class="layer layer-pg-banner" style="${getCanvaStyle('pilihGame', 'pilihGameBanner')}" draggable="false" />
+      <!-- Papan Kayu Judul PILIH CERITA -->
+      <img src="${assets.pilihCeritaBanner}" alt="Pilih Cerita: Selesaikan ketiga cerita untuk menjadi Penjaga Budaya Indonesia!" class="layer layer-pg-banner" style="${getCanvaStyle('pilihCerita', 'pilihCeritaBanner')}" draggable="false" />
 
-      <!-- 3 Kartu Pilihan Cerita & Game (Game 1, Game 2, Game 3) -->
+      <!-- 3 Kartu Pilihan Cerita (Cerita 1, Cerita 2, Cerita 3) -->
       ${cardsHTML}
 
       <!-- Hiasan Dedaunan & Bunga Sudut Kiri & Kanan Bawah -->
-      ${assets.kiriBawah ? `<img src="${assets.kiriBawah}" alt="" class="layer layer-pg-foliage" style="${getCanvaStyle('pilihGame', 'kiriBawah')}" draggable="false" />` : ''}
-      ${assets.kananBawah ? `<img src="${assets.kananBawah}" alt="" class="layer layer-pg-foliage" style="${getCanvaStyle('pilihGame', 'kananBawah')}" draggable="false" />` : ''}
+      ${assets.kiriBawah ? `<img src="${assets.kiriBawah}" alt="" class="layer layer-pg-foliage" style="${getCanvaStyle('pilihCerita', 'kiriBawah')}" draggable="false" />` : ''}
+      ${assets.kananBawah ? `<img src="${assets.kananBawah}" alt="" class="layer layer-pg-foliage" style="${getCanvaStyle('pilihCerita', 'kananBawah')}" draggable="false" />` : ''}
 
       <!-- Navigasi Bawah (Audio, Home, Back ke Halaman 6) -->
-      <nav class="floating-nav-dock floating-nav-dock--pilih-game" id="floating-nav-dock" aria-label="Navigasi Pilih Games">
+      <nav class="floating-nav-dock floating-nav-dock--pilih-game" id="floating-nav-dock" aria-label="Navigasi Pilih Cerita">
         ${controlsHTML}
       </nav>
     </section>

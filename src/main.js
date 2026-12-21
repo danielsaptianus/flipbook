@@ -43,8 +43,8 @@ function navigateToStep(step, direction = 'forward') {
 }
 
 function goNextInGroup() {
-  if (activeGameId === 'pilih-game' && activeGroupId !== 'all') {
-    showTemporaryNotice('🎮 Yuk pilih salah satu cerita dulu dengan menekan tombol ▶!');
+  if (activeGameId === 'pilih-cerita' && activeGroupId !== 'all') {
+    showTemporaryNotice('📖 Yuk pilih salah satu cerita dulu dengan menekan tombol ▶!');
     return;
   }
 
@@ -169,7 +169,7 @@ function openGroupSelectorModal({ canDismiss = true } = {}) {
             class="group-all-btn"
             id="btn-open-pilih-game-from-modal"
           >
-            🗺️ Buka Halaman Pilih Games &amp; Cerita
+            🗺️ Buka Halaman Pilih Cerita
           </button>
           <button
             type="button"
@@ -206,7 +206,7 @@ function openGroupSelectorModal({ canDismiss = true } = {}) {
   document.getElementById('btn-open-pilih-game-from-modal')?.addEventListener('click', () => {
     audioService.playClickSound();
     closeModal();
-    openGame('pilih-game', 'forward');
+    openGame('pilih-cerita', 'forward');
   });
 
   modalRoot.querySelectorAll('[data-select-group]').forEach((btn) => {
@@ -247,11 +247,12 @@ document.addEventListener('DOMContentLoaded', () => {
     openGroupSelectorModal({ canDismiss: true });
   });
 
-  // 2. Cek hash awal (#pilih-game, #game-X, atau #page-X), tetap patuh pada rute kelompok aktif
-  const gameHashMatch = window.location.hash.match(/^#?(pilih-game|game-\d+)$/i);
-  if (gameHashMatch && getGameById(gameHashMatch[1].toLowerCase())) {
-    const gId = gameHashMatch[1].toLowerCase();
-    if (isStepAllowedInGroup(activeGroupId, 'game', gId)) {
+  // 2. Cek hash awal (#pilih-cerita, #pilih-game, #game-X, atau #page-X), tetap patuh pada rute kelompok aktif
+  const gameHashMatch = window.location.hash.match(/^#?(pilih-cerita|pilih-game|game-\d+)$/i);
+  if (gameHashMatch) {
+    const rawId = gameHashMatch[1].toLowerCase();
+    const gId = rawId === 'pilih-game' ? 'pilih-cerita' : rawId;
+    if (getGameById(gId) && isStepAllowedInGroup(activeGroupId, 'game', gId)) {
       openGame(gId);
     } else {
       currentPageIndex = 0;
@@ -287,9 +288,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Listen to hash changes (e.g. browser back/forward)
   window.addEventListener('hashchange', () => {
-    const gameMatch = window.location.hash.match(/^#?(pilih-game|game-\d+)$/i);
+    const gameMatch = window.location.hash.match(/^#?(pilih-cerita|pilih-game|game-\d+)$/i);
     if (gameMatch) {
-      const gId = gameMatch[1].toLowerCase();
+      const rawId = gameMatch[1].toLowerCase();
+      const gId = rawId === 'pilih-game' ? 'pilih-cerita' : rawId;
       if (getGameById(gId) && activeGameId !== gId) {
         if (isStepAllowedInGroup(activeGroupId, 'game', gId)) {
           openGame(gId, 'forward');
@@ -359,7 +361,7 @@ function openGame(gameId, direction = '') {
     cleanupAnimation = null;
   }
 
-  if (gameId === 'pilih-game') {
+  if (gameId === 'pilih-cerita') {
     stage.innerHTML = renderPilihGameHTML(gameData);
   } else if (gameId === 'game-1') {
     stage.innerHTML = renderGame1HTML(gameData);
@@ -395,7 +397,7 @@ function openGame(gameId, direction = '') {
 
   const cleanupFloat = initFloatingCursorButtons();
   const cleanupGame =
-    gameId === 'pilih-game'
+    gameId === 'pilih-cerita'
       ? initPilihGameInteraction({
           stage,
           onSelectStory: ({ groupId, storyPage }) => {
@@ -985,8 +987,8 @@ function toggleAudioNarration(audioBtn) {
   const currentPage = pagesData[currentPageIndex];
   let textToRead = '';
 
-  if (activeGameId === 'pilih-game') {
-    textToRead = `Pilih Games! Selesaikan ketiga game untuk menjadi Penjaga Budaya Indonesia! Pilih Game 1 Festival Tiga Stan untuk Cerita 1 tentang Toleransi, Game 2 Panggung Gotong Royong untuk Cerita 2 tentang Kerja Sama, atau Game 3 Selamatkan Pojok Budaya untuk Cerita 3 tentang Kepedulian. Tekan tombol mulai pada cerita yang ingin kamu baca!`;
+  if (activeGameId === 'pilih-cerita') {
+    textToRead = `Pilih Cerita! Selesaikan ketiga cerita untuk menjadi Penjaga Budaya Indonesia! Pilih Cerita 1: Semua Budaya Boleh Tampil tentang Toleransi, Cerita 2: Panggung Budaya Kita Buat Bersama tentang Kerja Sama, atau Cerita 3: Ayo Jaga Budaya Kita tentang Kepedulian. Tekan tombol mulai pada cerita yang ingin kamu baca!`;
   } else if (activeGameId === 'game-1') {
     textToRead = `Games 1. Pertunjukan Tiga Stan. Tarik kartu ke stan yang tepat! Pasangkan Rumah Julang Ngapak, Rumah Gadang, Rumah Honai, Surabi, Papeda, dan Pakaian khas Papua ke stan Naya dari Jawa Barat, Rafi dari Sumatera Barat, dan Danu dari Papua. Seret kartu atau ketuk kartu lalu ketuk stannya. Setelah semua terpasang, tekan Periksa Jawaban.`;
   } else if (activeGameId === 'game-2') {

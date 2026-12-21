@@ -4,7 +4,7 @@ import { audioService } from './services/audioService.js';
 // arahkan otomatis ke flipbook.html agar tautan lama tetap bekerja.
 function redirectIfBookHash() {
   const hash = window.location.hash || '';
-  if (/^#page-\d+$/i.test(hash) || /^#(pilih-game|game-\d+)$/i.test(hash)) {
+  if (/^#page-\d+$/i.test(hash) || /^#(pilih-cerita|pilih-game|game-\d+)$/i.test(hash)) {
     window.location.replace(`./flipbook.html${hash}`);
   }
 }

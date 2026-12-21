@@ -6137,10 +6137,10 @@ body.modal-open #page-stage * {
 
 .pg-play-icon {
   position: absolute;
-  right: 4.5%;
-  top: 50%;
+  right: 2.8%;
+  top: 49%;
   transform: translateY(-50%);
-  height: 68%;
+  height: 70%;
   width: auto;
   aspect-ratio: 1 / 1;
   object-fit: contain;

@@ -1606,16 +1606,16 @@ export const canvaLayouts = {
   },
 
   // ==========================================================
-  // PILIH GAMES / PILIH CERITA (SETELAH HALAMAN 6)
+  // PILIH CERITA (SETELAH HALAMAN 6)
   // ==========================================================
-  pilihGame: {
-    anakAnak:        { x: 0.56, y: 0.00, w: 6.88, h: 2.26, rotate: 0, zIndex: 8 },
-    pilihGameBanner: { x: 0.27, y: 1.82, w: 7.46, h: 1.90, rotate: 0, zIndex: 10 },
-    cardGame1:       { x: 0.72, y: 3.30, w: 6.56, h: 1.44, rotate: 0, zIndex: 14 },
-    cardGame2:       { x: 0.72, y: 4.62, w: 6.56, h: 1.32, rotate: 0, zIndex: 14 },
-    cardGame3:       { x: 0.72, y: 5.84, w: 6.56, h: 1.42, rotate: 0, zIndex: 14 },
-    kiriBawah:       { x: 0.00, y: 6.61, w: 1.64, h: 1.39, rotate: 0, zIndex: 16 },
-    kananBawah:      { x: 4.49, y: 6.24, w: 3.51, h: 1.76, rotate: 0, zIndex: 16 },
+  pilihCerita: {
+    anakAnak:          { x: 0.56, y: 0.00, w: 6.88, h: 2.26, rotate: 0, zIndex: 8 },
+    pilihCeritaBanner: { x: 0.27, y: 1.86, w: 7.46, h: 1.78, rotate: 0, zIndex: 10 },
+    cardCerita1:       { x: 0.72, y: 3.30, w: 6.56, h: 1.48, rotate: 0, zIndex: 14 },
+    cardCerita2:       { x: 0.72, y: 4.64, w: 6.56, h: 1.34, rotate: 0, zIndex: 14 },
+    cardCerita3:       { x: 0.72, y: 5.90, w: 6.56, h: 1.34, rotate: 0, zIndex: 14 },
+    kiriBawah:         { x: 0.00, y: 6.61, w: 1.64, h: 1.39, rotate: 0, zIndex: 16 },
+    kananBawah:        { x: 4.49, y: 6.24, w: 3.51, h: 1.76, rotate: 0, zIndex: 16 },
   },
 
   // ==========================================================
