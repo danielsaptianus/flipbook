@@ -514,15 +514,15 @@ export const pagesData = [
     type: 'content-page-14',
     title: 'Kuis Cerita 1',
     subtitle: 'Soal 2',
-    question: 'Di Jawa Barat, kue bulat berisi gula merah disebut klepon. Di Sumatera Barat, namanya onde-onde. Hal ini menunjukkan bahwa ...',
+    question: 'Naya membawa surabi khas Sunda, sedangkan Danu membawa papeda khas Papua. Setiap daerah memiliki makanan tradisional yang khas. Hal ini menunjukkan bahwa...',
     options: [
-      { key: 'A', text: 'Satu hal bisa punya nama berbeda. Itu keragaman budaya yang patut disyukuri.', isCorrect: true },
-      { key: 'B', text: 'Salah satu daerah salah dalam menyebut nama kue.', isCorrect: false },
-      { key: 'C', text: 'Kue klepon pasti lebih enak daripada onde-onde.', isCorrect: false }
+      { key: 'A', text: 'Setiap daerah punya kekhasan kuliner yang memperkaya budaya Indonesia.', isCorrect: true },
+      { key: 'B', text: 'Semua makanan di Indonesia harus sama rasanya di setiap daerah.', isCorrect: false },
+      { key: 'C', text: 'Hanya satu daerah saja yang punya makanan enak di Indonesia.', isCorrect: false }
     ],
     correctAnswer: 'A',
     assets: {
-      background: '/pages/page-14/backgorund.png',
+      background: '/pages/page-14/background.png',
       rumput: '/pages/page-14/rumput-bawah.png',
       kartuKuis: '/pages/page-14/kartu-kuis.png',
       tandaKuis: '/pages/page-13/tanda-kuis.png',

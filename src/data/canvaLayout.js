@@ -533,15 +533,15 @@ export const canvaLayouts = {
     rumput: { x: -0.54, y: 4.98, w: 8.54, h: 3.17, rotate: 0, zIndex: 2 },
 
     // Kartu Soal Kuis (kartu-kuis.png)
-    kartuKuis: { x: 1.17, y: 0.32, w: 6.38, h: 7.34, rotate: 0, zIndex: 5 },
+    kartuKuis: { x: 1.12, y: 0.24, w: 6.50, h: 7.00, rotate: 0, zIndex: 5 },
 
     // Tanda Ikon Kuis Kanan Atas (tanda-kuis.png)
     tandaKuis: { x: 6.90, y: 0.32, w: 0.60, h: 0.60, rotate: 0, zIndex: 18 },
 
     // Pilihan Jawaban Gambar PNG (option-A.png, option-B.png, option-C.png)
-    optionA: { x: 1.90, y: 3.59, w: 4.38, h: 0.79, rotate: 0, zIndex: 10 },
-    optionB: { x: 1.90, y: 4.21, w: 4.24, h: 0.79, rotate: 0, zIndex: 10 },
-    optionC: { x: 1.90, y: 4.91, w: 4.21, h: 0.79, rotate: 0, zIndex: 10 },
+    optionA: { x: 1.80, y: 3.62, w: 4.33, h: 0.78, rotate: 0, zIndex: 10 },
+    optionB: { x: 1.80, y: 4.24, w: 4.33, h: 0.78, rotate: 0, zIndex: 10 },
+    optionC: { x: 1.80, y: 4.92, w: 4.33, h: 0.78, rotate: 0, zIndex: 10 },
   },
 
   // ==========================================================
