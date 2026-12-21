@@ -3811,7 +3811,7 @@ body {
 }
 
 /* =========================================
-   PAGE 34 (REFLEKSI BERSAMA)
+   PAGE 34 (PESAN UTAMA)
    ========================================= */
 .page-34-canvas {
   position: relative;
@@ -3842,58 +3842,45 @@ body {
   animation: cloudFloat 22s ease-in-out infinite alternate-reverse;
 }
 
-.layer-p34-hamparan,
-.layer-p34-card {
+.layer-p34-daun {
+  pointer-events: none;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.08));
+}
+
+.layer-p34-daun-left {
+  animation: leafSwayMirrored 6s ease-in-out infinite alternate;
+}
+
+.layer-p34-daun-right {
+  animation: leafSway 6.5s ease-in-out infinite alternate;
+}
+
+.layer-p34-bird {
+  pointer-events: none;
+  filter: drop-shadow(0 3px 6px rgba(15, 23, 42, 0.14));
+}
+
+.layer-p34-bird-left {
+  animation: birdHover 4.5s ease-in-out infinite alternate;
+}
+
+.layer-p34-bird-right {
+  animation: birdHoverMirrored 5.2s ease-in-out infinite alternate;
+}
+
+.layer-p34-hamparan {
   pointer-events: none;
 }
 
 .layer-p34-pohon,
 .layer-p34-house {
   pointer-events: none;
-  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.14));
+  filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.16));
 }
 
 .layer-p34-card {
-  filter: drop-shadow(0 10px 24px rgba(45, 25, 10, 0.28));
-}
-
-.p34-reflection-form {
-  position: absolute;
-  inset: 0;
-  z-index: 18;
   pointer-events: none;
-}
-
-.p34-reflection-input {
-  position: absolute;
-  pointer-events: auto;
-  background: transparent;
-  border: none;
-  border-radius: 6px;
-  padding: 2px 6px 0;
-  font-family: 'Fredoka', 'Nunito', sans-serif;
-  font-size: clamp(10.5px, 1.95cqw, 17px);
-  font-weight: 600;
-  line-height: 1.1;
-  color: #fffbeb;
-  caret-color: #fde68a;
-  outline: none;
-  box-sizing: border-box;
-  transition: background 0.2s ease, box-shadow 0.2s ease;
-}
-
-.p34-reflection-input::placeholder {
-  color: rgba(254, 243, 199, 0.55);
-  font-weight: 500;
-}
-
-.p34-reflection-input:hover {
-  background: rgba(255, 251, 235, 0.08);
-}
-
-.p34-reflection-input:focus {
-  background: rgba(255, 251, 235, 0.14);
-  box-shadow: 0 0 0 2px rgba(253, 230, 138, 0.55);
+  filter: drop-shadow(0 10px 24px rgba(45, 25, 10, 0.28));
 }
 
 .floating-nav-dock--p34 {
@@ -3903,7 +3890,7 @@ body {
 }
 
 /* =========================================
-   PAGE 35 (PESAN UTAMA)
+   PAGE 35 (CATATAN: HAL MENARIK YANG AKU TEMUKAN)
    ========================================= */
 .page-35-canvas {
   position: relative;
@@ -3920,59 +3907,72 @@ body {
   pointer-events: none;
 }
 
-.layer-p35-awan {
+.layer-p35-cahaya,
+.layer-p35-ground,
+.layer-p35-notebook,
+.layer-p35-banner,
+.layer-p35-rafflesia {
   pointer-events: none;
-  opacity: 0.92;
-  filter: brightness(1.06);
 }
 
-.layer-p35-awan-left {
-  animation: cloudFloatMirrored 18s ease-in-out infinite alternate;
-}
-
-.layer-p35-awan-right {
-  animation: cloudFloat 22s ease-in-out infinite alternate-reverse;
-}
-
-.layer-p35-daun {
+.layer-p35-bunga {
   pointer-events: none;
   filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.08));
 }
 
-.layer-p35-daun-left {
+.layer-p35-bunga-left {
   animation: leafSwayMirrored 6s ease-in-out infinite alternate;
 }
 
-.layer-p35-daun-right {
+.layer-p35-bunga-right {
   animation: leafSway 6.5s ease-in-out infinite alternate;
 }
 
 .layer-p35-bird {
   pointer-events: none;
-  filter: drop-shadow(0 3px 6px rgba(15, 23, 42, 0.14));
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.18));
+  animation: birdHover 4.6s ease-in-out infinite alternate;
 }
 
-.layer-p35-bird-left {
-  animation: birdHover 4.5s ease-in-out infinite alternate;
+.layer-p35-notebook {
+  filter: drop-shadow(0 10px 22px rgba(45, 25, 10, 0.22));
 }
 
-.layer-p35-bird-right {
-  animation: birdHoverMirrored 5.2s ease-in-out infinite alternate;
+.layer-p35-banner {
+  filter: drop-shadow(0 5px 12px rgba(45, 25, 10, 0.16));
 }
 
-.layer-p35-hamparan {
-  pointer-events: none;
+.layer-p35-rafflesia {
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.2));
 }
 
-.layer-p35-pohon,
-.layer-p35-house {
-  pointer-events: none;
-  filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.16));
+.p35-notes-textarea {
+  position: absolute;
+  pointer-events: auto;
+  background: transparent;
+  border: none;
+  border-radius: 6px;
+  padding: 0 4px;
+  resize: none;
+  overflow-y: auto;
+  font-family: 'Fredoka', 'Nunito', sans-serif;
+  font-size: clamp(11px, 2.05cqw, 17px);
+  line-height: 4.75cqw;
+  font-weight: 600;
+  color: #2c1e16;
+  caret-color: #9f1239;
+  outline: none;
+  box-sizing: border-box;
+  transition: background 0.2s ease;
 }
 
-.layer-p35-card {
-  pointer-events: none;
-  filter: drop-shadow(0 10px 24px rgba(45, 25, 10, 0.28));
+.p35-notes-textarea::placeholder {
+  color: rgba(44, 30, 22, 0.36);
+  font-weight: 500;
+}
+
+.p35-notes-textarea:focus {
+  background: rgba(255, 251, 235, 0.24);
 }
 
 .floating-nav-dock--p35 {
@@ -3982,7 +3982,7 @@ body {
 }
 
 /* =========================================
-   PAGE 36 (GLOSARIUM)
+   PAGE 36 (REFLEKSI BERSAMA)
    ========================================= */
 .page-36-canvas {
   position: relative;
@@ -4013,25 +4013,8 @@ body {
   animation: cloudFloat 22s ease-in-out infinite alternate-reverse;
 }
 
-.layer-p36-bird {
-  pointer-events: none;
-  filter: drop-shadow(0 3px 6px rgba(15, 23, 42, 0.14));
-}
-
-.layer-p36-bird-1 {
-  animation: birdHover 4.6s ease-in-out infinite alternate;
-}
-
-.layer-p36-bird-2 {
-  animation: birdHover 5.4s ease-in-out infinite alternate-reverse;
-}
-
-.layer-p36-bird-3 {
-  animation: birdHover 4.2s ease-in-out infinite alternate;
-}
-
 .layer-p36-hamparan,
-.layer-p36-bunga {
+.layer-p36-card {
   pointer-events: none;
 }
 
@@ -4042,8 +4025,46 @@ body {
 }
 
 .layer-p36-card {
-  pointer-events: none;
   filter: drop-shadow(0 10px 24px rgba(45, 25, 10, 0.28));
+}
+
+.p36-reflection-form {
+  position: absolute;
+  inset: 0;
+  z-index: 18;
+  pointer-events: none;
+}
+
+.p36-reflection-input {
+  position: absolute;
+  pointer-events: auto;
+  background: transparent;
+  border: none;
+  border-radius: 6px;
+  padding: 2px 6px 0;
+  font-family: 'Fredoka', 'Nunito', sans-serif;
+  font-size: clamp(10.5px, 1.95cqw, 17px);
+  font-weight: 600;
+  line-height: 1.1;
+  color: #fffbeb;
+  caret-color: #fde68a;
+  outline: none;
+  box-sizing: border-box;
+  transition: background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.p36-reflection-input::placeholder {
+  color: rgba(254, 243, 199, 0.55);
+  font-weight: 500;
+}
+
+.p36-reflection-input:hover {
+  background: rgba(255, 251, 235, 0.08);
+}
+
+.p36-reflection-input:focus {
+  background: rgba(255, 251, 235, 0.14);
+  box-shadow: 0 0 0 2px rgba(253, 230, 138, 0.55);
 }
 
 .floating-nav-dock--p36 {
@@ -4053,7 +4074,7 @@ body {
 }
 
 /* =========================================
-   PAGE 37 (PROFIL PENULIS)
+   PAGE 37 (GLOSARIUM)
    ========================================= */
 .page-37-canvas {
   position: relative;
@@ -4070,20 +4091,46 @@ body {
   pointer-events: none;
 }
 
-.layer-p37-hamparan,
-.layer-p37-bunga {
+.layer-p37-awan {
   pointer-events: none;
+  opacity: 0.92;
+  filter: brightness(1.06);
+}
+
+.layer-p37-awan-left {
+  animation: cloudFloatMirrored 18s ease-in-out infinite alternate;
+}
+
+.layer-p37-awan-right {
+  animation: cloudFloat 22s ease-in-out infinite alternate-reverse;
 }
 
 .layer-p37-bird {
   pointer-events: none;
   filter: drop-shadow(0 3px 6px rgba(15, 23, 42, 0.14));
-  animation: birdHover 4.8s ease-in-out infinite alternate;
 }
 
-.layer-p37-title {
+.layer-p37-bird-1 {
+  animation: birdHover 4.6s ease-in-out infinite alternate;
+}
+
+.layer-p37-bird-2 {
+  animation: birdHover 5.4s ease-in-out infinite alternate-reverse;
+}
+
+.layer-p37-bird-3 {
+  animation: birdHover 4.2s ease-in-out infinite alternate;
+}
+
+.layer-p37-hamparan,
+.layer-p37-bunga {
   pointer-events: none;
-  filter: drop-shadow(0 5px 12px rgba(45, 25, 10, 0.22));
+}
+
+.layer-p37-pohon,
+.layer-p37-house {
+  pointer-events: none;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.14));
 }
 
 .layer-p37-card {
@@ -4098,7 +4145,7 @@ body {
 }
 
 /* =========================================
-   PAGE 38 (PENUTUP - TERIMA KASIH & SAMPAI JUMPA)
+   PAGE 38 (PROFIL PENULIS)
    ========================================= */
 .page-38-canvas {
   position: relative;
@@ -4115,50 +4162,35 @@ body {
   pointer-events: none;
 }
 
-.layer-p38-awan {
+.layer-p38-hamparan,
+.layer-p38-bunga {
   pointer-events: none;
-  opacity: 0.78;
-}
-
-.layer-p38-awan-a {
-  animation: cloudFloat 19s ease-in-out infinite alternate;
-}
-
-.layer-p38-awan-b {
-  animation: cloudFloat 23s ease-in-out infinite alternate-reverse;
-}
-
-.layer-p38-ground,
-.layer-p38-decor {
-  pointer-events: none;
-}
-
-.layer-p38-pohon,
-.layer-p38-house,
-.layer-p38-prop {
-  pointer-events: none;
-  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.16));
 }
 
 .layer-p38-bird {
   pointer-events: none;
-  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.18));
-  animation: birdHover 4.4s ease-in-out infinite alternate;
+  filter: drop-shadow(0 3px 6px rgba(15, 23, 42, 0.14));
+  animation: birdHover 4.8s ease-in-out infinite alternate;
 }
 
 .layer-p38-title {
   pointer-events: none;
-  filter: drop-shadow(0 8px 18px rgba(45, 25, 10, 0.28));
+  filter: drop-shadow(0 5px 12px rgba(45, 25, 10, 0.22));
+}
+
+.layer-p38-card {
+  pointer-events: none;
+  filter: drop-shadow(0 10px 24px rgba(45, 25, 10, 0.28));
 }
 
 .floating-nav-dock--p38 {
   bottom: 2.0%;
-  gap: clamp(8px, 1.8cqw, 18px);
+  gap: clamp(6px, 1.4cqw, 14px);
   z-index: 25;
 }
 
 /* =========================================
-   PAGE 39 (CATATAN: HAL MENARIK YANG AKU TEMUKAN)
+   PAGE 39 (PENUTUP - TERIMA KASIH & SAMPAI JUMPA)
    ========================================= */
 .page-39-canvas {
   position: relative;
@@ -4175,77 +4207,45 @@ body {
   pointer-events: none;
 }
 
-.layer-p39-cahaya,
+.layer-p39-awan {
+  pointer-events: none;
+  opacity: 0.78;
+}
+
+.layer-p39-awan-a {
+  animation: cloudFloat 19s ease-in-out infinite alternate;
+}
+
+.layer-p39-awan-b {
+  animation: cloudFloat 23s ease-in-out infinite alternate-reverse;
+}
+
 .layer-p39-ground,
-.layer-p39-notebook,
-.layer-p39-banner,
-.layer-p39-rafflesia {
+.layer-p39-decor {
   pointer-events: none;
 }
 
-.layer-p39-bunga {
+.layer-p39-pohon,
+.layer-p39-house,
+.layer-p39-prop {
   pointer-events: none;
-  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.08));
-}
-
-.layer-p39-bunga-left {
-  animation: leafSwayMirrored 6s ease-in-out infinite alternate;
-}
-
-.layer-p39-bunga-right {
-  animation: leafSway 6.5s ease-in-out infinite alternate;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.16));
 }
 
 .layer-p39-bird {
   pointer-events: none;
   filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.18));
-  animation: birdHover 4.6s ease-in-out infinite alternate;
+  animation: birdHover 4.4s ease-in-out infinite alternate;
 }
 
-.layer-p39-notebook {
-  filter: drop-shadow(0 10px 22px rgba(45, 25, 10, 0.22));
-}
-
-.layer-p39-banner {
-  filter: drop-shadow(0 5px 12px rgba(45, 25, 10, 0.16));
-}
-
-.layer-p39-rafflesia {
-  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.2));
-}
-
-.p39-notes-textarea {
-  position: absolute;
-  pointer-events: auto;
-  background: transparent;
-  border: none;
-  border-radius: 6px;
-  padding: 0 4px;
-  resize: none;
-  overflow-y: auto;
-  font-family: 'Fredoka', 'Nunito', sans-serif;
-  font-size: clamp(11px, 2.05cqw, 17px);
-  line-height: 4.75cqw;
-  font-weight: 600;
-  color: #2c1e16;
-  caret-color: #9f1239;
-  outline: none;
-  box-sizing: border-box;
-  transition: background 0.2s ease;
-}
-
-.p39-notes-textarea::placeholder {
-  color: rgba(44, 30, 22, 0.36);
-  font-weight: 500;
-}
-
-.p39-notes-textarea:focus {
-  background: rgba(255, 251, 235, 0.24);
+.layer-p39-title {
+  pointer-events: none;
+  filter: drop-shadow(0 8px 18px rgba(45, 25, 10, 0.28));
 }
 
 .floating-nav-dock--p39 {
   bottom: 2.0%;
-  gap: clamp(6px, 1.4cqw, 14px);
+  gap: clamp(8px, 1.8cqw, 18px);
   z-index: 25;
 }
 
@@ -6423,9 +6423,9 @@ body.modal-open #page-stage * {
 .layer-p32-awan,
 .layer-p33-awan,
 .layer-p34-awan,
-.layer-p35-awan,
 .layer-p36-awan,
-.layer-p38-awan {
+.layer-p37-awan,
+.layer-p39-awan {
   animation: skyCloudDrift 8.2s ease-in-out infinite;
   will-change: translate;
 }
@@ -6444,9 +6444,9 @@ body.modal-open #page-stage * {
 .layer-p32-awan-right,
 .layer-p33-awan-right,
 .layer-p34-awan-right,
-.layer-p35-awan-right,
 .layer-p36-awan-right,
-.layer-p38-awan-b {
+.layer-p37-awan-right,
+.layer-p39-awan-b {
   animation: skyCloudDriftReverse 9.2s ease-in-out infinite;
   animation-delay: 0.8s;
 }
@@ -6460,7 +6460,7 @@ body.modal-open #page-stage * {
 .layer-p20-kupu,
 .layer-p24-burung,
 .layer-p25-kupu,
-.layer-p36-bird,
+.layer-p35-bird,
 .layer-p37-bird,
 .layer-p38-bird,
 .layer-p39-bird {
@@ -6470,7 +6470,7 @@ body.modal-open #page-stage * {
 
 .layer-p25-kupu-right,
 .layer-p16-butterfly-right-top,
-.layer-p36-bird-2 {
+.layer-p37-bird-2 {
   animation-delay: 0.7s;
 }
 

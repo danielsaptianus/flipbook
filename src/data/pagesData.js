@@ -100,8 +100,9 @@ export const pagesData = [
       { title: 'Game 3: Selamatkan Pojok Budaya', page: 33 },
       { title: 'Selamat!', page: 34 },
       { title: 'Bagian Akhir', isHeader: true },
-      { title: 'Refleksi Bersama', page: 35 },
-      { title: 'Pesan Utama', page: 36 },
+      { title: 'Pesan Utama', page: 34 },
+      { title: 'Hal Menarik yang Aku Temukan', page: 35 },
+      { title: 'Refleksi Bersama', page: 36 },
       { title: 'Glosarium', page: 37 },
       { title: 'Profil Penulis', page: 38 },
       { title: 'Penutup dan Sampai Jumpa!', page: 39 }
@@ -1395,7 +1396,7 @@ export const pagesData = [
   {
     id: 34,
     pageNumber: 34,
-    type: 'content-page-35',
+    type: 'content-page-34',
     title: 'PESAN UTAMA',
     messages: [
       'Menghargai Perbedaan: Setiap daerah memiliki budaya yang unik.',
@@ -1404,16 +1405,16 @@ export const pagesData = [
       'Bangga terhadap Keberagaman: Keberagaman merupakan bagian dari kekayaan Indonesia.'
     ],
     assets: {
-      background: '/pages/page-35/background.png',
-      awan: '/pages/page-35/awan.png',
-      daunAtas: '/pages/page-35/daun-atas.png',
-      burung: '/pages/page-35/burung.png',
-      pohon: '/pages/page-35/pohon.png',
-      hamparanRumput: '/pages/page-35/hamparan-rumput.png',
-      gadang: '/pages/page-35/gadang.png',
-      honai: '/pages/page-35/honai.png',
-      julangNgapak: '/pages/page-35/julang-ngapak.png',
-      pesanUtama: '/pages/page-35/pesan-utama.png'
+      background: '/pages/page-34/background.png',
+      awan: '/pages/page-34/awan.png',
+      daunAtas: '/pages/page-34/daun-atas.png',
+      burung: '/pages/page-34/burung.png',
+      pohon: '/pages/page-34/pohon.png',
+      hamparanRumput: '/pages/page-34/hamparan-rumput.png',
+      gadang: '/pages/page-34/gadang.png',
+      honai: '/pages/page-34/honai.png',
+      julangNgapak: '/pages/page-34/julang-ngapak.png',
+      pesanUtama: '/pages/page-34/pesan-utama.png'
     },
     controls: [
       { id: 'btn-audio', action: 'audio', icon: '/icons/audio.svg', label: 'Audio Pesan Utama' },
@@ -1425,17 +1426,17 @@ export const pagesData = [
   {
     id: 35,
     pageNumber: 35,
-    type: 'content-page-39',
+    type: 'content-page-35',
     title: 'Hal menarik yang aku temukan dari buku ini:',
     assets: {
-      background: '/pages/page-39/background.png',
-      cahaya: '/pages/page-39/cahaya.png',
-      bunga: '/pages/page-39/bunga.png',
-      burung: '/pages/page-39/burung.png',
-      hamparanDaun: '/pages/page-39/hamparan-daun.png',
-      kertas: '/pages/page-39/kertas.png',
-      halMenarik: '/pages/page-39/hal-menarik.png',
-      anggrek: '/pages/page-39/anggrek.png'
+      background: '/pages/page-35/background.png',
+      cahaya: '/pages/page-35/cahaya.png',
+      bunga: '/pages/page-35/bunga.png',
+      burung: '/pages/page-35/burung.png',
+      hamparanDaun: '/pages/page-35/hamparan-daun.png',
+      kertas: '/pages/page-35/kertas.png',
+      halMenarik: '/pages/page-35/hal-menarik.png',
+      anggrek: '/pages/page-35/anggrek.png'
     },
     controls: [
       { id: 'btn-audio', action: 'audio', icon: '/icons/audio.svg', label: 'Audio Catatan' },
@@ -1447,7 +1448,7 @@ export const pagesData = [
   {
     id: 36,
     pageNumber: 36,
-    type: 'content-page-34',
+    type: 'content-page-36',
     title: 'REFLEKSI BERSAMA',
     introText: 'Setelah membaca ketiga cerita, coba pikirkan:',
     questions: [
@@ -1456,13 +1457,13 @@ export const pagesData = [
       '3. Apa yang dapat kamu lakukan untuk menjaga budaya Indonesia?'
     ],
     assets: {
-      background: '/pages/page-34/background.png',
-      awan: '/pages/page-34/awan.png',
-      gadang: '/pages/page-34/gadang.png',
-      pohon: '/pages/page-34/pohon.png',
-      julangNgapak: '/pages/page-34/julang-ngapak.png',
-      hamparanRumput: '/pages/page-34/hamparan-rumput.png',
-      kartuRefleksiBersama: '/pages/page-34/kartu-refleksi-bersama.png'
+      background: '/pages/page-36/background.png',
+      awan: '/pages/page-36/awan.png',
+      gadang: '/pages/page-36/gadang.png',
+      pohon: '/pages/page-36/pohon.png',
+      julangNgapak: '/pages/page-36/julang-ngapak.png',
+      hamparanRumput: '/pages/page-36/hamparan-rumput.png',
+      kartuRefleksiBersama: '/pages/page-36/kartu-refleksi-bersama.png'
     },
     controls: [
       { id: 'btn-audio', action: 'audio', icon: '/icons/audio.svg', label: 'Audio Refleksi' },
@@ -1474,7 +1475,7 @@ export const pagesData = [
   {
     id: 37,
     pageNumber: 37,
-    type: 'content-page-36',
+    type: 'content-page-37',
     title: 'GLOSARIUM',
     terms: [
       'Keberagaman: Keadaan yang menunjukkan adanya berbagai perbedaan.',
@@ -1485,15 +1486,15 @@ export const pagesData = [
       'Rumah adat: Rumah tradisional yang menjadi ciri khas suatu daerah.'
     ],
     assets: {
-      background: '/pages/page-36/background.png',
-      awan: '/pages/page-36/awan.png',
-      burung: '/pages/page-35/burung.png',
-      gadang: '/pages/page-36/gadang.png',
-      pohon: '/pages/page-36/pohon.png',
-      julangNgapak: '/pages/page-36/julang-ngapak.png',
-      hamparanRumput: '/pages/page-36/hamparan-rumput.png',
-      glosarium: '/pages/page-36/glosarium.png',
-      bungaBawah: '/pages/page-36/bunga-bawah.png'
+      background: '/pages/page-37/background.png',
+      awan: '/pages/page-37/awan.png',
+      burung: '/pages/page-34/burung.png',
+      gadang: '/pages/page-37/gadang.png',
+      pohon: '/pages/page-37/pohon.png',
+      julangNgapak: '/pages/page-37/julang-ngapak.png',
+      hamparanRumput: '/pages/page-37/hamparan-rumput.png',
+      glosarium: '/pages/page-37/glosarium.png',
+      bungaBawah: '/pages/page-37/bunga-bawah.png'
     },
     controls: [
       { id: 'btn-audio', action: 'audio', icon: '/icons/audio.svg', label: 'Audio Glosarium' },
@@ -1505,18 +1506,18 @@ export const pagesData = [
   {
     id: 38,
     pageNumber: 38,
-    type: 'content-page-37',
+    type: 'content-page-38',
     title: 'Profil Penulis',
     authorName: 'Syafira Rama Dhani Novianingsih',
     authorRole: 'Penulis dan Pengembang Buku Cerita Anak',
     authorBio: 'Syafira memiliki ketertarikan dalam dunia pendidikan, literasi, dan penulisan cerita anak. Melalui buku ini, ia ingin mengajak anak-anak mengenal kekayaan budaya Nusantara serta belajar menghargai perbedaan melalui cerita yang menyenangkan.',
     assets: {
-      background: '/pages/page-37/background.png',
-      hamparanRumput: '/pages/page-37/hamparan-rumput.png',
-      burung: '/pages/page-37/burung.png',
-      bunga: '/pages/page-37/bunga.png',
-      profilPenulis: '/pages/page-37/profil-penulis.png',
-      kartuPenulis: '/pages/page-37/kartu-penulis.png'
+      background: '/pages/page-38/background.png',
+      hamparanRumput: '/pages/page-38/hamparan-rumput.png',
+      burung: '/pages/page-38/burung.png',
+      bunga: '/pages/page-38/bunga.png',
+      profilPenulis: '/pages/page-38/profil-penulis.png',
+      kartuPenulis: '/pages/page-38/kartu-penulis.png'
     },
     controls: [
       { id: 'btn-audio', action: 'audio', icon: '/icons/audio.svg', label: 'Audio Profil Penulis' },
@@ -1528,24 +1529,24 @@ export const pagesData = [
   {
     id: 39,
     pageNumber: 39,
-    type: 'content-page-38',
+    type: 'content-page-39',
     title: 'TERIMA KASIH SUDAH MEMBACA! KAMU LUAR BIASA!',
     subtitle: 'SAMPAI JUMPA DI CERITA BERIKUTNYA!',
     assets: {
-      background: '/pages/page-38/background.png',
-      awan: '/pages/page-38/awan.png',
-      jalanSetapak: '/pages/page-38/jalan-setapak.png',
-      air: '/pages/page-38/air.png',
-      pohonKiri: '/pages/page-38/pohon-kiri.png',
-      pohon: '/pages/page-38/pohon.png',
-      julangNgapak: '/pages/page-38/julang-ngapak.png',
-      bungaBawah: '/pages/page-38/bunga-bawah.png',
-      alatMusikLainnya: '/pages/page-38/alat-musik-lainnya.png',
-      gendang: '/pages/page-38/gendang.png',
-      bungaAngrek: '/pages/page-38/bunga-angrek.png',
-      burung: '/pages/page-38/burung.png',
-      terimaKasih: '/pages/page-38/terima-kasih.png',
-      sampaiJumpa: '/pages/page-38/sampai-jumpa.png'
+      background: '/pages/page-39/background.png',
+      awan: '/pages/page-39/awan.png',
+      jalanSetapak: '/pages/page-39/jalan-setapak.png',
+      air: '/pages/page-39/air.png',
+      pohonKiri: '/pages/page-39/pohon-kiri.png',
+      pohon: '/pages/page-39/pohon.png',
+      julangNgapak: '/pages/page-39/julang-ngapak.png',
+      bungaBawah: '/pages/page-39/bunga-bawah.png',
+      alatMusikLainnya: '/pages/page-39/alat-musik-lainnya.png',
+      gendang: '/pages/page-39/gendang.png',
+      bungaAngrek: '/pages/page-39/bunga-angrek.png',
+      burung: '/pages/page-39/burung.png',
+      terimaKasih: '/pages/page-39/terima-kasih.png',
+      sampaiJumpa: '/pages/page-39/sampai-jumpa.png'
     },
     controls: [
       { id: 'btn-audio', action: 'audio', icon: '/icons/audio.svg', label: 'Audio Penutup' },

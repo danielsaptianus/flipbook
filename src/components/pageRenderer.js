@@ -2883,7 +2883,7 @@ export function renderP33FeedbackWrongHTML(assets) {
 }
 
 function renderPage34(data) {
-  const { assets, controls, title, introText = '', questions = [] } = data;
+  const { assets, controls, title, messages = [] } = data;
   const controlsHTML = renderControlsHTML(controls);
 
   const p34Style = (key, fallback) => getCanvaStyle('page34', key) || fallback;
@@ -2897,60 +2897,28 @@ function renderPage34(data) {
       <img src="${assets.awan}" alt="" class="layer layer-p34-awan layer-p34-awan-left" style="${p34Style('awanLeft', 'left: -0.63%; top: -0.50%; width: 51.25%; height: 20.00%; transform: scaleX(-1); z-index: 2;')}" draggable="false" />
       <img src="${assets.awan}" alt="" class="layer layer-p34-awan layer-p34-awan-right" style="${p34Style('awanRight', 'left: 50.00%; top: -0.50%; width: 51.25%; height: 20.00%; z-index: 2;')}" draggable="false" />
 
-      <!-- Layer 3: Rumah Gadang (Kiri), Pepohonan (Kiri) & Rumah Julang Ngapak (Kanan) -->
-      <img src="${assets.gadang}" alt="Rumah Gadang" class="layer layer-p34-house" style="${p34Style('gadang', 'left: 2.50%; top: 51.25%; width: 18.50%; height: 22.75%; z-index: 3;')}" draggable="false" />
-      <img src="${assets.pohon}" alt="Pepohonan rindang" class="layer layer-p34-pohon" style="${p34Style('pohon', 'left: -9.38%; top: 36.88%; width: 29.75%; height: 35.25%; z-index: 4;')}" draggable="false" />
-      <img src="${assets.julangNgapak}" alt="Rumah Julang Ngapak" class="layer layer-p34-house" style="${p34Style('julangNgapak', 'left: 81.25%; top: 43.25%; width: 30.00%; height: 26.25%; z-index: 4;')}" draggable="false" />
+      <!-- Layer 3: Ornamen Bunga & Kilau Pojok Atas Kiri & Kanan -->
+      <img src="${assets.daunAtas}" alt="" class="layer layer-p34-daun layer-p34-daun-left" style="${p34Style('daunAtasLeft', 'left: -0.50%; top: -0.50%; width: 36.88%; height: 37.88%; transform: scaleX(-1); z-index: 4;')}" draggable="false" />
+      <img src="${assets.daunAtas}" alt="" class="layer layer-p34-daun layer-p34-daun-right" style="${p34Style('daunAtasRight', 'left: 63.63%; top: -0.50%; width: 36.88%; height: 37.88%; z-index: 4;')}" draggable="false" />
 
-      <!-- Layer 4: Hamparan Rumput & Semak Bunga -->
-      <img src="${assets.hamparanRumput}" alt="" class="layer layer-p34-hamparan" style="${p34Style('hamparanRumput', 'left: -2.25%; top: 64.50%; width: 104.50%; height: 36.00%; z-index: 5;')}" draggable="false" />
+      <!-- Layer 4: Rumah Gadang & Pohon Kiri, Rumah Honai & Julang Ngapak Kanan -->
+      <img src="${assets.gadang}" alt="Rumah Gadang (Sumatera Barat)" class="layer layer-p34-house" style="${p34Style('gadang', 'left: 4.00%; top: 41.25%; width: 28.75%; height: 35.38%; z-index: 4;')}" draggable="false" />
+      <img src="${assets.pohon}" alt="Pepohonan rindang" class="layer layer-p34-pohon" style="${p34Style('pohonLeft', 'left: -8.50%; top: 40.50%; width: 30.00%; height: 35.63%; z-index: 5;')}" draggable="false" />
+      <img src="${assets.honai}" alt="Rumah Honai (Papua)" class="layer layer-p34-house" style="${p34Style('honai', 'left: 57.75%; top: 53.25%; width: 29.75%; height: 23.63%; z-index: 4;')}" draggable="false" />
+      <img src="${assets.julangNgapak}" alt="Rumah Julang Ngapak (Jawa Barat)" class="layer layer-p34-house" style="${p34Style('julangNgapak', 'left: 77.25%; top: 47.75%; width: 33.13%; height: 29.00%; z-index: 5;')}" draggable="false" />
 
-      <!-- Layer 5: Kartu Refleksi Bersama & Ilustrasi Kucing Mengintip -->
+      <!-- Layer 5: Hamparan Rumput & Semak Bunga -->
+      <img src="${assets.hamparanRumput}" alt="" class="layer layer-p34-hamparan" style="${p34Style('hamparanRumput', 'left: -2.25%; top: 64.50%; width: 104.50%; height: 36.00%; z-index: 6;')}" draggable="false" />
+
+      <!-- Layer 6: Kartu Pesan Utama -->
       <img
-        src="${assets.kartuRefleksiBersama}"
-        alt="${title}. ${introText} ${questions.join(' ')}"
+        src="${assets.pesanUtama}"
+        alt="${title}. ${messages.join(' ')}"
         class="layer layer-p34-card"
-        style="${p34Style('kartuRefleksiBersama', 'left: 11.00%; top: 7.75%; width: 92.50%; height: 84.75%; z-index: 12;')}"
+        style="${p34Style('pesanUtama', 'left: 11.63%; top: 4.63%; width: 78.00%; height: 41.63%; z-index: 12;')}"
         draggable="false"
       />
       <h1 class="sr-only">${title}</h1>
-
-      <!-- Layer 6: 3 Kolom Ketik Refleksi Interaktif (Tersimpan Otomatis) -->
-      <div class="p34-reflection-form" aria-label="Kolom jawaban refleksi bersama">
-        <input
-          type="text"
-          id="p34-input-1"
-          class="p34-reflection-input"
-          data-reflection-idx="1"
-          maxlength="140"
-          autocomplete="off"
-          placeholder="Tulis jawabanmu di sini..."
-          aria-label="Jawaban refleksi 1: Apa yang kamu pelajari tentang keberagaman budaya?"
-          style="${p34Style('inputLine1', 'left: 24.25%; top: 54.25%; width: 52.75%; height: 4.50%; z-index: 18;')}"
-        />
-        <input
-          type="text"
-          id="p34-input-2"
-          class="p34-reflection-input"
-          data-reflection-idx="2"
-          maxlength="140"
-          autocomplete="off"
-          placeholder="Tulis jawabanmu di sini..."
-          aria-label="Jawaban refleksi 2: Bagaimana sikapmu ketika bertemu teman yang memiliki budaya berbeda?"
-          style="${p34Style('inputLine2', 'left: 24.25%; top: 62.88%; width: 52.75%; height: 4.50%; z-index: 18;')}"
-        />
-        <input
-          type="text"
-          id="p34-input-3"
-          class="p34-reflection-input"
-          data-reflection-idx="3"
-          maxlength="140"
-          autocomplete="off"
-          placeholder="Tulis jawabanmu di sini..."
-          aria-label="Jawaban refleksi 3: Apa yang dapat kamu lakukan untuk menjaga budaya Indonesia?"
-          style="${p34Style('inputLine3', 'left: 24.25%; top: 71.38%; width: 52.75%; height: 4.50%; z-index: 18;')}"
-        />
-      </div>
 
       <!-- Layer 7: Tombol Navigasi Floating (Audio, Home, Back, Next) -->
       <nav class="floating-nav-dock floating-nav-dock--p34" id="floating-nav-dock" aria-label="Navigasi Halaman">
@@ -2966,7 +2934,7 @@ function renderPage34(data) {
 }
 
 function renderPage35(data) {
-  const { assets, controls, title, messages = [] } = data;
+  const { assets, controls, title } = data;
   const controlsHTML = renderControlsHTML(controls);
 
   const p35Style = (key, fallback) => getCanvaStyle('page35', key) || fallback;
@@ -2976,39 +2944,46 @@ function renderPage35(data) {
       <!-- Layer 1: Background Langit Biru Cerah -->
       <img src="${assets.background}" alt="" class="layer layer-p35-bg" draggable="false" />
 
-      <!-- Layer 2: Awan Lembut Kiri & Kanan Atas -->
-      <img src="${assets.awan}" alt="" class="layer layer-p35-awan layer-p35-awan-left" style="${p35Style('awanLeft', 'left: -0.63%; top: -0.50%; width: 51.25%; height: 20.00%; transform: scaleX(-1); z-index: 2;')}" draggable="false" />
-      <img src="${assets.awan}" alt="" class="layer layer-p35-awan layer-p35-awan-right" style="${p35Style('awanRight', 'left: 50.00%; top: -0.50%; width: 51.25%; height: 20.00%; z-index: 2;')}" draggable="false" />
+      <!-- Layer 2: Cahaya Lembut Atas -->
+      <img src="${assets.cahaya}" alt="" class="layer layer-p35-cahaya" style="${p35Style('cahaya', 'left: -1.25%; top: 0.00%; width: 102.50%; height: 30.00%; z-index: 2;')}" draggable="false" />
 
       <!-- Layer 3: Ornamen Bunga & Kilau Pojok Atas Kiri & Kanan -->
-      <img src="${assets.daunAtas}" alt="" class="layer layer-p35-daun layer-p35-daun-left" style="${p35Style('daunAtasLeft', 'left: -0.50%; top: -0.50%; width: 36.88%; height: 37.88%; transform: scaleX(-1); z-index: 4;')}" draggable="false" />
-      <img src="${assets.daunAtas}" alt="" class="layer layer-p35-daun layer-p35-daun-right" style="${p35Style('daunAtasRight', 'left: 63.63%; top: -0.50%; width: 36.88%; height: 37.88%; z-index: 4;')}" draggable="false" />
+      <img src="${assets.bunga}" alt="" class="layer layer-p35-bunga layer-p35-bunga-left" style="${p35Style('bungaLeft', 'left: -0.25%; top: -0.25%; width: 33.75%; height: 34.50%; transform: scaleX(-1); z-index: 4;')}" draggable="false" />
+      <img src="${assets.bunga}" alt="" class="layer layer-p35-bunga layer-p35-bunga-right" style="${p35Style('bungaRight', 'left: 66.50%; top: -0.25%; width: 33.75%; height: 34.50%; z-index: 4;')}" draggable="false" />
 
-      <!-- Layer 4: Rumah Gadang & Pohon Kiri, Rumah Honai & Julang Ngapak Kanan -->
-      <img src="${assets.gadang}" alt="Rumah Gadang (Sumatera Barat)" class="layer layer-p35-house" style="${p35Style('gadang', 'left: 4.00%; top: 41.25%; width: 28.75%; height: 35.38%; z-index: 4;')}" draggable="false" />
-      <img src="${assets.pohon}" alt="Pepohonan rindang" class="layer layer-p35-pohon" style="${p35Style('pohonLeft', 'left: -8.50%; top: 40.50%; width: 30.00%; height: 35.63%; z-index: 5;')}" draggable="false" />
-      <img src="${assets.honai}" alt="Rumah Honai (Papua)" class="layer layer-p35-house" style="${p35Style('honai', 'left: 57.75%; top: 53.25%; width: 29.75%; height: 23.63%; z-index: 4;')}" draggable="false" />
-      <img src="${assets.julangNgapak}" alt="Rumah Julang Ngapak (Jawa Barat)" class="layer layer-p35-house" style="${p35Style('julangNgapak', 'left: 77.25%; top: 47.75%; width: 33.13%; height: 29.00%; z-index: 5;')}" draggable="false" />
+      <!-- Layer 4: Burung Cenderawasih Kiri Atas -->
+      <img src="${assets.burung}" alt="Burung Cenderawasih" class="layer layer-p35-bird" style="${p35Style('burung', 'left: 3.13%; top: 5.25%; width: 13.75%; height: 12.00%; z-index: 6;')}" draggable="false" />
 
-      <!-- Layer 5: Hamparan Rumput & Semak Bunga -->
-      <img src="${assets.hamparanRumput}" alt="" class="layer layer-p35-hamparan" style="${p35Style('hamparanRumput', 'left: -2.25%; top: 64.50%; width: 104.50%; height: 36.00%; z-index: 6;')}" draggable="false" />
+      <!-- Layer 5: Hamparan Daun & Semak Bawah -->
+      <img src="${assets.hamparanDaun}" alt="" class="layer layer-p35-ground" style="${p35Style('hamparanDaun', 'left: -1.50%; top: 62.00%; width: 103.00%; height: 41.63%; z-index: 5;')}" draggable="false" />
 
-      <!-- Layer 6: Kartu Pesan Utama -->
-      <img
-        src="${assets.pesanUtama}"
-        alt="${title}. ${messages.join(' ')}"
-        class="layer layer-p35-card"
-        style="${p35Style('pesanUtama', 'left: 11.63%; top: 4.63%; width: 78.00%; height: 41.63%; z-index: 12;')}"
-        draggable="false"
-      />
+      <!-- Layer 6: Buku Catatan Spiral Bergaris -->
+      <img src="${assets.kertas}" alt="Buku catatan bergaris" class="layer layer-p35-notebook" style="${p35Style('kertas', 'left: 20.75%; top: 15.25%; width: 57.50%; height: 70.63%; z-index: 10;')}" draggable="false" />
+
+      <!-- Layer 7: Banner Judul "Hal menarik yang aku temukan dari buku ini:" -->
+      <img src="${assets.halMenarik}" alt="${title}" class="layer layer-p35-banner" style="${p35Style('halMenarik', 'left: 22.75%; top: -0.25%; width: 54.38%; height: 17.75%; z-index: 12;')}" draggable="false" />
       <h1 class="sr-only">${title}</h1>
 
-      <!-- Layer 7: Tombol Navigasi Floating (Audio, Home, Back, Next) -->
+      <!-- Layer 8: Area Ketik Catatan Interaktif (Tersimpan Otomatis di Browser) -->
+      <textarea
+        id="p35-notes-textarea"
+        class="p35-notes-textarea"
+        rows="13"
+        maxlength="900"
+        placeholder="Tulis hal menarik yang kamu temukan di sini..."
+        aria-label="Catatan: Hal menarik yang aku temukan dari buku ini"
+        style="${p35Style('notesArea', 'left: 29.25%; top: 19.25%; width: 43.00%; height: 62.75%; z-index: 15;')}"
+      ></textarea>
+
+      <!-- Layer 9: Bunga Rafflesia Pojok Kanan Bawah -->
+      <img src="${assets.anggrek}" alt="Bunga Rafflesia Arnoldii" class="layer layer-p35-rafflesia" style="${p35Style('anggrek', 'left: 86.25%; top: 85.75%; width: 17.25%; height: 13.50%; z-index: 14;')}" draggable="false" />
+
+      <!-- Layer 10: Tombol Navigasi Floating (Audio, Home, Back, Next) -->
       <nav class="floating-nav-dock floating-nav-dock--p35" id="floating-nav-dock" aria-label="Navigasi Halaman">
         ${controlsHTML}
       </nav>
 
-      <!-- Layer 8: Lingkaran Nomor Halaman (Kanan Bawah) -->
+      <!-- Layer 11: Lingkaran Nomor Halaman (Kanan Bawah) -->
       <div class="page-number-badge" aria-label="Halaman ${data.pageNumber}">
         <span>${data.pageNumber}</span>
       </div>
@@ -3017,7 +2992,7 @@ function renderPage35(data) {
 }
 
 function renderPage36(data) {
-  const { assets, controls, title, terms = [] } = data;
+  const { assets, controls, title, introText = '', questions = [] } = data;
   const controlsHTML = renderControlsHTML(controls);
 
   const p36Style = (key, fallback) => getCanvaStyle('page36', key) || fallback;
@@ -3031,83 +3006,63 @@ function renderPage36(data) {
       <img src="${assets.awan}" alt="" class="layer layer-p36-awan layer-p36-awan-left" style="${p36Style('awanLeft', 'left: -0.63%; top: -0.50%; width: 51.25%; height: 20.00%; transform: scaleX(-1); z-index: 2;')}" draggable="false" />
       <img src="${assets.awan}" alt="" class="layer layer-p36-awan layer-p36-awan-right" style="${p36Style('awanRight', 'left: 50.00%; top: -0.50%; width: 51.25%; height: 20.00%; z-index: 2;')}" draggable="false" />
 
-      <!-- Layer 3: Tiga Burung Merpati Terbang di Langit -->
-      <img src="${assets.burung}" alt="" class="layer layer-p36-bird layer-p36-bird-1" style="${p36Style('burung1', 'left: 6.25%; top: 0.75%; width: 13.13%; height: 13.13%; z-index: 5;')}" draggable="false" />
-      <img src="${assets.burung}" alt="" class="layer layer-p36-bird layer-p36-bird-2" style="${p36Style('burung2', 'left: 59.25%; top: 11.75%; width: 11.88%; height: 11.88%; z-index: 5;')}" draggable="false" />
-      <img src="${assets.burung}" alt="" class="layer layer-p36-bird layer-p36-bird-3" style="${p36Style('burung3', 'left: 73.50%; top: 0.75%; width: 24.00%; height: 24.00%; z-index: 6;')}" draggable="false" />
-
-      <!-- Layer 4: Rumah Gadang (Kiri), Pohon (Kiri) & Rumah Julang Ngapak (Kanan) -->
+      <!-- Layer 3: Rumah Gadang (Kiri), Pepohonan (Kiri) & Rumah Julang Ngapak (Kanan) -->
       <img src="${assets.gadang}" alt="Rumah Gadang" class="layer layer-p36-house" style="${p36Style('gadang', 'left: 2.50%; top: 51.25%; width: 18.50%; height: 22.75%; z-index: 3;')}" draggable="false" />
       <img src="${assets.pohon}" alt="Pepohonan rindang" class="layer layer-p36-pohon" style="${p36Style('pohon', 'left: -9.38%; top: 36.88%; width: 29.75%; height: 35.25%; z-index: 4;')}" draggable="false" />
       <img src="${assets.julangNgapak}" alt="Rumah Julang Ngapak" class="layer layer-p36-house" style="${p36Style('julangNgapak', 'left: 81.25%; top: 43.25%; width: 30.00%; height: 26.25%; z-index: 4;')}" draggable="false" />
 
-      <!-- Layer 5: Hamparan Rumput & Semak Bunga -->
+      <!-- Layer 4: Hamparan Rumput & Semak Bunga -->
       <img src="${assets.hamparanRumput}" alt="" class="layer layer-p36-hamparan" style="${p36Style('hamparanRumput', 'left: -2.25%; top: 64.50%; width: 104.50%; height: 36.00%; z-index: 5;')}" draggable="false" />
 
-      <!-- Layer 6: Kartu Glosarium -->
+      <!-- Layer 5: Kartu Refleksi Bersama & Ilustrasi Kucing Mengintip -->
       <img
-        src="${assets.glosarium}"
-        alt="${title}. ${terms.join(' ')}"
+        src="${assets.kartuRefleksiBersama}"
+        alt="${title}. ${introText} ${questions.join(' ')}"
         class="layer layer-p36-card"
-        style="${p36Style('glosarium', 'left: 11.00%; top: 22.63%; width: 78.00%; height: 56.38%; z-index: 12;')}"
+        style="${p36Style('kartuRefleksiBersama', 'left: 11.00%; top: 7.75%; width: 92.50%; height: 84.75%; z-index: 12;')}"
         draggable="false"
       />
       <h1 class="sr-only">${title}</h1>
 
-      <!-- Layer 7: Hamparan Bunga Warna-warni di Bawah -->
-      <img src="${assets.bungaBawah}" alt="" class="layer layer-p36-bunga" style="${p36Style('bungaBawah', 'left: -3.13%; top: 85.50%; width: 106.25%; height: 14.50%; z-index: 14;')}" draggable="false" />
-
-      <!-- Layer 8: Tombol Navigasi Floating (Audio, Home, Back, Next) -->
-      <nav class="floating-nav-dock floating-nav-dock--p36" id="floating-nav-dock" aria-label="Navigasi Halaman">
-        ${controlsHTML}
-      </nav>
-
-      <!-- Layer 9: Lingkaran Nomor Halaman (Kanan Bawah) -->
-      <div class="page-number-badge" aria-label="Halaman ${data.pageNumber}">
-        <span>${data.pageNumber}</span>
+      <!-- Layer 6: 3 Kolom Ketik Refleksi Interaktif (Tersimpan Otomatis) -->
+      <div class="p36-reflection-form" aria-label="Kolom jawaban refleksi bersama">
+        <input
+          type="text"
+          id="p36-input-1"
+          class="p36-reflection-input"
+          data-reflection-idx="1"
+          maxlength="140"
+          autocomplete="off"
+          placeholder="Tulis jawabanmu di sini..."
+          aria-label="Jawaban refleksi 1: Apa yang kamu pelajari tentang keberagaman budaya?"
+          style="${p36Style('inputLine1', 'left: 24.25%; top: 54.25%; width: 52.75%; height: 4.50%; z-index: 18;')}"
+        />
+        <input
+          type="text"
+          id="p36-input-2"
+          class="p36-reflection-input"
+          data-reflection-idx="2"
+          maxlength="140"
+          autocomplete="off"
+          placeholder="Tulis jawabanmu di sini..."
+          aria-label="Jawaban refleksi 2: Bagaimana sikapmu ketika bertemu teman yang memiliki budaya berbeda?"
+          style="${p36Style('inputLine2', 'left: 24.25%; top: 62.88%; width: 52.75%; height: 4.50%; z-index: 18;')}"
+        />
+        <input
+          type="text"
+          id="p36-input-3"
+          class="p36-reflection-input"
+          data-reflection-idx="3"
+          maxlength="140"
+          autocomplete="off"
+          placeholder="Tulis jawabanmu di sini..."
+          aria-label="Jawaban refleksi 3: Apa yang dapat kamu lakukan untuk menjaga budaya Indonesia?"
+          style="${p36Style('inputLine3', 'left: 24.25%; top: 71.38%; width: 52.75%; height: 4.50%; z-index: 18;')}"
+        />
       </div>
-    </article>
-  `;
-}
-
-function renderPage37(data) {
-  const { assets, controls, title, authorName = '', authorRole = '', authorBio = '' } = data;
-  const controlsHTML = renderControlsHTML(controls);
-
-  const p37Style = (key, fallback) => getCanvaStyle('page37', key) || fallback;
-
-  return `
-    <article class="page-37-canvas page-canvas" data-page="${data.pageNumber}" aria-label="Halaman ${data.pageNumber}: ${title}">
-      <!-- Layer 1: Background Langit Biru Cerah -->
-      <img src="${assets.background}" alt="" class="layer layer-p37-bg" draggable="false" />
-
-      <!-- Layer 2: Hamparan Rumput & Semak Bunga -->
-      <img src="${assets.hamparanRumput}" alt="" class="layer layer-p37-hamparan" style="${p37Style('hamparanRumput', 'left: -3.13%; top: 63.75%; width: 106.25%; height: 36.75%; z-index: 3;')}" draggable="false" />
-
-      <!-- Layer 3: Burung Merpati Terbang Kiri Atas -->
-      <img src="${assets.burung}" alt="" class="layer layer-p37-bird" style="${p37Style('burung', 'left: 12.88%; top: 10.25%; width: 14.50%; height: 14.63%; z-index: 5;')}" draggable="false" />
-
-      <!-- Layer 4: Bingkai Bunga 4 Sudut (Kiri Atas, Kanan Atas, Kiri Bawah, Kanan Bawah) -->
-      <img src="${assets.bunga}" alt="" class="layer layer-p37-bunga" style="${p37Style('bungaTopLeft', 'left: 0.00%; top: 0.00%; width: 41.88%; height: 37.00%; transform: scaleX(-1); z-index: 6;')}" draggable="false" />
-      <img src="${assets.bunga}" alt="" class="layer layer-p37-bunga" style="${p37Style('bungaTopRight', 'left: 58.13%; top: 0.00%; width: 41.88%; height: 37.00%; z-index: 6;')}" draggable="false" />
-      <img src="${assets.bunga}" alt="" class="layer layer-p37-bunga" style="${p37Style('bungaBottomLeft', 'left: 0.00%; top: 63.00%; width: 41.88%; height: 37.00%; transform: scaleX(-1) scaleY(-1); z-index: 6;')}" draggable="false" />
-      <img src="${assets.bunga}" alt="" class="layer layer-p37-bunga" style="${p37Style('bungaBottomRight', 'left: 58.13%; top: 63.00%; width: 41.88%; height: 37.00%; transform: scaleY(-1); z-index: 6;')}" draggable="false" />
-
-      <!-- Layer 5: Judul Pill "Profil Penulis" -->
-      <img src="${assets.profilPenulis}" alt="${title}" class="layer layer-p37-title" style="${p37Style('profilPenulis', 'left: 29.75%; top: 13.50%; width: 40.50%; height: 11.38%; z-index: 12;')}" draggable="false" />
-      <h1 class="sr-only">${title}</h1>
-
-      <!-- Layer 6: Kartu Bio Profil Penulis -->
-      <img
-        src="${assets.kartuPenulis}"
-        alt="${authorName}, ${authorRole}. ${authorBio}"
-        class="layer layer-p37-card"
-        style="${p37Style('kartuPenulis', 'left: 1.50%; top: 27.63%; width: 96.00%; height: 47.13%; z-index: 12;')}"
-        draggable="false"
-      />
 
       <!-- Layer 7: Tombol Navigasi Floating (Audio, Home, Back, Next) -->
-      <nav class="floating-nav-dock floating-nav-dock--p37" id="floating-nav-dock" aria-label="Navigasi Halaman">
+      <nav class="floating-nav-dock floating-nav-dock--p36" id="floating-nav-dock" aria-label="Navigasi Halaman">
         ${controlsHTML}
       </nav>
 
@@ -3119,53 +3074,49 @@ function renderPage37(data) {
   `;
 }
 
-function renderPage38(data) {
-  const { assets, controls, title, subtitle } = data;
+function renderPage37(data) {
+  const { assets, controls, title, terms = [] } = data;
   const controlsHTML = renderControlsHTML(controls);
 
-  const p38Style = (key, fallback) => getCanvaStyle('page38', key) || fallback;
+  const p37Style = (key, fallback) => getCanvaStyle('page37', key) || fallback;
 
   return `
-    <article class="page-38-canvas page-canvas" data-page="${data.pageNumber}" aria-label="Halaman ${data.pageNumber}: ${title}">
+    <article class="page-37-canvas page-canvas" data-page="${data.pageNumber}" aria-label="Halaman ${data.pageNumber}: ${title}">
       <!-- Layer 1: Background Langit Biru Cerah -->
-      <img src="${assets.background}" alt="" class="layer layer-p38-bg" draggable="false" />
+      <img src="${assets.background}" alt="" class="layer layer-p37-bg" draggable="false" />
 
-      <!-- Layer 2: Awan Batik Mega Mendung Kiri & Kanan -->
-      <img src="${assets.awan}" alt="" class="layer layer-p38-awan layer-p38-awan-a" style="${p38Style('awan1', 'left: -3.13%; top: 0.00%; width: 27.50%; height: 10.75%; z-index: 2;')}" draggable="false" />
-      <img src="${assets.awan}" alt="" class="layer layer-p38-awan layer-p38-awan-b" style="${p38Style('awan2', 'left: -6.88%; top: 10.63%; width: 26.88%; height: 10.50%; z-index: 2;')}" draggable="false" />
-      <img src="${assets.awan}" alt="" class="layer layer-p38-awan layer-p38-awan-a" style="${p38Style('awan3', 'left: 19.38%; top: 5.25%; width: 27.75%; height: 10.88%; z-index: 2;')}" draggable="false" />
-      <img src="${assets.awan}" alt="" class="layer layer-p38-awan layer-p38-awan-b" style="${p38Style('awan4', 'left: 10.25%; top: 18.50%; width: 25.00%; height: 9.75%; z-index: 2;')}" draggable="false" />
-      <img src="${assets.awan}" alt="" class="layer layer-p38-awan layer-p38-awan-b" style="${p38Style('awan5', 'left: 69.38%; top: 0.00%; width: 27.50%; height: 10.75%; z-index: 2;')}" draggable="false" />
-      <img src="${assets.awan}" alt="" class="layer layer-p38-awan layer-p38-awan-a" style="${p38Style('awan6', 'left: 83.13%; top: 10.75%; width: 27.50%; height: 10.75%; z-index: 2;')}" draggable="false" />
-      <img src="${assets.awan}" alt="" class="layer layer-p38-awan layer-p38-awan-b" style="${p38Style('awan7', 'left: 64.75%; top: 16.25%; width: 27.25%; height: 10.63%; z-index: 2;')}" draggable="false" />
-      <img src="${assets.awan}" alt="" class="layer layer-p38-awan layer-p38-awan-a" style="${p38Style('awan8', 'left: 81.50%; top: 23.25%; width: 27.50%; height: 10.75%; z-index: 2;')}" draggable="false" />
+      <!-- Layer 2: Awan Lembut Kiri & Kanan Atas -->
+      <img src="${assets.awan}" alt="" class="layer layer-p37-awan layer-p37-awan-left" style="${p37Style('awanLeft', 'left: -0.63%; top: -0.50%; width: 51.25%; height: 20.00%; transform: scaleX(-1); z-index: 2;')}" draggable="false" />
+      <img src="${assets.awan}" alt="" class="layer layer-p37-awan layer-p37-awan-right" style="${p37Style('awanRight', 'left: 50.00%; top: -0.50%; width: 51.25%; height: 20.00%; z-index: 2;')}" draggable="false" />
 
-      <!-- Layer 3: Bukit Kuning, Jalan Setapak & Kolam Air -->
-      <img src="${assets.jalanSetapak}" alt="" class="layer layer-p38-ground" style="${p38Style('jalanSetapak', 'left: 0.00%; top: 68.75%; width: 100.00%; height: 31.75%; z-index: 5;')}" draggable="false" />
-      <img src="${assets.air}" alt="" class="layer layer-p38-decor" style="${p38Style('air', 'left: 18.50%; top: 84.75%; width: 29.13%; height: 10.25%; z-index: 7;')}" draggable="false" />
+      <!-- Layer 3: Tiga Burung Merpati Terbang di Langit -->
+      <img src="${assets.burung}" alt="" class="layer layer-p37-bird layer-p37-bird-1" style="${p37Style('burung1', 'left: 6.25%; top: 0.75%; width: 13.13%; height: 13.13%; z-index: 5;')}" draggable="false" />
+      <img src="${assets.burung}" alt="" class="layer layer-p37-bird layer-p37-bird-2" style="${p37Style('burung2', 'left: 59.25%; top: 11.75%; width: 11.88%; height: 11.88%; z-index: 5;')}" draggable="false" />
+      <img src="${assets.burung}" alt="" class="layer layer-p37-bird layer-p37-bird-3" style="${p37Style('burung3', 'left: 73.50%; top: 0.75%; width: 24.00%; height: 24.00%; z-index: 6;')}" draggable="false" />
 
-      <!-- Layer 4: Pohon Kiri, Rumah Julang Ngapak & Pohon Kanan -->
-      <img src="${assets.julangNgapak}" alt="Rumah Julang Ngapak" class="layer layer-p38-house" style="${p38Style('julangNgapak', 'left: 78.25%; top: 56.75%; width: 22.25%; height: 27.25%; z-index: 7;')}" draggable="false" />
-      <img src="${assets.pohonKiri}" alt="Pohon rindang kiri" class="layer layer-p38-pohon" style="${p38Style('pohonKiri', 'left: -0.25%; top: 32.25%; width: 28.00%; height: 49.88%; z-index: 8;')}" draggable="false" />
-      <img src="${assets.pohon}" alt="Pohon rindang kanan" class="layer layer-p38-pohon" style="${p38Style('pohonKanan', 'left: 66.50%; top: 33.00%; width: 44.63%; height: 46.75%; z-index: 8;')}" draggable="false" />
+      <!-- Layer 4: Rumah Gadang (Kiri), Pohon (Kiri) & Rumah Julang Ngapak (Kanan) -->
+      <img src="${assets.gadang}" alt="Rumah Gadang" class="layer layer-p37-house" style="${p37Style('gadang', 'left: 2.50%; top: 51.25%; width: 18.50%; height: 22.75%; z-index: 3;')}" draggable="false" />
+      <img src="${assets.pohon}" alt="Pepohonan rindang" class="layer layer-p37-pohon" style="${p37Style('pohon', 'left: -9.38%; top: 36.88%; width: 29.75%; height: 35.25%; z-index: 4;')}" draggable="false" />
+      <img src="${assets.julangNgapak}" alt="Rumah Julang Ngapak" class="layer layer-p37-house" style="${p37Style('julangNgapak', 'left: 81.25%; top: 43.25%; width: 30.00%; height: 26.25%; z-index: 4;')}" draggable="false" />
 
-      <!-- Layer 5: Semak Bunga Bawah Kiri & Kanan -->
-      <img src="${assets.bungaBawah}" alt="" class="layer layer-p38-decor" style="${p38Style('bungaBawahLeft', 'left: -2.25%; top: 71.75%; width: 33.75%; height: 29.25%; transform: scaleX(-1); z-index: 10;')}" draggable="false" />
-      <img src="${assets.bungaBawah}" alt="" class="layer layer-p38-decor" style="${p38Style('bungaBawahRight', 'left: 66.25%; top: 69.50%; width: 35.75%; height: 31.00%; z-index: 10;')}" draggable="false" />
+      <!-- Layer 5: Hamparan Rumput & Semak Bunga -->
+      <img src="${assets.hamparanRumput}" alt="" class="layer layer-p37-hamparan" style="${p37Style('hamparanRumput', 'left: -2.25%; top: 64.50%; width: 104.50%; height: 36.00%; z-index: 5;')}" draggable="false" />
 
-      <!-- Layer 6: Alat Musik Tradisional & Bunga Rafflesia -->
-      <img src="${assets.alatMusikLainnya}" alt="Alat musik tradisional" class="layer layer-p38-prop" style="${p38Style('alatMusikLainnya', 'left: 23.50%; top: 76.75%; width: 14.88%; height: 7.38%; z-index: 11;')}" draggable="false" />
-      <img src="${assets.gendang}" alt="Gendang dan seruling tradisional" class="layer layer-p38-prop" style="${p38Style('gendang', 'left: 9.75%; top: 71.13%; width: 19.00%; height: 16.75%; z-index: 12;')}" draggable="false" />
-      <img src="${assets.bungaAngrek}" alt="Bunga Rafflesia Arnoldii" class="layer layer-p38-prop" style="${p38Style('bungaAngrek', 'left: 74.50%; top: 74.63%; width: 20.75%; height: 13.25%; z-index: 12;')}" draggable="false" />
+      <!-- Layer 6: Kartu Glosarium -->
+      <img
+        src="${assets.glosarium}"
+        alt="${title}. ${terms.join(' ')}"
+        class="layer layer-p37-card"
+        style="${p37Style('glosarium', 'left: 11.00%; top: 22.63%; width: 78.00%; height: 56.38%; z-index: 12;')}"
+        draggable="false"
+      />
+      <h1 class="sr-only">${title}</h1>
 
-      <!-- Layer 7: Burung Cenderawasih & Teks Penutup -->
-      <img src="${assets.burung}" alt="Burung Cenderawasih" class="layer layer-p38-bird" style="${p38Style('burung', 'left: 10.63%; top: 5.38%; width: 17.75%; height: 15.38%; z-index: 13;')}" draggable="false" />
-      <img src="${assets.terimaKasih}" alt="${title}" class="layer layer-p38-title" style="${p38Style('terimaKasih', 'left: 13.75%; top: 16.13%; width: 74.63%; height: 31.75%; z-index: 14;')}" draggable="false" />
-      <img src="${assets.sampaiJumpa}" alt="${subtitle}" class="layer layer-p38-title" style="${p38Style('sampaiJumpa', 'left: 9.75%; top: 45.00%; width: 81.63%; height: 23.50%; z-index: 14;')}" draggable="false" />
-      <h1 class="sr-only">${title} ${subtitle}</h1>
+      <!-- Layer 7: Hamparan Bunga Warna-warni di Bawah -->
+      <img src="${assets.bungaBawah}" alt="" class="layer layer-p37-bunga" style="${p37Style('bungaBawah', 'left: -3.13%; top: 85.50%; width: 106.25%; height: 14.50%; z-index: 14;')}" draggable="false" />
 
       <!-- Layer 8: Tombol Navigasi Floating (Audio, Home, Back, Next) -->
-      <nav class="floating-nav-dock floating-nav-dock--p38" id="floating-nav-dock" aria-label="Navigasi Halaman Penutup">
+      <nav class="floating-nav-dock floating-nav-dock--p37" id="floating-nav-dock" aria-label="Navigasi Halaman">
         ${controlsHTML}
       </nav>
 
@@ -3177,8 +3128,57 @@ function renderPage38(data) {
   `;
 }
 
+function renderPage38(data) {
+  const { assets, controls, title, authorName = '', authorRole = '', authorBio = '' } = data;
+  const controlsHTML = renderControlsHTML(controls);
+
+  const p38Style = (key, fallback) => getCanvaStyle('page38', key) || fallback;
+
+  return `
+    <article class="page-38-canvas page-canvas" data-page="${data.pageNumber}" aria-label="Halaman ${data.pageNumber}: ${title}">
+      <!-- Layer 1: Background Langit Biru Cerah -->
+      <img src="${assets.background}" alt="" class="layer layer-p38-bg" draggable="false" />
+
+      <!-- Layer 2: Hamparan Rumput & Semak Bunga -->
+      <img src="${assets.hamparanRumput}" alt="" class="layer layer-p38-hamparan" style="${p38Style('hamparanRumput', 'left: -3.13%; top: 63.75%; width: 106.25%; height: 36.75%; z-index: 3;')}" draggable="false" />
+
+      <!-- Layer 3: Burung Merpati Terbang Kiri Atas -->
+      <img src="${assets.burung}" alt="" class="layer layer-p38-bird" style="${p38Style('burung', 'left: 12.88%; top: 10.25%; width: 14.50%; height: 14.63%; z-index: 5;')}" draggable="false" />
+
+      <!-- Layer 4: Bingkai Bunga 4 Sudut (Kiri Atas, Kanan Atas, Kiri Bawah, Kanan Bawah) -->
+      <img src="${assets.bunga}" alt="" class="layer layer-p38-bunga" style="${p38Style('bungaTopLeft', 'left: 0.00%; top: 0.00%; width: 41.88%; height: 37.00%; transform: scaleX(-1); z-index: 6;')}" draggable="false" />
+      <img src="${assets.bunga}" alt="" class="layer layer-p38-bunga" style="${p38Style('bungaTopRight', 'left: 58.13%; top: 0.00%; width: 41.88%; height: 37.00%; z-index: 6;')}" draggable="false" />
+      <img src="${assets.bunga}" alt="" class="layer layer-p38-bunga" style="${p38Style('bungaBottomLeft', 'left: 0.00%; top: 63.00%; width: 41.88%; height: 37.00%; transform: scaleX(-1) scaleY(-1); z-index: 6;')}" draggable="false" />
+      <img src="${assets.bunga}" alt="" class="layer layer-p38-bunga" style="${p38Style('bungaBottomRight', 'left: 58.13%; top: 63.00%; width: 41.88%; height: 37.00%; transform: scaleY(-1); z-index: 6;')}" draggable="false" />
+
+      <!-- Layer 5: Judul Pill "Profil Penulis" -->
+      <img src="${assets.profilPenulis}" alt="${title}" class="layer layer-p38-title" style="${p38Style('profilPenulis', 'left: 29.75%; top: 13.50%; width: 40.50%; height: 11.38%; z-index: 12;')}" draggable="false" />
+      <h1 class="sr-only">${title}</h1>
+
+      <!-- Layer 6: Kartu Bio Profil Penulis -->
+      <img
+        src="${assets.kartuPenulis}"
+        alt="${authorName}, ${authorRole}. ${authorBio}"
+        class="layer layer-p38-card"
+        style="${p38Style('kartuPenulis', 'left: 1.50%; top: 27.63%; width: 96.00%; height: 47.13%; z-index: 12;')}"
+        draggable="false"
+      />
+
+      <!-- Layer 7: Tombol Navigasi Floating (Audio, Home, Back, Next) -->
+      <nav class="floating-nav-dock floating-nav-dock--p38" id="floating-nav-dock" aria-label="Navigasi Halaman">
+        ${controlsHTML}
+      </nav>
+
+      <!-- Layer 8: Lingkaran Nomor Halaman (Kanan Bawah) -->
+      <div class="page-number-badge" aria-label="Halaman ${data.pageNumber}">
+        <span>${data.pageNumber}</span>
+      </div>
+    </article>
+  `;
+}
+
 function renderPage39(data) {
-  const { assets, controls, title } = data;
+  const { assets, controls, title, subtitle } = data;
   const controlsHTML = renderControlsHTML(controls);
 
   const p39Style = (key, fallback) => getCanvaStyle('page39', key) || fallback;
@@ -3188,46 +3188,46 @@ function renderPage39(data) {
       <!-- Layer 1: Background Langit Biru Cerah -->
       <img src="${assets.background}" alt="" class="layer layer-p39-bg" draggable="false" />
 
-      <!-- Layer 2: Cahaya Lembut Atas -->
-      <img src="${assets.cahaya}" alt="" class="layer layer-p39-cahaya" style="${p39Style('cahaya', 'left: -1.25%; top: 0.00%; width: 102.50%; height: 30.00%; z-index: 2;')}" draggable="false" />
+      <!-- Layer 2: Awan Batik Mega Mendung Kiri & Kanan -->
+      <img src="${assets.awan}" alt="" class="layer layer-p39-awan layer-p39-awan-a" style="${p39Style('awan1', 'left: -3.13%; top: 0.00%; width: 27.50%; height: 10.75%; z-index: 2;')}" draggable="false" />
+      <img src="${assets.awan}" alt="" class="layer layer-p39-awan layer-p39-awan-b" style="${p39Style('awan2', 'left: -6.88%; top: 10.63%; width: 26.88%; height: 10.50%; z-index: 2;')}" draggable="false" />
+      <img src="${assets.awan}" alt="" class="layer layer-p39-awan layer-p39-awan-a" style="${p39Style('awan3', 'left: 19.38%; top: 5.25%; width: 27.75%; height: 10.88%; z-index: 2;')}" draggable="false" />
+      <img src="${assets.awan}" alt="" class="layer layer-p39-awan layer-p39-awan-b" style="${p39Style('awan4', 'left: 10.25%; top: 18.50%; width: 25.00%; height: 9.75%; z-index: 2;')}" draggable="false" />
+      <img src="${assets.awan}" alt="" class="layer layer-p39-awan layer-p39-awan-b" style="${p39Style('awan5', 'left: 69.38%; top: 0.00%; width: 27.50%; height: 10.75%; z-index: 2;')}" draggable="false" />
+      <img src="${assets.awan}" alt="" class="layer layer-p39-awan layer-p39-awan-a" style="${p39Style('awan6', 'left: 83.13%; top: 10.75%; width: 27.50%; height: 10.75%; z-index: 2;')}" draggable="false" />
+      <img src="${assets.awan}" alt="" class="layer layer-p39-awan layer-p39-awan-b" style="${p39Style('awan7', 'left: 64.75%; top: 16.25%; width: 27.25%; height: 10.63%; z-index: 2;')}" draggable="false" />
+      <img src="${assets.awan}" alt="" class="layer layer-p39-awan layer-p39-awan-a" style="${p39Style('awan8', 'left: 81.50%; top: 23.25%; width: 27.50%; height: 10.75%; z-index: 2;')}" draggable="false" />
 
-      <!-- Layer 3: Ornamen Bunga & Kilau Pojok Atas Kiri & Kanan -->
-      <img src="${assets.bunga}" alt="" class="layer layer-p39-bunga layer-p39-bunga-left" style="${p39Style('bungaLeft', 'left: -0.25%; top: -0.25%; width: 33.75%; height: 34.50%; transform: scaleX(-1); z-index: 4;')}" draggable="false" />
-      <img src="${assets.bunga}" alt="" class="layer layer-p39-bunga layer-p39-bunga-right" style="${p39Style('bungaRight', 'left: 66.50%; top: -0.25%; width: 33.75%; height: 34.50%; z-index: 4;')}" draggable="false" />
+      <!-- Layer 3: Bukit Kuning, Jalan Setapak & Kolam Air -->
+      <img src="${assets.jalanSetapak}" alt="" class="layer layer-p39-ground" style="${p39Style('jalanSetapak', 'left: 0.00%; top: 68.75%; width: 100.00%; height: 31.75%; z-index: 5;')}" draggable="false" />
+      <img src="${assets.air}" alt="" class="layer layer-p39-decor" style="${p39Style('air', 'left: 18.50%; top: 84.75%; width: 29.13%; height: 10.25%; z-index: 7;')}" draggable="false" />
 
-      <!-- Layer 4: Burung Cenderawasih Kiri Atas -->
-      <img src="${assets.burung}" alt="Burung Cenderawasih" class="layer layer-p39-bird" style="${p39Style('burung', 'left: 3.13%; top: 5.25%; width: 13.75%; height: 12.00%; z-index: 6;')}" draggable="false" />
+      <!-- Layer 4: Pohon Kiri, Rumah Julang Ngapak & Pohon Kanan -->
+      <img src="${assets.julangNgapak}" alt="Rumah Julang Ngapak" class="layer layer-p39-house" style="${p39Style('julangNgapak', 'left: 78.25%; top: 56.75%; width: 22.25%; height: 27.25%; z-index: 7;')}" draggable="false" />
+      <img src="${assets.pohonKiri}" alt="Pohon rindang kiri" class="layer layer-p39-pohon" style="${p39Style('pohonKiri', 'left: -0.25%; top: 32.25%; width: 28.00%; height: 49.88%; z-index: 8;')}" draggable="false" />
+      <img src="${assets.pohon}" alt="Pohon rindang kanan" class="layer layer-p39-pohon" style="${p39Style('pohonKanan', 'left: 66.50%; top: 33.00%; width: 44.63%; height: 46.75%; z-index: 8;')}" draggable="false" />
 
-      <!-- Layer 5: Hamparan Daun & Semak Bawah -->
-      <img src="${assets.hamparanDaun}" alt="" class="layer layer-p39-ground" style="${p39Style('hamparanDaun', 'left: -1.50%; top: 62.00%; width: 103.00%; height: 41.63%; z-index: 5;')}" draggable="false" />
+      <!-- Layer 5: Semak Bunga Bawah Kiri & Kanan -->
+      <img src="${assets.bungaBawah}" alt="" class="layer layer-p39-decor" style="${p39Style('bungaBawahLeft', 'left: -2.25%; top: 71.75%; width: 33.75%; height: 29.25%; transform: scaleX(-1); z-index: 10;')}" draggable="false" />
+      <img src="${assets.bungaBawah}" alt="" class="layer layer-p39-decor" style="${p39Style('bungaBawahRight', 'left: 66.25%; top: 69.50%; width: 35.75%; height: 31.00%; z-index: 10;')}" draggable="false" />
 
-      <!-- Layer 6: Buku Catatan Spiral Bergaris -->
-      <img src="${assets.kertas}" alt="Buku catatan bergaris" class="layer layer-p39-notebook" style="${p39Style('kertas', 'left: 20.75%; top: 15.25%; width: 57.50%; height: 70.63%; z-index: 10;')}" draggable="false" />
+      <!-- Layer 6: Alat Musik Tradisional & Bunga Rafflesia -->
+      <img src="${assets.alatMusikLainnya}" alt="Alat musik tradisional" class="layer layer-p39-prop" style="${p39Style('alatMusikLainnya', 'left: 23.50%; top: 76.75%; width: 14.88%; height: 7.38%; z-index: 11;')}" draggable="false" />
+      <img src="${assets.gendang}" alt="Gendang dan seruling tradisional" class="layer layer-p39-prop" style="${p39Style('gendang', 'left: 9.75%; top: 71.13%; width: 19.00%; height: 16.75%; z-index: 12;')}" draggable="false" />
+      <img src="${assets.bungaAngrek}" alt="Bunga Rafflesia Arnoldii" class="layer layer-p39-prop" style="${p39Style('bungaAngrek', 'left: 74.50%; top: 74.63%; width: 20.75%; height: 13.25%; z-index: 12;')}" draggable="false" />
 
-      <!-- Layer 7: Banner Judul "Hal menarik yang aku temukan dari buku ini:" -->
-      <img src="${assets.halMenarik}" alt="${title}" class="layer layer-p39-banner" style="${p39Style('halMenarik', 'left: 22.75%; top: -0.25%; width: 54.38%; height: 17.75%; z-index: 12;')}" draggable="false" />
-      <h1 class="sr-only">${title}</h1>
+      <!-- Layer 7: Burung Cenderawasih & Teks Penutup -->
+      <img src="${assets.burung}" alt="Burung Cenderawasih" class="layer layer-p39-bird" style="${p39Style('burung', 'left: 10.63%; top: 5.38%; width: 17.75%; height: 15.38%; z-index: 13;')}" draggable="false" />
+      <img src="${assets.terimaKasih}" alt="${title}" class="layer layer-p39-title" style="${p39Style('terimaKasih', 'left: 13.75%; top: 16.13%; width: 74.63%; height: 31.75%; z-index: 14;')}" draggable="false" />
+      <img src="${assets.sampaiJumpa}" alt="${subtitle}" class="layer layer-p39-title" style="${p39Style('sampaiJumpa', 'left: 9.75%; top: 45.00%; width: 81.63%; height: 23.50%; z-index: 14;')}" draggable="false" />
+      <h1 class="sr-only">${title} ${subtitle}</h1>
 
-      <!-- Layer 8: Area Ketik Catatan Interaktif (Tersimpan Otomatis di Browser) -->
-      <textarea
-        id="p39-notes-textarea"
-        class="p39-notes-textarea"
-        rows="13"
-        maxlength="900"
-        placeholder="Tulis hal menarik yang kamu temukan di sini..."
-        aria-label="Catatan: Hal menarik yang aku temukan dari buku ini"
-        style="${p39Style('notesArea', 'left: 29.25%; top: 19.25%; width: 43.00%; height: 62.75%; z-index: 15;')}"
-      ></textarea>
-
-      <!-- Layer 9: Bunga Rafflesia Pojok Kanan Bawah -->
-      <img src="${assets.anggrek}" alt="Bunga Rafflesia Arnoldii" class="layer layer-p39-rafflesia" style="${p39Style('anggrek', 'left: 86.25%; top: 85.75%; width: 17.25%; height: 13.50%; z-index: 14;')}" draggable="false" />
-
-      <!-- Layer 10: Tombol Navigasi Floating (Audio, Home, Back, Next) -->
-      <nav class="floating-nav-dock floating-nav-dock--p39" id="floating-nav-dock" aria-label="Navigasi Halaman">
+      <!-- Layer 8: Tombol Navigasi Floating (Audio, Home, Back, Next) -->
+      <nav class="floating-nav-dock floating-nav-dock--p39" id="floating-nav-dock" aria-label="Navigasi Halaman Penutup">
         ${controlsHTML}
       </nav>
 
-      <!-- Layer 11: Lingkaran Nomor Halaman (Kanan Bawah) -->
+      <!-- Layer 9: Lingkaran Nomor Halaman (Kanan Bawah) -->
       <div class="page-number-badge" aria-label="Halaman ${data.pageNumber}">
         <span>${data.pageNumber}</span>
       </div>

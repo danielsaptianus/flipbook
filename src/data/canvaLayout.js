@@ -1490,25 +1490,9 @@ export const canvaLayouts = {
   },
 
   // ==========================================================
-  // HALAMAN 34 (REFLEKSI BERSAMA)
+  // HALAMAN 34 (PESAN UTAMA)
   // ==========================================================
   page34: {
-    awanLeft:              { x: -0.05, y: -0.04, w: 4.10, h: 1.60, rotate: 0, flipH: true, zIndex: 2 },
-    awanRight:             { x:  4.00, y: -0.04, w: 4.10, h: 1.60, rotate: 0, zIndex: 2 },
-    gadang:                { x:  0.20, y:  4.10, w: 1.48, h: 1.82, rotate: 0, zIndex: 3 },
-    pohon:                 { x: -0.75, y:  2.95, w: 2.38, h: 2.82, rotate: 0, zIndex: 4 },
-    julangNgapak:          { x:  6.50, y:  3.46, w: 2.40, h: 2.10, rotate: 0, zIndex: 4 },
-    hamparanRumput:        { x: -0.18, y:  5.16, w: 8.36, h: 2.88, rotate: 0, zIndex: 5 },
-    kartuRefleksiBersama:  { x:  0.88, y:  0.62, w: 7.40, h: 6.78, rotate: 0, zIndex: 12 },
-    inputLine1:            { x:  1.94, y:  4.34, w: 4.22, h: 0.36, rotate: 0, zIndex: 18 },
-    inputLine2:            { x:  1.94, y:  5.03, w: 4.22, h: 0.36, rotate: 0, zIndex: 18 },
-    inputLine3:            { x:  1.94, y:  5.71, w: 4.22, h: 0.36, rotate: 0, zIndex: 18 },
-  },
-
-  // ==========================================================
-  // HALAMAN 35 (PESAN UTAMA)
-  // ==========================================================
-  page35: {
     awanLeft:        { x: -0.05, y: -0.04, w: 4.10, h: 1.60, rotate: 0, flipH: true, zIndex: 2 },
     awanRight:       { x:  4.00, y: -0.04, w: 4.10, h: 1.60, rotate: 0, zIndex: 2 },
     daunAtasLeft:    { x: -0.04, y: -0.04, w: 2.95, h: 3.03, rotate: 0, flipH: true, zIndex: 4 },
@@ -1522,9 +1506,40 @@ export const canvaLayouts = {
   },
 
   // ==========================================================
-  // HALAMAN 36 (GLOSARIUM)
+  // HALAMAN 35 (CATATAN: HAL MENARIK YANG AKU TEMUKAN)
+  // ==========================================================
+  page35: {
+    cahaya:        { x: -0.10, y:  0.00, w: 8.20, h: 2.40, rotate: 0, zIndex: 2 },
+    bungaLeft:     { x: -0.03, y: 5.72, w: 2.25, h: 2.5, rotate: 0, flipH: true, zIndex: 4 },
+    bungaRight:    { x:  5.54, y: 5.5, w: 2.88, h: 2.5, rotate: 0, zIndex: 4 },
+    burung:        { x:  0.85, y:  0.43, w: 1.41, h: 1.22, rotate: 0, zIndex: 6 },
+    hamparanDaun:  { x: -0.12, y:  4.96, w: 8.24, h: 3.33, rotate: 0, zIndex: 5 },
+    kertas:        { x:  1.66, y:  1.22, w: 4.60, h: 5.65, rotate: 0, zIndex: 10 },
+    halMenarik:    { x:  1.82, y: -0.02, w: 4.35, h: 1.42, rotate: 0, zIndex: 12 },
+    anggrek:       { x:  6.90, y:  6.86, w: 1.38, h: 1.08, rotate: 0, zIndex: 14 },
+    notesArea:     { x:  2.34, y:  1.54, w: 3.44, h: 5.02, rotate: 0, zIndex: 15 },
+  },
+
+  // ==========================================================
+  // HALAMAN 36 (REFLEKSI BERSAMA)
   // ==========================================================
   page36: {
+    awanLeft:              { x: -0.05, y: -0.04, w: 4.10, h: 1.60, rotate: 0, flipH: true, zIndex: 2 },
+    awanRight:             { x:  4.00, y: -0.04, w: 4.10, h: 1.60, rotate: 0, zIndex: 2 },
+    gadang:                { x:  0.20, y:  4.10, w: 1.48, h: 1.82, rotate: 0, zIndex: 3 },
+    pohon:                 { x: -0.75, y:  2.95, w: 2.38, h: 2.82, rotate: 0, zIndex: 4 },
+    julangNgapak:          { x:  6.50, y:  3.46, w: 2.40, h: 2.10, rotate: 0, zIndex: 4 },
+    hamparanRumput:        { x: -0.18, y:  5.16, w: 8.36, h: 2.88, rotate: 0, zIndex: 5 },
+    kartuRefleksiBersama:  { x:  0.88, y:  0.62, w: 7.40, h: 6.78, rotate: 0, zIndex: 12 },
+    inputLine1:            { x:  1.94, y:  4.34, w: 4.22, h: 0.36, rotate: 0, zIndex: 18 },
+    inputLine2:            { x:  1.94, y:  5.03, w: 4.22, h: 0.36, rotate: 0, zIndex: 18 },
+    inputLine3:            { x:  1.94, y:  5.71, w: 4.22, h: 0.36, rotate: 0, zIndex: 18 },
+  },
+
+  // ==========================================================
+  // HALAMAN 37 (GLOSARIUM)
+  // ==========================================================
+  page37: {
     awanLeft:        { x: -0.05, y: -0.04, w: 4.10, h: 1.60, rotate: 0, flipH: true, zIndex: 2 },
     awanRight:       { x:  4.00, y: -0.04, w: 4.10, h: 1.60, rotate: 0, zIndex: 2 },
     burung1:         { x:  0.50, y:  0.06, w: 1.05, h: 1.05, rotate: 0, zIndex: 5 },
@@ -1535,13 +1550,13 @@ export const canvaLayouts = {
     julangNgapak:    { x:  6.28, y:  3.48, w: 2.78, h: 2.43, rotate: 0, zIndex: 4 },
     hamparanRumput:  { x: -0.18, y:  5.16, w: 8.36, h: 2.88, rotate: 0, zIndex: 5 },
     glosarium:       { x:  0.88, y:  1.81, w: 6.24, h: 4.51, rotate: 0, zIndex: 12 },
-    bungaBawah:      { x: -0.25, y:  6.84, w: 8.50, h: 1.16, rotate: 0, zIndex: 14 },
+    bungaBawah:      { x: -0.33, y:  6.89, w: 11.53, h: 1.33, rotate: 0, zIndex: 14 },
   },
 
   // ==========================================================
-  // HALAMAN 37 (PROFIL PENULIS)
+  // HALAMAN 38 (PROFIL PENULIS)
   // ==========================================================
-  page37: {
+  page38: {
     hamparanRumput:   { x: -0.25, y:  5.10, w: 8.50, h: 2.94, rotate: 0, zIndex: 3 },
     burung:           { x:  1.03, y:  0.82, w: 1.16, h: 1.17, rotate: 0, zIndex: 5 },
     bungaTopLeft:     { x:  0.00, y:  0.00, w: 3.35, h: 2.96, rotate: 0, flipH: true, zIndex: 6 },
@@ -1553,9 +1568,9 @@ export const canvaLayouts = {
   },
 
   // ==========================================================
-  // HALAMAN 38 (PENUTUP - TERIMA KASIH & SAMPAI JUMPA)
+  // HALAMAN 39 (PENUTUP - TERIMA KASIH & SAMPAI JUMPA)
   // ==========================================================
-  page38: {
+  page39: {
     // 8 Awan Mega Mendung (4 Kiri, 4 Kanan)
     awan1:            { x: -0.25, y:  0.00, w: 2.20, h: 0.86, rotate: 0, zIndex: 2 },
     awan2:            { x: -0.55, y:  0.85, w: 2.15, h: 0.84, rotate: 0, zIndex: 2 },
@@ -1588,21 +1603,6 @@ export const canvaLayouts = {
     burung:           { x:  0.85, y:  0.43, w: 1.42, h: 1.23, rotate: 0, zIndex: 13 },
     terimaKasih:      { x:  1.10, y:  1.29, w: 5.97, h: 2.54, rotate: 0, zIndex: 14 },
     sampaiJumpa:      { x:  0.78, y:  3.60, w: 6.53, h: 1.88, rotate: 0, zIndex: 14 },
-  },
-
-  // ==========================================================
-  // HALAMAN 39 (CATATAN: HAL MENARIK YANG AKU TEMUKAN)
-  // ==========================================================
-  page39: {
-    cahaya:        { x: -0.10, y:  0.00, w: 8.20, h: 2.40, rotate: 0, zIndex: 2 },
-    bungaLeft:     { x: -0.02, y: -0.02, w: 2.70, h: 2.76, rotate: 0, flipH: true, zIndex: 4 },
-    bungaRight:    { x:  5.32, y: -0.02, w: 2.70, h: 2.76, rotate: 0, zIndex: 4 },
-    burung:        { x:  0.25, y:  0.42, w: 1.10, h: 0.96, rotate: 0, zIndex: 6 },
-    hamparanDaun:  { x: -0.12, y:  4.96, w: 8.24, h: 3.33, rotate: 0, zIndex: 5 },
-    kertas:        { x:  1.66, y:  1.22, w: 4.60, h: 5.65, rotate: 0, zIndex: 10 },
-    halMenarik:    { x:  1.82, y: -0.02, w: 4.35, h: 1.42, rotate: 0, zIndex: 12 },
-    anggrek:       { x:  6.90, y:  6.86, w: 1.38, h: 1.08, rotate: 0, zIndex: 14 },
-    notesArea:     { x:  2.34, y:  1.54, w: 3.44, h: 5.02, rotate: 0, zIndex: 15 },
   },
 
   // ==========================================================

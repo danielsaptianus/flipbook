@@ -850,18 +850,19 @@ function setupInteractions() {
     endNoticeText: '🎉 Kuis Cerita 3 selesai! Membuka Games...'
   });
 
-  // Interactive Reflection Inputs on Page 34 (Refleksi Bersama - auto-save ke localStorage)
-  const p34Inputs = stage.querySelectorAll('.p34-reflection-input');
-  if (p34Inputs.length > 0) {
-    const STORAGE_KEY = 'ceritara_reflection_p34';
+  // Interactive Reflection Inputs on Page 36 (Refleksi Bersama - auto-save ke localStorage)
+  const p36Inputs = stage.querySelectorAll('.p36-reflection-input');
+  if (p36Inputs.length > 0) {
+    const STORAGE_KEY = 'ceritara_reflection_p36';
+    const LEGACY_KEY = 'ceritara_reflection_p34';
     let saved = {};
     try {
-      saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}') || {};
+      saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || localStorage.getItem(LEGACY_KEY) || '{}') || {};
     } catch {
       saved = {};
     }
 
-    p34Inputs.forEach((input) => {
+    p36Inputs.forEach((input) => {
       const idx = input.dataset.reflectionIdx;
       if (saved[idx]) {
         input.value = saved[idx];
@@ -877,19 +878,20 @@ function setupInteractions() {
     });
   }
 
-  // Interactive Notes Textarea on Page 39 (Hal menarik yang aku temukan - auto-save ke localStorage)
-  const p39Notes = stage.querySelector('#p39-notes-textarea');
-  if (p39Notes) {
-    const NOTES_KEY = 'ceritara_notes_p39';
+  // Interactive Notes Textarea on Page 35 (Hal menarik yang aku temukan - auto-save ke localStorage)
+  const p35Notes = stage.querySelector('#p35-notes-textarea');
+  if (p35Notes) {
+    const NOTES_KEY = 'ceritara_notes_p35';
+    const LEGACY_NOTES_KEY = 'ceritara_notes_p39';
     try {
-      const savedNotes = localStorage.getItem(NOTES_KEY);
-      if (savedNotes) p39Notes.value = savedNotes;
+      const savedNotes = localStorage.getItem(NOTES_KEY) || localStorage.getItem(LEGACY_NOTES_KEY);
+      if (savedNotes) p35Notes.value = savedNotes;
     } catch {
       // Abaikan bila storage tidak tersedia
     }
-    p39Notes.addEventListener('input', () => {
+    p35Notes.addEventListener('input', () => {
       try {
-        localStorage.setItem(NOTES_KEY, p39Notes.value);
+        localStorage.setItem(NOTES_KEY, p35Notes.value);
       } catch {
         // Abaikan bila storage penuh / private mode
       }
@@ -1089,17 +1091,17 @@ function toggleAudioNarration(audioBtn) {
   } else if (currentPage.type === 'content-page-33') {
     textToRead = `Kuis Cerita 3. Soal dua. Danu menemukan buku cerita rakyat daerah di sudut kelas. Buku itu berdebu dan jarang dibaca. Manakah contoh kepedulian terhadap budaya? Pilihan A: Danu membiarkan buku itu tetap berdebu. Pilihan B: Danu menyimpan buku itu di gudang. Pilihan C: Danu membersihkan buku itu, lalu membacakannya kepada teman. Tekan salah satu pilihan jawabanmu.`;
   } else if (currentPage.type === 'content-page-34') {
-    textToRead = `Refleksi Bersama. Setelah membaca ketiga cerita, coba pikirkan: Satu, Apa yang kamu pelajari tentang keberagaman budaya? Dua, Bagaimana sikapmu ketika bertemu teman yang memiliki budaya berbeda? Tiga, Apa yang dapat kamu lakukan untuk menjaga budaya Indonesia? Kamu bisa menuliskan jawabanmu langsung pada garis titik-titik yang tersedia.`;
-  } else if (currentPage.type === 'content-page-35') {
     textToRead = `Pesan Utama. Menghargai Perbedaan: Setiap daerah memiliki budaya yang unik. Bekerja Sama: Perbedaan tidak menghalangi kita mencapai tujuan bersama. Peduli Budaya: Budaya perlu dikenal, dihargai, dan dijaga. Bangga terhadap Keberagaman: Keberagaman merupakan bagian dari kekayaan Indonesia.`;
-  } else if (currentPage.type === 'content-page-36') {
-    textToRead = `Glosarium. Keberagaman: Keadaan yang menunjukkan adanya berbagai perbedaan. Budaya: Cara hidup dan hasil karya yang berkembang dalam masyarakat. Toleransi: Sikap menghargai perbedaan. Kerja sama: Kegiatan yang dilakukan bersama untuk mencapai tujuan. Kepedulian: Sikap memperhatikan dan menjaga sesuatu yang dianggap penting. Rumah adat: Rumah tradisional yang menjadi ciri khas suatu daerah.`;
-  } else if (currentPage.type === 'content-page-37') {
-    textToRead = `Profil Penulis. ${currentPage.authorName}, ${currentPage.authorRole}. ${currentPage.authorBio}`;
-  } else if (currentPage.type === 'content-page-38') {
-    textToRead = `Terima kasih sudah membaca! Kamu luar biasa! Sampai jumpa di cerita berikutnya!`;
-  } else if (currentPage.type === 'content-page-39') {
+  } else if (currentPage.type === 'content-page-35') {
     textToRead = `Hal menarik yang aku temukan dari buku ini. Yuk, tuliskan semua cerita, budaya, atau hal seru yang paling kamu sukai di buku catatan bergaris ini!`;
+  } else if (currentPage.type === 'content-page-36') {
+    textToRead = `Refleksi Bersama. Setelah membaca ketiga cerita, coba pikirkan: Satu, Apa yang kamu pelajari tentang keberagaman budaya? Dua, Bagaimana sikapmu ketika bertemu teman yang memiliki budaya berbeda? Tiga, Apa yang dapat kamu lakukan untuk menjaga budaya Indonesia? Kamu bisa menuliskan jawabanmu langsung pada garis titik-titik yang tersedia.`;
+  } else if (currentPage.type === 'content-page-37') {
+    textToRead = `Glosarium. Keberagaman: Keadaan yang menunjukkan adanya berbagai perbedaan. Budaya: Cara hidup dan hasil karya yang berkembang dalam masyarakat. Toleransi: Sikap menghargai perbedaan. Kerja sama: Kegiatan yang dilakukan bersama untuk mencapai tujuan. Kepedulian: Sikap memperhatikan dan menjaga sesuatu yang dianggap penting. Rumah adat: Rumah tradisional yang menjadi ciri khas suatu daerah.`;
+  } else if (currentPage.type === 'content-page-38') {
+    textToRead = `Profil Penulis. ${currentPage.authorName}, ${currentPage.authorRole}. ${currentPage.authorBio}`;
+  } else if (currentPage.type === 'content-page-39') {
+    textToRead = `Terima kasih sudah membaca! Kamu luar biasa! Sampai jumpa di cerita berikutnya!`;
   }
 
   isAudioSpeaking = true;
