@@ -1227,7 +1227,7 @@ export const pagesData = [
     type: 'content-page-31',
     title: 'Pojok Budaya Akhirnya Selesai!',
     bodyParagraphs: [
-      'Pojok Budaya akhirnya selesai! Teman-teman dan guru-guru datang melihat Pojok Budaya dan jadi tertarik. Peduli budaya bisa dimulai dari hal sederhana.',
+      'Pojok Budaya akhirnya selesai! Teman-teman dan guru-guru datang melihat Pojok Budaya dan jadi tertarik. Naya mengatakan "Sampurasun!". Peduli budaya bisa dimulai dari hal sederhana.',
       'Naya, Rafi, Danu, dan Sinta merasa senang dan bangga. Budaya adalah kekayaan Indonesia yang perlu dijaga.',
       'Kita bisa mulai dengan mengenal budaya daerah. Kita juga bisa meneruskan kebiasaan baik dan memperkenalkannya.'
     ],

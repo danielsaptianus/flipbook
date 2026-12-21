@@ -1377,7 +1377,7 @@ export const canvaLayouts = {
     bungaRight:     { x:  6.32, y:  6.69, w: 2.00, h: 1.32, rotate: 0, zIndex: 16 },
 
     // Teks Narasi Cerita (Gambar Canva teks-cerita.png)
-    teksCerita:     { x:  0.62, y:  1.30, w: 6.75, h: 2.44, rotate: 0, zIndex: 20 },
+    teksCerita:     { x:  0.62, y:  1.36, w: 6.75, h: 2.19, rotate: 0, zIndex: 20 },
   },
 
   // ==========================================================

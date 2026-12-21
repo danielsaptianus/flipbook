@@ -10,7 +10,6 @@ import { renderGame2HTML, initGame2Interaction } from './components/game2Control
 import { renderGame3HTML, initGame3Interaction } from './components/game3Controller.js';
 import { renderPilihGameHTML, initPilihGameInteraction } from './components/pilihGameController.js';
 import {
-  GROUPS_CONFIG,
   GROUP_STORAGE_KEY,
   normalizeGroupId,
   getGroupConfig,
@@ -73,19 +72,6 @@ function goPrevInGroup() {
   }
 }
 
-function updateGroupBadgeUI() {
-  const cfg = getGroupConfig(activeGroupId);
-  const badgeBtn = document.getElementById('btn-group-switcher');
-  const labelEl = document.getElementById('group-badge-label');
-  if (labelEl) {
-    labelEl.textContent = cfg.shortLabel;
-  }
-  if (badgeBtn) {
-    badgeBtn.style.setProperty('--group-accent', cfg.accentColor);
-    badgeBtn.title = `Aktif: ${cfg.name} (${cfg.storyTitle}). Klik untuk ganti kelompok.`;
-  }
-}
-
 function setActiveGroup(groupId, { resetToStart = false, announce = true } = {}) {
   const normalized = normalizeGroupId(groupId) || '1';
   activeGroupId = normalized;
@@ -105,8 +91,6 @@ function setActiveGroup(groupId, { resetToStart = false, announce = true } = {})
     // Abaikan bila history API terbatas
   }
 
-  updateGroupBadgeUI();
-
   const cur = getCurrentStep();
   const allowedHere = isStepAllowedInGroup(activeGroupId, cur.type, cur.id);
   if (resetToStart || !allowedHere) {
@@ -115,106 +99,8 @@ function setActiveGroup(groupId, { resetToStart = false, announce = true } = {})
 
   if (announce) {
     const cfg = getGroupConfig(activeGroupId);
-    showTemporaryNotice(`👥 ${cfg.name} aktif! (${cfg.storyTitle})`);
+    showTemporaryNotice(`📖 ${cfg.storyTitle} dipilih!`);
   }
-}
-
-function openGroupSelectorModal({ canDismiss = true } = {}) {
-  const modalRoot = document.getElementById('group-modal-root');
-  if (!modalRoot) return;
-
-  const groupKeys = ['1', '2', '3'];
-  const cardsHTML = groupKeys
-    .map((key) => {
-      const g = GROUPS_CONFIG[key];
-      const isCurrent = activeGroupId === key;
-      return `
-        <button
-          type="button"
-          class="group-option-btn ${isCurrent ? 'is-active' : ''}"
-          data-select-group="${key}"
-          style="--opt-accent: ${g.accentColor};"
-        >
-          <span class="group-option-num">${key}</span>
-          <span class="group-option-body">
-            <span class="group-option-name">${g.name}</span>
-            <span class="group-option-meta">${g.storyTitle} &amp; ${g.gameLabel.split(':')[0]}</span>
-          </span>
-          <span class="group-option-pill">${g.valueLabel}</span>
-        </button>
-      `;
-    })
-    .join('');
-
-  modalRoot.innerHTML = `
-    <div class="group-modal-backdrop" id="group-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="group-modal-title">
-      <div class="group-modal-card">
-        ${canDismiss ? '<button type="button" class="group-modal-close" id="btn-group-modal-close" aria-label="Tutup">&times;</button>' : ''}
-        <span class="group-modal-kicker">Mode Belajar Kelompok</span>
-        <h2 class="group-modal-title" id="group-modal-title">Kamu Kelompok Berapa?</h2>
-        <p class="group-modal-subtitle">
-          Pilih kelompokmu agar kamu langsung membaca cerita, mengerjakan kuis, bermain games, lalu menuju <strong>Pesan Utama</strong> sesuai bagian kelompokmu!
-        </p>
-
-        <div class="group-modal-options">
-          ${cardsHTML}
-        </div>
-
-        <div class="group-modal-footer">
-          <button
-            type="button"
-            class="group-all-btn"
-            id="btn-open-pilih-game-from-modal"
-          >
-            🗺️ Buka Halaman Pilih Cerita
-          </button>
-          <button
-            type="button"
-            class="group-all-btn ${activeGroupId === 'all' ? 'is-active' : ''}"
-            data-select-group="all"
-          >
-            📚 Mode Lengkap / Guru (Baca Semua Cerita)
-          </button>
-          <span class="group-modal-hint">Bisa diganti kapan saja dari tombol kelompok di pojok kiri atas.</span>
-        </div>
-      </div>
-    </div>
-  `;
-
-  const backdrop = document.getElementById('group-modal-backdrop');
-  requestAnimationFrame(() => {
-    backdrop?.classList.add('is-open');
-  });
-
-  const closeModal = () => {
-    backdrop?.classList.remove('is-open');
-    setTimeout(() => {
-      modalRoot.innerHTML = '';
-    }, 240);
-  };
-
-  if (canDismiss) {
-    document.getElementById('btn-group-modal-close')?.addEventListener('click', closeModal);
-    backdrop?.addEventListener('click', (e) => {
-      if (e.target === backdrop) closeModal();
-    });
-  }
-
-  document.getElementById('btn-open-pilih-game-from-modal')?.addEventListener('click', () => {
-    audioService.playClickSound();
-    closeModal();
-    openGame('pilih-cerita', 'forward');
-  });
-
-  modalRoot.querySelectorAll('[data-select-group]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const chosen = btn.dataset.selectGroup;
-      const isChanging = chosen !== activeGroupId;
-      audioService.playClickSound();
-      closeModal();
-      setActiveGroup(chosen, { resetToStart: isChanging && !canDismiss ? true : false, announce: true });
-    });
-  });
 }
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -236,13 +122,6 @@ document.addEventListener('DOMContentLoaded', () => {
       // Abaikan
     }
   }
-  updateGroupBadgeUI();
-
-  // Bind tombol ganti kelompok di pojok kiri atas
-  document.getElementById('btn-group-switcher')?.addEventListener('click', () => {
-    audioService.playClickSound();
-    openGroupSelectorModal({ canDismiss: true });
-  });
 
   // 2. Cek hash awal (#pilih-cerita, #pilih-game, #game-X, atau #page-X), tetap patuh pada rute kelompok aktif
   const gameHashMatch = window.location.hash.match(/^#?(pilih-cerita|pilih-game|game-\d+)$/i);
@@ -270,9 +149,6 @@ document.addEventListener('DOMContentLoaded', () => {
   window.addEventListener('keydown', (e) => {
     const tag = e.target?.tagName;
     if (tag === 'INPUT' || tag === 'TEXTAREA' || e.target?.isContentEditable) {
-      return;
-    }
-    if (document.getElementById('group-modal-backdrop')) {
       return;
     }
 
@@ -1085,7 +961,7 @@ function toggleAudioNarration(audioBtn) {
   } else if (currentPage.type === 'content-page-31') {
     textToRead = currentPage.bodyParagraphs && currentPage.bodyParagraphs.length > 0
       ? currentPage.bodyParagraphs.join(' ')
-      : `Pojok Budaya akhirnya selesai! Teman-teman dan guru-guru datang melihat Pojok Budaya dan jadi tertarik. Peduli budaya bisa dimulai dari hal sederhana. Naya, Rafi, Danu, dan Sinta merasa senang dan bangga. Budaya adalah kekayaan Indonesia yang perlu dijaga. Kita bisa mulai dengan mengenal budaya daerah. Kita juga bisa meneruskan kebiasaan baik dan memperkenalkannya.`;
+      : `Pojok Budaya akhirnya selesai! Teman-teman dan guru-guru datang melihat Pojok Budaya dan jadi tertarik. Naya mengatakan "Sampurasun!". Peduli budaya bisa dimulai dari hal sederhana. Naya, Rafi, Danu, dan Sinta merasa senang dan bangga. Budaya adalah kekayaan Indonesia yang perlu dijaga. Kita bisa mulai dengan mengenal budaya daerah. Kita juga bisa meneruskan kebiasaan baik dan memperkenalkannya.`;
   } else if (currentPage.type === 'content-page-32') {
     textToRead = `Kuis Cerita 3. Soal satu. Sikap kepedulian terhadap budaya dapat ditunjukkan dengan ... Pilihan A: Mengenal, mempelajari, dan memperkenalkan budaya. Pilihan B: Membiarkan budaya daerah tidak dikenal. Pilihan C: Menganggap budaya daerah lain tidak penting. Tekan salah satu pilihan jawabanmu.`;
   } else if (currentPage.type === 'content-page-33') {
