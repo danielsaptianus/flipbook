@@ -497,6 +497,12 @@ a {
   background: var(--brand-emerald);
   color: #ffffff;
   box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+  animation: ctaPillPulse 2.4s ease-in-out infinite;
+}
+
+@keyframes ctaPillPulse {
+  0%, 100% { transform: scale(1); }
+  50%      { transform: scale(1.06); }
 }
 
 .float-badge {

@@ -6179,3 +6179,365 @@ body.modal-open #page-stage * {
   width: clamp(38px, 7.6cqw, 64px);
   height: clamp(38px, 7.6cqw, 64px);
 }
+
+/* =========================================
+   ANIMASI CSS RINGAN (PILIH CERITA, GAMES 1-3, & DEKORASI HALAMAN)
+   Memakai properti individual translate/rotate/scale agar inline transform
+   (flipH/rotate dari canvaLayout.js) tetap 100% utuh!
+   ========================================= */
+@keyframes skyCloudDrift {
+  0%, 100% { translate: 0 0; }
+  50%      { translate: 9px -2px; }
+}
+
+@keyframes skyCloudDriftReverse {
+  0%, 100% { translate: 0 0; }
+  50%      { translate: -9px -2px; }
+}
+
+@keyframes skyWingHover {
+  0%, 100% { translate: 0 0; rotate: 0deg; }
+  50%      { translate: 2px -6px; rotate: -2.2deg; }
+}
+
+@keyframes sunGlowPulse {
+  0%, 100% { scale: 1; rotate: 0deg; }
+  50%      { scale: 1.05; rotate: 3deg; }
+}
+
+@keyframes breezeBannerSway {
+  0%, 100% { rotate: -0.9deg; translate: 0 0; }
+  50%      { rotate: 0.9deg; translate: 0 1.5px; }
+}
+
+@keyframes pgKidsFloat {
+  0%, 100% { translate: 0 0; }
+  50%      { translate: 0 -4px; }
+}
+
+@keyframes pgBannerSway {
+  0%, 100% { rotate: -0.6deg; }
+  50%      { rotate: 0.6deg; }
+}
+
+@keyframes pgCardFloat {
+  0%, 100% { translate: 0 0; }
+  50%      { translate: 0 -3.5px; }
+}
+
+@keyframes pgPlayWiggle {
+  0%, 100% { scale: 1; rotate: 0deg; }
+  25%      { scale: 1.09; rotate: -6deg; }
+  55%      { scale: 1.04; rotate: 6deg; }
+  80%      { scale: 1.08; rotate: -3deg; }
+}
+
+@keyframes pgLeafSway {
+  0%, 100% { rotate: -1.4deg; }
+  50%      { rotate: 1.4deg; }
+}
+
+@keyframes gameCardFloat {
+  0%, 100% { translate: 0 0; rotate: -0.6deg; }
+  50%      { translate: 0 -3px; rotate: 0.6deg; }
+}
+
+@keyframes gameActiveDeckWiggle {
+  0%, 100% { translate: 0 0; rotate: 0deg; scale: 1; }
+  30%      { translate: 0 -4px; rotate: -1.6deg; scale: 1.015; }
+  70%      { translate: 0 -2px; rotate: 1.6deg; scale: 1.015; }
+}
+
+@keyframes gameCharCheer {
+  0%, 100% { translate: 0 0; rotate: 0deg; }
+  50%      { translate: 0 -4px; rotate: 1deg; }
+}
+
+@keyframes gamePillPulse {
+  0%, 100% { scale: 1; }
+  50%      { scale: 1.045; }
+}
+
+@keyframes gameIconTilt {
+  0%, 100% { rotate: -5deg; scale: 1; }
+  50%      { rotate: 5deg; scale: 1.05; }
+}
+
+@keyframes starTwinkle {
+  0%, 100% { scale: 1; filter: drop-shadow(0 0 4px rgba(250, 204, 21, 0.55)); }
+  50%      { scale: 1.11; filter: drop-shadow(0 0 10px rgba(250, 204, 21, 0.95)); }
+}
+
+@keyframes quizBadgeBob {
+  0%, 100% { translate: 0 0; rotate: -3deg; }
+  50%      { translate: 0 -3px; rotate: 4deg; }
+}
+
+/* --- 1. Halaman Pilih Cerita --- */
+.layer-pg-kids {
+  animation: pgKidsFloat 3.6s ease-in-out infinite;
+  will-change: translate;
+}
+
+.layer-pg-banner {
+  transform-origin: center center;
+  animation: pgBannerSway 5.2s ease-in-out infinite;
+  will-change: rotate;
+}
+
+.pg-card-btn {
+  animation: pgCardFloat 3.8s ease-in-out infinite;
+  will-change: translate, transform;
+}
+
+.pg-card-btn--2 {
+  animation-delay: 0.55s;
+}
+
+.pg-card-btn--3 {
+  animation-delay: 1.1s;
+}
+
+.pg-card-btn:hover,
+.pg-card-btn:focus-visible,
+.pg-card-btn:active {
+  animation-play-state: paused;
+}
+
+.pg-play-icon {
+  animation: pgPlayWiggle 2.2s ease-in-out infinite;
+  will-change: scale, rotate;
+}
+
+.pg-card-btn--2 .pg-play-icon {
+  animation-delay: 0.35s;
+}
+
+.pg-card-btn--3 .pg-play-icon {
+  animation-delay: 0.7s;
+}
+
+.pg-card-btn:hover .pg-play-icon,
+.pg-card-btn:focus-visible .pg-play-icon {
+  animation: none;
+}
+
+.layer-pg-foliage {
+  transform-origin: bottom center;
+  animation: pgLeafSway 4.6s ease-in-out infinite;
+  will-change: rotate;
+}
+
+/* --- 2. Games 1, Games 2, Games 3 --- */
+.g1-card-btn:not(.is-placed):not(.is-dragging):not(.is-selected),
+.g2-card-btn:not(.is-placed):not(.is-dragging):not(.is-selected) {
+  animation: gameCardFloat 3.4s ease-in-out infinite;
+  will-change: translate, rotate;
+}
+
+.g1-card-btn:nth-of-type(even):not(.is-placed):not(.is-dragging):not(.is-selected),
+.g2-card-btn:nth-of-type(even):not(.is-placed):not(.is-dragging):not(.is-selected) {
+  animation-delay: 0.6s;
+}
+
+.g1-card-btn:nth-of-type(3n):not(.is-placed):not(.is-dragging):not(.is-selected),
+.g2-card-btn:nth-of-type(3n):not(.is-placed):not(.is-dragging):not(.is-selected) {
+  animation-delay: 1.1s;
+}
+
+.g1-card-btn:hover,
+.g2-card-btn:hover {
+  animation-play-state: paused;
+}
+
+.g3-active-card:not(.is-dragging):not(.is-selected) {
+  animation: gameActiveDeckWiggle 2.8s ease-in-out infinite;
+  will-change: translate, rotate, scale;
+}
+
+.g3-active-card:hover {
+  animation-play-state: paused;
+}
+
+.layer-g1-char,
+.layer-g3-char {
+  transform-origin: bottom center;
+  animation: gameCharCheer 3.2s ease-in-out infinite;
+  will-change: translate, rotate;
+}
+
+.layer-g1-char:nth-of-type(even),
+.layer-g3-char:nth-of-type(even) {
+  animation-delay: 0.55s;
+}
+
+.g1-tarik-hint:not(.is-hidden),
+.g3-zone-pill-img {
+  animation: gamePillPulse 2.6s ease-in-out infinite;
+  will-change: scale;
+}
+
+.layer-g2-bubble {
+  animation: pgKidsFloat 3.3s ease-in-out infinite;
+  will-change: translate;
+}
+
+.layer-g1-icon {
+  animation: gameIconTilt 3.2s ease-in-out infinite;
+  will-change: rotate, scale;
+}
+
+.layer-g1-star.is-lit,
+.layer-g2-star.is-lit,
+.layer-g3-star.is-lit {
+  animation: starTwinkle 2.4s ease-in-out infinite;
+  will-change: scale;
+}
+
+.layer-g1-fb-awan,
+.layer-g2-fb-awan,
+.layer-g3-fb-awan {
+  animation: skyCloudDrift 7.5s ease-in-out infinite;
+  will-change: translate;
+}
+
+/* --- 3. Dekorasi Awan, Burung, Kupu-kupu, Matahari, Bendera, & Ikon Kuis di Halaman Cerita --- */
+.layer-p7-clouds,
+.layer-p8-clouds,
+.layer-p15-clouds,
+.layer-p16-clouds,
+.layer-p17-clouds,
+.layer-p19-awan,
+.layer-p20-awan,
+.layer-p21-awan,
+.layer-p23-awan,
+.layer-p24-awan,
+.layer-p25-awan,
+.layer-p26-awan,
+.layer-p27-awan,
+.layer-p28-awan,
+.layer-p29-awan,
+.layer-p30-awan,
+.layer-p31-awan,
+.layer-p32-awan,
+.layer-p33-awan,
+.layer-p34-awan,
+.layer-p35-awan,
+.layer-p36-awan,
+.layer-p38-awan {
+  animation: skyCloudDrift 8.2s ease-in-out infinite;
+  will-change: translate;
+}
+
+.layer-p7-clouds-right,
+.layer-p8-clouds-right,
+.layer-p15-clouds-right,
+.layer-p24-awan-right,
+.layer-p25-awan-right,
+.layer-p26-awan-right,
+.layer-p27-awan-right,
+.layer-p28-awan-right,
+.layer-p29-awan-right,
+.layer-p30-awan-right,
+.layer-p31-awan-right,
+.layer-p32-awan-right,
+.layer-p33-awan-right,
+.layer-p34-awan-right,
+.layer-p35-awan-right,
+.layer-p36-awan-right,
+.layer-p38-awan-b {
+  animation: skyCloudDriftReverse 9.2s ease-in-out infinite;
+  animation-delay: 0.8s;
+}
+
+.layer-p6-butterflies,
+.layer-p7-birds,
+.layer-p10-story-birds,
+.layer-p15-burung,
+.layer-p16-birds,
+.layer-p16-butterfly,
+.layer-p20-kupu,
+.layer-p24-burung,
+.layer-p25-kupu,
+.layer-p36-bird,
+.layer-p37-bird,
+.layer-p38-bird,
+.layer-p39-bird {
+  animation: skyWingHover 3.6s ease-in-out infinite;
+  will-change: translate, rotate;
+}
+
+.layer-p25-kupu-right,
+.layer-p16-butterfly-right-top,
+.layer-p36-bird-2 {
+  animation-delay: 0.7s;
+}
+
+.layer-p6-sun,
+.layer-p10-story-sun,
+.layer-p15-matahari,
+.layer-p17-sun {
+  animation: sunGlowPulse 6.2s ease-in-out infinite;
+  will-change: scale, rotate;
+}
+
+.layer-p11-story-bunting,
+.layer-p12-story-bunting-top,
+.layer-p12-story-bunting-small,
+.layer-p17-bunting,
+.layer-p18-bunting,
+.layer-p20-bunting,
+.layer-p21-bunting,
+.layer-p30-bendera,
+.layer-p31-bendera {
+  transform-origin: top center;
+  animation: breezeBannerSway 4.4s ease-in-out infinite;
+  will-change: rotate, translate;
+}
+
+.layer-p13-tanda-kuis,
+.layer-p14-tanda-kuis,
+.layer-p22-tanda-kuis,
+.layer-p23-tanda-kuis,
+.layer-p32-tanda-kuis,
+.layer-p33-tanda-kuis {
+  animation: quizBadgeBob 2.8s ease-in-out infinite;
+  will-change: translate, rotate;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .layer-pg-kids,
+  .layer-pg-banner,
+  .pg-card-btn,
+  .pg-play-icon,
+  .layer-pg-foliage,
+  .g1-card-btn,
+  .g2-card-btn,
+  .g3-active-card,
+  .layer-g1-char,
+  .layer-g3-char,
+  .g1-tarik-hint,
+  .g3-zone-pill-img,
+  .layer-g2-bubble,
+  .layer-g1-icon,
+  .layer-g1-star,
+  .layer-g2-star,
+  .layer-g3-star,
+  .layer-g1-fb-awan,
+  .layer-g2-fb-awan,
+  .layer-g3-fb-awan,
+  [class*="awan"],
+  [class*="clouds"],
+  [class*="bird"],
+  [class*="burung"],
+  [class*="kupu"],
+  [class*="butterfly"],
+  [class*="bunting"],
+  [class*="bendera"],
+  [class*="sun"],
+  [class*="matahari"],
+  [class*="tanda-kuis"] {
+    animation: none !important;
+  }
+}
+
