@@ -51,11 +51,8 @@ function goNextInGroup() {
   if (!activeGameId) {
     const currentPage = pagesData[currentPageIndex];
     if (currentPage?.hasMission && currentPage?.missionId) {
-      const answer = quizService.getAnswer(currentPage.missionId);
-      if (!answer || !answer.isCorrect) {
-        openMissionModal(currentPage.missionId);
-        return;
-      }
+      openMissionModal(currentPage.missionId);
+      return;
     }
   }
 
@@ -1297,8 +1294,8 @@ function openMissionModal(missionId = 'misi-01') {
   const modalRoot = document.getElementById('mission-modal-root');
   if (!modalRoot) return;
 
-  const existingAnswer = quizService.getAnswer(missionId);
-  modalRoot.innerHTML = renderMissionModalHTML(missionData, existingAnswer);
+  // Selalu tampilkan misi dalam keadaan segar agar bisa dikerjakan lagi saat dibaca berulang-ulang
+  modalRoot.innerHTML = renderMissionModalHTML(missionData, null);
 
   const backdrop = document.getElementById('mission-modal');
   document.body.classList.add('modal-open');
