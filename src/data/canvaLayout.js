@@ -1500,9 +1500,9 @@ export const canvaLayouts = {
     julangNgapak:          { x:  6.50, y:  3.46, w: 2.40, h: 2.10, rotate: 0, zIndex: 4 },
     hamparanRumput:        { x: -0.18, y:  5.16, w: 8.36, h: 2.88, rotate: 0, zIndex: 5 },
     kartuRefleksiBersama:  { x:  0.88, y:  0.62, w: 7.40, h: 6.78, rotate: 0, zIndex: 12 },
-    inputLine1:            { x:  1.86, y:  4.50, w: 4.38, h: 0.44, rotate: 0, zIndex: 18 },
-    inputLine2:            { x:  1.86, y:  5.22, w: 4.38, h: 0.44, rotate: 0, zIndex: 18 },
-    inputLine3:            { x:  1.86, y:  5.93, w: 4.38, h: 0.44, rotate: 0, zIndex: 18 },
+    inputLine1:            { x:  1.94, y:  4.34, w: 4.22, h: 0.36, rotate: 0, zIndex: 18 },
+    inputLine2:            { x:  1.94, y:  5.03, w: 4.22, h: 0.36, rotate: 0, zIndex: 18 },
+    inputLine3:            { x:  1.94, y:  5.71, w: 4.22, h: 0.36, rotate: 0, zIndex: 18 },
   },
 
   // ==========================================================
@@ -1532,7 +1532,7 @@ export const canvaLayouts = {
     burung3:         { x:  5.88, y:  0.06, w: 1.92, h: 1.92, rotate: 0, zIndex: 6 },
     gadang:          { x:  0.20, y:  4.10, w: 1.48, h: 1.82, rotate: 0, zIndex: 3 },
     pohon:           { x: -0.75, y:  2.95, w: 2.38, h: 2.82, rotate: 0, zIndex: 4 },
-    julangNgapak:    { x:  6.50, y:  3.46, w: 2.40, h: 2.10, rotate: 0, zIndex: 4 },
+    julangNgapak:    { x:  6.28, y:  3.48, w: 2.78, h: 2.43, rotate: 0, zIndex: 4 },
     hamparanRumput:  { x: -0.18, y:  5.16, w: 8.36, h: 2.88, rotate: 0, zIndex: 5 },
     glosarium:       { x:  0.88, y:  1.81, w: 6.24, h: 4.51, rotate: 0, zIndex: 12 },
     bungaBawah:      { x: -0.25, y:  6.84, w: 8.50, h: 1.16, rotate: 0, zIndex: 14 },

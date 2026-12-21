@@ -3869,11 +3869,12 @@ body {
   pointer-events: auto;
   background: transparent;
   border: none;
-  border-radius: 8px;
-  padding: 0 8px 2px;
+  border-radius: 6px;
+  padding: 2px 6px 0;
   font-family: 'Fredoka', 'Nunito', sans-serif;
-  font-size: clamp(11px, 2.05cqw, 18px);
+  font-size: clamp(10.5px, 1.95cqw, 17px);
   font-weight: 600;
+  line-height: 1.1;
   color: #fffbeb;
   caret-color: #fde68a;
   outline: none;
@@ -3882,7 +3883,7 @@ body {
 }
 
 .p34-reflection-input::placeholder {
-  color: rgba(254, 243, 199, 0.42);
+  color: rgba(254, 243, 199, 0.55);
   font-weight: 500;
 }
 

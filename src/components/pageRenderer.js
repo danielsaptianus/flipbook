@@ -2926,7 +2926,7 @@ function renderPage34(data) {
           autocomplete="off"
           placeholder="Tulis jawabanmu di sini..."
           aria-label="Jawaban refleksi 1: Apa yang kamu pelajari tentang keberagaman budaya?"
-          style="${p34Style('inputLine1', 'left: 23.25%; top: 56.25%; width: 54.75%; height: 5.50%; z-index: 18;')}"
+          style="${p34Style('inputLine1', 'left: 24.25%; top: 54.25%; width: 52.75%; height: 4.50%; z-index: 18;')}"
         />
         <input
           type="text"
@@ -2937,7 +2937,7 @@ function renderPage34(data) {
           autocomplete="off"
           placeholder="Tulis jawabanmu di sini..."
           aria-label="Jawaban refleksi 2: Bagaimana sikapmu ketika bertemu teman yang memiliki budaya berbeda?"
-          style="${p34Style('inputLine2', 'left: 23.25%; top: 65.25%; width: 54.75%; height: 5.50%; z-index: 18;')}"
+          style="${p34Style('inputLine2', 'left: 24.25%; top: 62.88%; width: 52.75%; height: 4.50%; z-index: 18;')}"
         />
         <input
           type="text"
@@ -2948,7 +2948,7 @@ function renderPage34(data) {
           autocomplete="off"
           placeholder="Tulis jawabanmu di sini..."
           aria-label="Jawaban refleksi 3: Apa yang dapat kamu lakukan untuk menjaga budaya Indonesia?"
-          style="${p34Style('inputLine3', 'left: 23.25%; top: 74.13%; width: 54.75%; height: 5.50%; z-index: 18;')}"
+          style="${p34Style('inputLine3', 'left: 24.25%; top: 71.38%; width: 52.75%; height: 4.50%; z-index: 18;')}"
         />
       </div>
 
