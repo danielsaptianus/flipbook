@@ -297,10 +297,19 @@ function renderPage03(data) {
 
   const itemsHTML = items
     .map((item) => {
-      if (item.isHeader || item.page === null || item.page === undefined) {
+      if (item.isHeader || (item.page === null || item.page === undefined) && !item.game) {
         return `
           <li class="p3-toc-header">
             <span class="p3-toc-header-title">${item.title}</span>
+          </li>
+        `;
+      }
+      if (item.game) {
+        return `
+          <li class="p3-toc-item" data-target-game="${item.game}">
+            <span class="p3-toc-title">${item.title}</span>
+            <span class="p3-toc-leader" aria-hidden="true"></span>
+            <span class="p3-toc-page">${item.pageLabel || 'Game'}</span>
           </li>
         `;
       }

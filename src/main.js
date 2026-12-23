@@ -378,18 +378,31 @@ function setupInteractions() {
     });
   }
 
-  // Interactive Table of Contents items on Page 3 (patuh pada kelompok aktif)
+  // Interactive Table of Contents items on Page 3
   const tocItems = stage.querySelectorAll('.p3-toc-item');
   tocItems.forEach((item) => {
     item.addEventListener('click', () => {
+      audioService.playClickSound();
+      const targetGame = item.dataset.targetGame;
+      if (targetGame) {
+        if (targetGame === 'game-1') setActiveGroup('1', { resetToStart: false, announce: false });
+        else if (targetGame === 'game-2') setActiveGroup('2', { resetToStart: false, announce: false });
+        else if (targetGame === 'game-3') setActiveGroup('3', { resetToStart: false, announce: false });
+        openGame(targetGame, 'forward');
+        return;
+      }
+
       const targetPage = parseInt(item.dataset.targetPage, 10);
-      if (targetPage <= pagesData.length) {
-        if (isStepAllowedInGroup(activeGroupId, 'page', targetPage)) {
-          goToPage(targetPage, targetPage > currentPageIndex + 1 ? 'forward' : 'backward');
-        } else {
-          const cfg = getGroupConfig(activeGroupId);
-          showTemporaryNotice(`Bagian ini untuk kelompok lain. Yuk fokus di ${cfg.name}!`);
+      if (targetPage >= 1 && targetPage <= pagesData.length) {
+        // Otomatis selaraskan rute cerita bila memilih langsung dari Daftar Isi
+        if (targetPage >= 7 && targetPage <= 14) {
+          setActiveGroup('1', { resetToStart: false, announce: false });
+        } else if (targetPage >= 16 && targetPage <= 23) {
+          setActiveGroup('2', { resetToStart: false, announce: false });
+        } else if (targetPage >= 25 && targetPage <= 33) {
+          setActiveGroup('3', { resetToStart: false, announce: false });
         }
+        goToPage(targetPage, targetPage > currentPageIndex + 1 ? 'forward' : 'backward');
       } else {
         showTemporaryNotice(`Halaman ${targetPage} segera hadir!`);
       }
@@ -875,7 +888,7 @@ function toggleAudioNarration(audioBtn) {
   } else if (currentPage.type === 'content-page-02') {
     textToRead = `${currentPage.title}. ${currentPage.bodyParagraphs.join(' ')}`;
   } else if (currentPage.type === 'content-page-03') {
-    textToRead = `Daftar Isi. Cover halaman 1, Kata Pengantar halaman 2, Daftar Isi halaman 3, Kenali Tombol halaman 4, Petunjuk Penggunaan halaman 5, Cerita 1 Semua Budaya Boleh Tampil halaman 7.`;
+    textToRead = `Daftar Isi. Bagian Awal: Sampul Buku halaman 1, Kata Pengantar halaman 2, Daftar Isi halaman 3, Kenali Tombol halaman 4, Petunjuk Penggunaan halaman 5, Kenalan dengan Tokoh halaman 6, dan Pilih Cerita. Cerita, Kuis dan Games: Cerita 1 Semua Budaya Boleh Tampil halaman 7, Kuis Cerita 1 halaman 13, dan Games 1. Cerita 2 Panggung Budaya Kita Buat Bersama halaman 16, Kuis Cerita 2 halaman 22, dan Games 2. Cerita 3 Ayo Jaga Budaya Kita halaman 25, Kuis Cerita 3 halaman 32, dan Games 3. Bagian Akhir: Pesan Utama halaman 34, Hal Menarik yang Aku Temukan halaman 35, Refleksi Bersama halaman 36, Glosarium halaman 37, Profil Penulis halaman 38, dan Terima Kasih halaman 39.`;
   } else if (currentPage.type === 'content-page-04') {
     textToRead = `Kenali Tombol. Audio untuk mendengarkan suara narasi. Kembali untuk halaman sebelumnya. Lanjut untuk halaman berikutnya. Kuis untuk membuka kuis interaktif. Home untuk kembali ke halaman utama. Games untuk bermain mini games.`;
   } else if (currentPage.type === 'content-page-05') {
