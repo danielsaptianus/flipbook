@@ -378,8 +378,8 @@ function setupInteractions() {
     });
   }
 
-  // Interactive Table of Contents items on Page 3
-  const tocItems = stage.querySelectorAll('.p3-toc-item');
+  // Interactive Table of Contents items on Page 3 (hanya bagian pembuka, cerita, & penutup yang bisa diklik)
+  const tocItems = stage.querySelectorAll('.p3-toc-item:not(.p3-toc-item--static)');
   tocItems.forEach((item) => {
     item.addEventListener('click', () => {
       audioService.playClickSound();
@@ -844,21 +844,25 @@ function setupInteractions() {
   introBtns.forEach((btn) => {
     btn.addEventListener('click', (e) => {
       e.stopPropagation();
+      audioService.playClickSound();
       const action = btn.dataset.action;
       if (action === 'audio') {
         audioService.speak('Ini tombol Audio, digunakan untuk mendengarkan narasi suara cerita.');
+        showTemporaryNotice('🔊 Tombol Audio: untuk mendengarkan narasi suara cerita.');
       } else if (action === 'back') {
-        goToPage(3, 'backward');
+        audioService.speak('Ini tombol Kembali, digunakan untuk kembali ke halaman sebelumnya.');
+        showTemporaryNotice('⬅️ Tombol Kembali: untuk kembali ke halaman sebelumnya.');
       } else if (action === 'next') {
         goToPage(5, 'forward');
       } else if (action === 'home') {
-        goToPage(1, 'backward');
+        audioService.speak('Ini tombol Home, digunakan untuk kembali ke halaman utama.');
+        showTemporaryNotice('🏠 Tombol Home: untuk kembali ke halaman utama.');
       } else if (action === 'kuis') {
         audioService.speak('Ini tombol Kuis, untuk menguji pemahaman budaya setelah membaca cerita.');
-        showTemporaryNotice('Kuis interaktif segera hadir di Halaman 12!');
+        showTemporaryNotice('📝 Tombol Kuis: untuk menguji pemahaman budaya setelah membaca cerita.');
       } else if (action === 'games') {
         audioService.speak('Ini tombol Games, untuk memainkan permainan budaya nusantara yang seru.');
-        showTemporaryNotice('Mini games interaktif segera hadir!');
+        showTemporaryNotice('🎮 Tombol Games: untuk memainkan permainan budaya nusantara yang seru.');
       }
     });
   });

@@ -304,12 +304,23 @@ function renderPage03(data) {
           </li>
         `;
       }
+      const isStatic = item.clickable === false;
+      const rightLabel = item.game ? (item.pageLabel || 'Game') : item.page;
+      if (isStatic) {
+        return `
+          <li class="p3-toc-item p3-toc-item--static">
+            <span class="p3-toc-title">${item.title}</span>
+            <span class="p3-toc-leader" aria-hidden="true"></span>
+            <span class="p3-toc-page">${rightLabel}</span>
+          </li>
+        `;
+      }
       if (item.game) {
         return `
           <li class="p3-toc-item" data-target-game="${item.game}">
             <span class="p3-toc-title">${item.title}</span>
             <span class="p3-toc-leader" aria-hidden="true"></span>
-            <span class="p3-toc-page">${item.pageLabel || 'Game'}</span>
+            <span class="p3-toc-page">${rightLabel}</span>
           </li>
         `;
       }
@@ -317,7 +328,7 @@ function renderPage03(data) {
         <li class="p3-toc-item" data-target-page="${item.page}">
           <span class="p3-toc-title">${item.title}</span>
           <span class="p3-toc-leader" aria-hidden="true"></span>
-          <span class="p3-toc-page">${item.page}</span>
+          <span class="p3-toc-page">${rightLabel}</span>
         </li>
       `;
     })

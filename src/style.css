@@ -543,7 +543,7 @@ body {
   list-style: none;
   font-family: 'VAG Rounded Next', 'VAG Rounded', var(--font-title);
   font-weight: 800;
-  font-size: clamp(0.52rem, 1.38cqi, 0.78rem);
+  font-size: clamp(0.58rem, 1.54cqi, 0.88rem);
   color: #3b5f16;
   padding: 0 2px;
   margin-top: clamp(2px, 0.38cqi, 5px);
@@ -562,8 +562,8 @@ body {
   justify-content: space-between;
   font-family: 'VAG Rounded Next', 'VAG Rounded', var(--font-title);
   font-weight: 700;
-  font-size: clamp(0.48rem, 1.28cqi, 0.74rem);
-  line-height: 1.18;
+  font-size: clamp(0.54rem, 1.44cqi, 0.83rem);
+  line-height: 1.22;
   color: #426a17;
   letter-spacing: 0.015em;
   cursor: pointer;
@@ -575,6 +575,15 @@ body {
 .p3-toc-item:hover {
   background-color: rgba(114, 176, 54, 0.15);
   transform: translateX(3px);
+}
+
+.p3-toc-item--static {
+  cursor: default;
+}
+
+.p3-toc-item--static:hover {
+  background-color: transparent;
+  transform: none;
 }
 
 .p3-toc-title {
